@@ -67,15 +67,7 @@ export const people: Person[] = [
     credentials: ["Clinical surgeon", "Advised Israeli VCs on $650M of health-tech investments", "Ex Medical Scientist, digital health, Microsoft Israel", "Member, The Israeli Society for Health-Tech"],
     record: "Advised Israeli VCs on health-tech investments worth $650M in total.",
   },
-  {
-    name: "Alejandro Stivelman",
-    role: "Partner, Head of Product",
-    group: "partners",
-    bio: "Product executive, leader and intelligence veteran with an MBA from Tel Aviv University, deep expertise across the Argentine and Israeli tech ecosystems, and a track record of guiding startups from MVP to exit.",
-    photo: "/team/alejandro-stivelman.jpg",
-    credentials: ["Product executive and intelligence veteran", "Guided startups from MVP to exit", "MBA, Tel Aviv University", "Deep roots in the Argentine and Israeli ecosystems"],
-    record: "A track record of guiding startups from MVP to exit across the Argentine and Israeli ecosystems.",
-  },
+
   {
     name: "Matias Dajcz",
     role: "Partner, Head of US & Latin America Investor Relations",
@@ -88,12 +80,7 @@ export const people: Person[] = [
   },
 
   // ───────────────────────────── Advisors
-  {
-    name: "Hilik Weinstein",
-    role: "Chairman of the Advisory Board",
-    group: "advisors",
-    bio: "Founder of NANA Engineers Ltd. Founding Investor.",
-  },
+
   {
     name: "Ido Almany",
     role: "Advisory Board",
@@ -109,13 +96,14 @@ export const people: Person[] = [
     photo: "/team/javier-shocron.jpg",
     linkedin: "https://www.linkedin.com/in/javiershocron/",
   },
+
   {
-    name: "Nitzan Weinstein",
+    name: "Alejandro Stivelman",
     role: "Strategic Advisor",
     group: "advisors",
-    bio: "CTO. Builds high-performance solutions for financial institutions.",
-  },
-  {
+    bio: "Product executive, leader and intelligence veteran with an MBA from Tel Aviv University, deep expertise across the Argentine and Israeli tech ecosystems, and a track record of guiding startups from MVP to exit.",
+    photo: "/team/alejandro-stivelman.jpg",
+  },  {
     name: "Dan Block",
     role: "Strategic Advisor",
     group: "advisors",

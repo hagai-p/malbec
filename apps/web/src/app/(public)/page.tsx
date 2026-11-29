@@ -143,7 +143,7 @@ export default function Home() {
               Meet the team
             </Link>
           </div>
-          <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className={`mt-12 grid gap-8 sm:grid-cols-2 ${homeTeam.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
             {homeTeam.map((p) => (
               <li key={p.name} className="flex items-center gap-5 border-t border-line pt-6">
                 <Avatar person={p} />
