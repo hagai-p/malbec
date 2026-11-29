@@ -39,3 +39,73 @@ export async function getDd(id: string) {
 
 export const fmt = (iso: string | null) =>
   iso ? new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
+
+// ---------------------------------------------------------------- analytics
+export type PublicSummary = {
+  totals: { visitors: number; views: number; conversions: number; converters: number; email_clicks: number; linkedin_clicks: number; portfolio_viewers: number; contact_viewers: number };
+  weekly: { week: string; visitors: number; views: number; conversions: number }[];
+  pages: { path: string; views: number; visitors: number; avg_seconds: number }[];
+  sources: { source: string; visits: number; converted: number }[];
+  countries: { country: string; visitors: number }[];
+  devices: { device: string; visitors: number }[];
+  clicks: { target: string; kind: string; clicks: number }[];
+  campaigns: CampaignStats[];
+};
+export type CampaignStats = { slug: string; name: string; channel: string; destination: string; archived: boolean; created_at: string; opens: number; visits: number; converted: number };
+export type LpSummary = {
+  people: import("./engagement").LpPerson[];
+  sections: { path: string; readers: number; seconds: number }[];
+  documents: { title: string; readers: number; seconds: number; furthest_page: number | null; pages: number | null }[];
+};
+export type EventRow = { id: number; created_at: string; site: string; kind: string; path: string; target: string; value: number | null; visitor: string; user_id: string | null; referrer_host: string; utm_source: string; utm_medium: string; utm_campaign: string; country: string; device: string };
+
+const sinceDays = (days: number) => (days > 0 ? new Date(Date.now() - days * 86_400_000).toISOString() : "2000-01-01T00:00:00Z");
+
+async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T | null> {
+  if (!supabaseConfigured) return null;
+  const supabase = await createSessionClient();
+  const { data, error } = await supabase.rpc(fn, args);
+  if (error) console.error(`[admin] ${fn}:`, error.message);
+  return (data as T) ?? null;
+}
+
+/** Public-site summary for the last `days` days (0 = all time). Runs as the admin: RLS applies. */
+export const publicSummary = (days: number) => rpc<PublicSummary>("analytics_public", { since: sinceDays(days) });
+
+export const lpSummary = async (days: number) => {
+  const { engagement } = await import("@/content/analytics");
+  return rpc<LpSummary>("analytics_lp", { since: sinceDays(days), window_days: engagement.windowDays });
+};
+
+/** Raw events for export, newest first. */
+export async function listEvents(days: number, limit = 50_000): Promise<EventRow[]> {
+  if (!supabaseConfigured) return [];
+  const supabase = await createSessionClient();
+  const { data, error } = await supabase
+    .from("site_events")
+    .select("id,created_at,site,kind,path,target,value,visitor,user_id,referrer_host,utm_source,utm_medium,utm_campaign,country,device")
+    .gte("created_at", sinceDays(days))
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  if (error) console.error("[admin] site_events:", error.message);
+  return (data as EventRow[]) ?? [];
+}
+
+/** One investor's profile and everything they did, oldest first. */
+export async function personTimeline(id: string) {
+  if (!supabaseConfigured || !/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const supabase = await createSessionClient();
+  const [{ data: profile }, { data: acts }, { data: events }, { data: docs }] = await Promise.all([
+    supabase.from("profiles").select("id,email,full_name,firm,country,status,invited_at,last_seen_at").eq("id", id).maybeSingle(),
+    supabase.from("activity_log").select("kind,target,created_at").eq("user_id", id).order("created_at", { ascending: false }).limit(1000),
+    supabase.from("site_events").select("kind,path,target,value,created_at").eq("user_id", id).order("created_at", { ascending: false }).limit(5000),
+    supabase.from("documents").select("id,title"),
+  ]);
+  if (!profile) return null;
+  return {
+    profile: profile as Pick<Profile, "id" | "email" | "full_name" | "firm" | "country" | "status" | "invited_at" | "last_seen_at">,
+    activity: (acts ?? []) as { kind: string; target: string; created_at: string }[],
+    events: (events ?? []) as { kind: string; path: string; target: string; value: number | null; created_at: string }[],
+    documents: (docs ?? []) as { id: string; title: string }[],
+  };
+}

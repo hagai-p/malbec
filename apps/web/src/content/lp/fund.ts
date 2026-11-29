@@ -194,12 +194,12 @@ export const faq = [
 
 export const interestRanges = ["Up to $100K", "$100K – $250K", "$250K – $500K", "$500K – $1M", "Above $1M", "Not sure yet"];
 
-export const termsVersion = "2026-11-draft";
+export const termsVersion = "2026-12-draft";
 export const confidentialityTerms = [
   "The materials on this site are confidential and are shared with you personally. Please do not forward, copy or publish them, or share your access with anyone else.",
   "Nothing here is an offer to sell or a solicitation to buy any security. Any offer will be made only through the fund's formal offering documents, which prevail over anything on this site.",
   "The materials include forward-looking statements and targets. They are not guarantees. Investing in early-stage companies involves a high degree of risk, including the loss of your entire investment.",
-  "Your activity on this site, including the documents you open, is recorded.",
+  "Your activity on this site is recorded, including the sections and documents you view and the time spent on them. We use it to follow up with you and to improve these materials.",
 ];
 export const investorStatuses = [
   "Accredited investor (United States, Regulation D)",
@@ -379,5 +379,5 @@ export const importantInformation = [
   { heading: "Risk", body: ["Investing in early-stage companies is high-risk and illiquid, and may result in the loss of the entire amount invested. You should invest only if you are a sophisticated or accredited investor able to bear that loss.", "Past performance is not a guide to future performance. Valuations of unrealised investments are estimates and may not be achieved."] },
   { heading: "Forward-looking statements and third-party data", body: ["These materials contain targets, projections and other forward-looking statements based on assumptions that may prove wrong; actual results may differ materially.", "Market data come from third-party sources believed to be reliable, but no representation is made as to their accuracy or completeness."] },
   { heading: "No advice", body: ["Nothing here is legal, tax, accounting or investment advice. Please consult your own advisers before making any investment decision."] },
-  { heading: "Confidentiality", body: ["These materials are strictly confidential and were made available to you personally. By using this site you agree not to copy, forward or disclose them without the prior written consent of Malbec Ventures. Your activity on this site is recorded."] },
+  { heading: "Confidentiality", body: ["These materials are strictly confidential and were made available to you personally. By using this site you agree not to copy, forward or disclose them without the prior written consent of Malbec Ventures. Your activity on this site is recorded, including the sections and documents you view and the time spent on them."] },
 ];

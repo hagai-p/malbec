@@ -42,10 +42,10 @@ export default function Home() {
               <div className="rise rise-3">
                 <p className="text-lg leading-relaxed text-cream/90 sm:text-xl">{site.positioning}</p>
                 <div className="mt-7 flex flex-wrap gap-4">
-                  <Link href="/portfolio" className="btn-gold">
+                  <Link href="/portfolio" className="btn-gold" data-track="hero_portfolio">
                     View the portfolio
                   </Link>
-                  <Link href="/contact" className="btn-light">
+                  <Link href="/contact" className="btn-light" data-track="hero_contact">
                     Get in touch
                   </Link>
                 </div>
@@ -83,7 +83,7 @@ export default function Home() {
               <p className="eyebrow">Portfolio</p>
               <h2 className="display mt-4 max-w-xl text-3xl text-heading sm:text-5xl">Founders we are proud to stand behind.</h2>
             </div>
-            <Link href="/portfolio" className="btn-ghost">
+            <Link href="/portfolio" className="btn-ghost" data-track="home_portfolio">
               View the portfolio
             </Link>
           </div>
@@ -198,10 +198,10 @@ export default function Home() {
               Building between Israel and Latin America? <em>Pull up a chair.</em>
             </h2>
             <div className="flex flex-wrap gap-4">
-              <Link href="/contact" className="btn-wine">
+              <Link href="/contact" className="btn-wine" data-track="home_contact">
                 Get in touch
               </Link>
-              <Link href="/portfolio" className="btn-ghost">
+              <Link href="/portfolio" className="btn-ghost" data-track="home_portfolio">
                 View the portfolio
               </Link>
             </div>

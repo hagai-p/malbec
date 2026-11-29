@@ -8,6 +8,8 @@
 - Investment committee members.
 - Data-room document list.
 - Legal wording: privacy, terms, disclaimer, LP confidentiality terms (drafts in `content/legal.ts`).
+- Analytics wording to approve (Dec 2026): the new "Analytics" section of the privacy notice (`content/legal.ts`: cookie-free, no stored IP, daily-rotating visitor code, Vercel as processor, 13-month retention) and the extended LP activity notice in `content/lp/fund.ts` (sections, documents and time spent are recorded). LP terms version bumped to `2026-12-draft`.
+- Enable Vercel Web Analytics for the project (one click, see `docs/runbook.md` §5).
 - Logo source files (vector). Current mark is extracted from a PNG.
 - Fact corrected from the old site: Technisys was acquired by SoFi (not Visa). Confirm wording on the thesis page.
 

@@ -4,6 +4,7 @@ import { signOut } from "@/lib/lp-actions";
 import { lpNav } from "@/content/lp/fund";
 import { Logo } from "@/components/logo";
 import { LpNavLinks } from "./nav-links";
+import { Tracker } from "@/components/analytics/tracker";
 
 /** Frame shared by all LP pages. Holds nothing confidential: section names only. */
 export function LpFrame({ children }: { children: React.ReactNode }) {
@@ -24,6 +25,7 @@ export function LpFrame({ children }: { children: React.ReactNode }) {
         </form>
       </aside>
       <div className="min-w-0">{children}</div>
+      <Tracker site="lp" />
     </div>
   );
 }

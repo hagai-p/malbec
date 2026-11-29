@@ -198,3 +198,43 @@ export async function markHandled(form: FormData) {
   await createAdminClient().from("contact_messages").update({ handled: true }).eq("id", Number(str(form, "id")));
   revalidatePath("/lp/admin/inbox");
 }
+
+// ---------------------------------------------------------------- campaigns
+const SLUG = /^[a-z0-9][a-z0-9-]{0,47}$/;
+const CHANNELS = ["linkedin", "deck", "email", "event", "other"];
+
+export async function createCampaign(_prev: FormState, form: FormData): Promise<FormState> {
+  await requireAdmin();
+  if (!supabaseConfigured) return notReady;
+  const slug = str(form, "slug", 48).toLowerCase();
+  const name = str(form, "name", 120);
+  const channel = str(form, "channel", 20);
+  let destination = str(form, "destination", 200) || "/";
+  if (!destination.startsWith("/")) destination = `/${destination}`;
+  const errors: Record<string, string> = {};
+  if (!SLUG.test(slug)) errors.slug = "Lowercase letters, numbers and dashes, e.g. ashra-breakfast.";
+  if (!name) errors.name = "Give the campaign a name.";
+  if (!CHANNELS.includes(channel)) errors.channel = "Choose a channel.";
+  if (!/^\/($|[^/\\])/.test(destination) || destination.startsWith("/lp")) errors.destination = "A page on the public site, e.g. / or /portfolio.";
+  if (Object.keys(errors).length) return { status: "error", message: "Please check the highlighted fields.", errors };
+  const { error } = await createAdminClient().from("campaigns").insert({
+    slug, name, channel, destination,
+    utm_source: str(form, "utm_source", 80), utm_medium: str(form, "utm_medium", 80), notes: str(form, "notes", 500),
+  });
+  if (error) {
+    return error.code === "23505"
+      ? { status: "error", message: "That short link is taken.", errors: { slug: "Already used." } }
+      : { status: "error", message: "Could not save the campaign." };
+  }
+  revalidatePath("/lp/admin/campaigns");
+  return { status: "ok", message: `Created www.malbec.ventures/go/${slug}` };
+}
+
+export async function setCampaignArchived(form: FormData) {
+  await requireAdmin();
+  if (!supabaseConfigured) return;
+  const slug = str(form, "slug", 48);
+  if (!SLUG.test(slug)) return;
+  await createAdminClient().from("campaigns").update({ archived: form.get("archived") === "true" }).eq("slug", slug);
+  revalidatePath("/lp/admin/campaigns");
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/components/analytics/tracker";
 
 /**
  * View-only document display. PDFs are drawn page by page onto canvases (no browser PDF toolbar,
@@ -14,11 +15,25 @@ export function DocumentViewer({ src, isPdf, watermark }: { src: string; isPdf: 
   useEffect(() => {
     if (!isPdf) return;
     let cancelled = false;
+    let furthest = 0;
+    let pages = 0;
+    const seen = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) furthest = Math.max(furthest, Number((e.target as HTMLElement).dataset.page));
+      }),
+      { threshold: 0.5 },
+    );
+    const report = () => {
+      if (furthest) track("doc", { value: furthest, target: String(pages) });
+      furthest = 0;
+    };
+    window.addEventListener("pagehide", report);
     (async () => {
       try {
         const pdfjs = await import("pdfjs-dist");
         pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url).toString();
         const pdf = await pdfjs.getDocument({ url: src, withCredentials: true }).promise;
+        pages = pdf.numPages;
         for (let n = 1; n <= pdf.numPages && !cancelled; n++) {
           const page = await pdf.getPage(n);
           const viewport = page.getViewport({ scale: 1.6 });
@@ -28,12 +43,14 @@ export function DocumentViewer({ src, isPdf, watermark }: { src: string; isPdf: 
           canvas.className = "w-full h-auto block";
           const wrap = document.createElement("div");
           wrap.className = "relative mb-6 overflow-hidden rounded-lg border border-line bg-white shadow-sm";
+          wrap.dataset.page = String(n);
           const mark = document.createElement("div");
           mark.textContent = watermark;
           mark.className =
             "pointer-events-none absolute inset-0 flex items-center justify-center -rotate-[24deg] text-center font-sans text-[clamp(1rem,3vw,2rem)] font-medium text-accent/10 select-none";
           wrap.append(canvas, mark);
           holder.current?.append(wrap);
+          seen.observe(wrap);
           await page.render({ canvas, viewport }).promise;
         }
         if (!cancelled) setState("ready");
@@ -44,6 +61,9 @@ export function DocumentViewer({ src, isPdf, watermark }: { src: string; isPdf: 
     })();
     return () => {
       cancelled = true;
+      report();
+      seen.disconnect();
+      window.removeEventListener("pagehide", report);
     };
   }, [src, isPdf, watermark]);
 

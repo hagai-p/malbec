@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import type { FormState } from "@/lib/actions";
-import { inviteLp, postUpdate, uploadDocument } from "@/lib/admin-actions";
+import { createCampaign, inviteLp, postUpdate, uploadDocument } from "@/lib/admin-actions";
 
 const initial: FormState = { status: "idle" };
 
@@ -80,6 +80,42 @@ export function UpdateForm() {
       </div>
       <Status state={state} />
       <button type="submit" disabled={pending} className="btn-wine disabled:opacity-60">{pending ? "Publishing…" : "Publish update"}</button>
+    </form>
+  );
+}
+
+export function CampaignForm() {
+  const [state, action, pending] = useActionState(createCampaign, initial);
+  return (
+    <form action={action} noValidate className="space-y-5 rounded-xl border border-line bg-paper p-6">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Input name="name" label="Campaign name (e.g. ASHRA breakfast, Dec 2026)" state={state} required />
+        <div>
+          <label htmlFor="slug" className="label">Short link: www.malbec.ventures/go/…</label>
+          <input id="slug" name="slug" required pattern="[a-z0-9][a-z0-9-]*" placeholder="ashra-breakfast" className="field !py-2.5" />
+          {state.errors?.slug && <p className="mt-1.5 text-sm text-danger">{state.errors.slug}</p>}
+        </div>
+        <div>
+          <label htmlFor="channel" className="label">Channel</label>
+          <select id="channel" name="channel" defaultValue="linkedin" className="field !py-2.5">
+            <option value="linkedin">LinkedIn</option>
+            <option value="deck">Deck</option>
+            <option value="email">Email</option>
+            <option value="event">Event / QR code</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label htmlFor="destination" className="label">Opens page</label>
+          <input id="destination" name="destination" defaultValue="/" className="field !py-2.5" />
+          {state.errors?.destination && <p className="mt-1.5 text-sm text-danger">{state.errors.destination}</p>}
+        </div>
+        <Input name="utm_source" label="Source tag (optional, defaults to channel)" state={state} />
+        <Input name="utm_medium" label="Medium tag (optional)" state={state} />
+      </div>
+      <Input name="notes" label="Notes (optional)" state={state} />
+      <Status state={state} />
+      <button type="submit" disabled={pending} className="btn-wine disabled:opacity-60">{pending ? "Saving…" : "Create link"}</button>
     </form>
   );
 }

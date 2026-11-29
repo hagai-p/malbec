@@ -20,7 +20,7 @@ The sections below describe what is still needed for the LP site on `www.malbec.
 
 ## 1. Database (Supabase)
 1. Create a project (suggested name `malbec`, region eu-central-1).
-2. Apply `supabase/migrations/20261114000000_initial_schema.sql`.
+2. Apply the migrations in `supabase/migrations/` in order (initial schema, then analytics).
 3. Authentication settings: turn **off** "Allow new users to sign up". Add `https://www.malbec.online/**` to the redirect allow-list.
 4. Create the first admin: add a user for Hagai's email in Authentication → Users, then run
    `insert into public.profiles (id, email, full_name, role, status) select id, email, 'Hagai Platin', 'admin', 'active' from auth.users where email = '<email>';`
@@ -40,6 +40,19 @@ Verify the `malbec.ventures` sending domain and create an API key. Invitations, 
 - Final legal wording in `apps/web/src/content/legal.ts` and `content/lp/fund.ts` (confidentiality terms).
 - Upload data-room documents in `/lp/admin/documents`.
 - Send yourself an invitation and walk the whole LP flow.
+
+## 5. Analytics
+- **Vercel Web Analytics (works now):** enable once in Vercel → project `malbec-web` → Analytics → Enable
+  (https://vercel.com/hagai-5042/malbec-web/analytics). Counts public-site traffic without cookies. Free plan: page views only.
+- **First-party events (with the database):** the analytics migration creates `site_events` and `campaigns`. Nothing else to switch on:
+  the tracker on both sites starts recording as soon as the Supabase environment variables are set.
+  Optionally set `ANALYTICS_SALT` (any long random string) in Vercel; otherwise the service-role key is used as the secret for visitor hashes.
+- **Dashboard:** `/lp/admin/analytics` (traffic, sources, conversions, LP funnel, investor engagement, CSV export) and
+  `/lp/admin/campaigns` (short links `www.malbec.ventures/go/<name>` with QR codes).
+- **Retention:** anonymous public events older than 13 months are deleted nightly by `pg_cron`. If the migration reported that
+  pg_cron is unavailable, enable it (Database → Extensions) and re-run the `do $outer$ … $outer$` block at the end of the migration,
+  or run by hand: `delete from public.site_events where site = 'public' and created_at < now() - interval '13 months';`
+- **What counts as a conversion, the LP funnel and the engagement score** are set in `apps/web/src/content/analytics.ts`.
 
 ## Local development
 `cd apps/web && pnpm dev`. To see the LP site without a database: `LP_PREVIEW=1 pnpm dev` (works only in dev).

@@ -17,6 +17,14 @@ export const legal: Record<string, LegalDoc> = {
         ],
       },
       {
+        heading: "Analytics",
+        body: [
+          "We measure how this site is used: which pages are visited, how long they are read, which links are clicked, and where visitors come from (for example a link we shared on LinkedIn). We use this only in aggregate, to understand what is useful and improve the site.",
+          "We do not use cookies or similar storage on your device for this, and we do not store your IP address. Each visit is counted with a code derived from your connection that changes every day, so visits cannot be linked from one day to the next or to you. We record only your country and the type of device.",
+          "The site is hosted by Vercel, which also provides anonymous visit statistics on our behalf. Usage records are deleted after 13 months.",
+        ],
+      },
+      {
         heading: "How we use it",
         body: [
           "We use your details to reply to you, to evaluate investment opportunities you share with us, and to keep a record of our correspondence. We do not sell personal information.",

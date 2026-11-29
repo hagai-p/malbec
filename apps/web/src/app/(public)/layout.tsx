@@ -1,4 +1,6 @@
 import { Footer } from "@/components/footer";
+import { Tracker } from "@/components/analytics/tracker";
+import { VercelAnalytics } from "@/components/analytics/vercel";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -8,6 +10,8 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       </a>
       {children}
       <Footer />
+      <Tracker site="public" />
+      <VercelAnalytics />
     </div>
   );
 }
