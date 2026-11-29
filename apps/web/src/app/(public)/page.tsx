@@ -15,7 +15,7 @@ export default function Home() {
         <section className="bg-wine-950 text-cream">
           <div className="relative aspect-[1344/768] max-h-[64svh] min-h-[14rem] w-full overflow-hidden">
             <Image
-              src="/brand/hero-orange-grape-v2.jpg"
+              src="/brand/hero-orange-grape-v3.jpg"
               alt="A field at sunset: Malbec vines heavy with grapes on the left below the Buenos Aires skyline, orange trees on the right below the Tel Aviv shoreline, and the sun setting over the bay between the two cities"
               fill
               priority

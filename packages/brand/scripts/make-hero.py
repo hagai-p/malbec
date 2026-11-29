@@ -1,5 +1,6 @@
 """Build the hero image: Buenos Aires on the left with Malbec grapes below it, Tel Aviv on the right
-with orange trees below it, and the bay and sunset between the two cities.
+with orange trees below it, and one stretch of water (the Tel Aviv bay reaching the Buenos Aires port)
+and the sunset between the two cities.
 Usage: python3 scripts/make-hero.py   (run from packages/brand)
 
 Step 1 (rearrange.py) re-composes the skyline band of the original photo.
@@ -13,7 +14,7 @@ from PIL import Image, ImageFilter
 from rearrange import rearrange
 
 SRC = "assets/hero.png"
-OUT = ["assets/hero-orange-grape.jpg", "../../apps/web/public/brand/hero-orange-grape-v2.jpg"]
+OUT = ["assets/hero-orange-grape.jpg", "../../apps/web/public/brand/hero-orange-grape-v3.jpg"]
 rng = np.random.default_rng(11)
 
 # (x, y, radius) as laid out on the left of the original photo; mirrored to the right-hand
