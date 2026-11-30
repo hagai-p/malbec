@@ -104,6 +104,7 @@ export const people: Person[] = [
     group: "advisors",
     bio: "CEO of ZOOMD (TSX). Former CEO of American Express Israel.",
     photo: "/team/ido-almany.jpg",
+    linkedin: "https://www.linkedin.com/in/ido-almany/",
     es: {
       role: "Consejo Asesor",
       bio: "CEO de ZOOMD (TSX). Ex CEO de American Express Israel.",
@@ -128,6 +129,7 @@ export const people: Person[] = [
     group: "advisors",
     bio: "Product executive, leader and intelligence veteran with an MBA from Tel Aviv University, deep expertise across the Argentine and Israeli tech ecosystems, and a track record of guiding startups from MVP to exit.",
     photo: "/team/alejandro-stivelman.jpg",
+    linkedin: "https://www.linkedin.com/in/alejandro-stivelman/",
     es: {
       role: "Asesor Estratégico",
       bio: "Ejecutivo de producto, líder y veterano de inteligencia, con un MBA de la Universidad de Tel Aviv, profundo conocimiento de los ecosistemas tecnológicos de Argentina e Israel y una trayectoria guiando startups desde el MVP hasta la salida.",
@@ -138,6 +140,7 @@ export const people: Person[] = [
     group: "advisors",
     bio: "Leads Catalytic Investing at Prime Coalition. Ex Goldman Sachs.",
     photo: "/team/dan-block.jpg",
+    linkedin: "https://www.linkedin.com/in/dan-block/",
     es: {
       role: "Asesor Estratégico",
       bio: "Lidera Catalytic Investing en Prime Coalition. Ex Goldman Sachs.",
