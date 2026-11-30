@@ -1,8 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { isPreviewViewer, logActivity, requestHost, requireInvited, requireLp } from "./auth";
-import { isOnlinePreviewHost } from "./preview";
+import { isPreviewViewer, logActivity, onOnlinePreview, requestHost, requireInvited, requireLp } from "./auth";
+import { isPreviewHost } from "./preview";
 import { notifyAdmin, sendEmail } from "./email";
 import { requestOrigin } from "./origin";
 import { createAdminClient, createSessionClient, supabaseConfigured } from "./supabase/server";
@@ -17,7 +17,7 @@ export async function requestLoginLink(_prev: FormState, form: FormData): Promis
   if (!EMAIL.test(email)) return { status: "error", errors: { email: "Please enter a valid email address." } };
   // Same answer whether or not the address is invited, so the form reveals nothing.
   const answer: FormState = { status: "ok" };
-  if (!supabaseConfigured || isOnlinePreviewHost(await requestHost())) return answer; // preview: never send
+  if (!supabaseConfigured || isPreviewHost(await requestHost())) return answer; // preview address: never send
 
   const admin = createAdminClient();
   const { data: profile } = await admin.from("profiles").select("id,status,full_name").eq("email", email).maybeSingle();
@@ -44,7 +44,7 @@ export async function requestLoginLink(_prev: FormState, form: FormData): Promis
 export async function confirmLogin(form: FormData) {
   const token_hash = String(form.get("token_hash") ?? "");
   const type = String(form.get("type") ?? "");
-  if (isOnlinePreviewHost(await requestHost())) redirect("/lp");
+  if (isPreviewHost(await requestHost()) || (await onOnlinePreview())) redirect("/lp");
   if (!supabaseConfigured || !token_hash || !["magiclink", "invite"].includes(type)) redirect("/lp/login?error=link");
 
   const supabase = await createSessionClient();

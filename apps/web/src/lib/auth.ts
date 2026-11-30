@@ -1,7 +1,7 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { isOnlinePreviewHost, localPreview, PREVIEW_VIEWER_ID } from "./preview";
+import { isOnlinePreview, localPreview, PREVIEW_COOKIE, PREVIEW_VIEWER_ID } from "./preview";
 import { createAdminClient, createSessionClient, supabaseConfigured } from "./supabase/server";
 
 export type Viewer = {
@@ -32,6 +32,11 @@ export async function requestHost() {
   return ((await headers()).get("host") ?? "").split(":")[0].toLowerCase();
 }
 
+/** True when this request is the online preview (protected Vercel address + preview key cookie). */
+export async function onOnlinePreview() {
+  return isOnlinePreview(await requestHost(), (await cookies()).get(PREVIEW_COOKIE)?.value);
+}
+
 /** True for the sample viewer of either preview: never write, log or email on their behalf. */
 export const isPreviewViewer = (v: Pick<Viewer, "id">) => v.id === PREVIEW_VIEWER_ID;
 
@@ -39,9 +44,9 @@ export const isPreviewViewer = (v: Pick<Viewer, "id">) => v.id === PREVIEW_VIEWE
 export async function getViewer(): Promise<Viewer | null> {
   // Reading the request first guarantees this is never evaluated at build time,
   // so no gated page can be prerendered into static output.
-  await cookies();
+  const jar = await cookies();
   if (localPreview) return previewViewer;
-  if (isOnlinePreviewHost(await requestHost())) return onlinePreviewViewer;
+  if (isOnlinePreview(await requestHost(), jar.get(PREVIEW_COOKIE)?.value)) return onlinePreviewViewer;
   if (!supabaseConfigured) return null;
 
   const supabase = await createSessionClient();

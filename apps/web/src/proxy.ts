@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { isOnlinePreviewHost, localPreview } from "@/lib/preview";
+import { isOnlinePreview, isPreviewHost, localPreview, PREVIEW_COOKIE, previewKeyMatches } from "@/lib/preview";
 
 const LP_HOSTS = new Set(["malbec.online", "www.malbec.online"]);
 const PUBLIC_ORIGIN = "https://www.malbec.ventures";
@@ -20,8 +20,16 @@ export async function proxy(request: NextRequest) {
 
   // LP and admin pages exist only on the LP domain (and on a developer's machine). Every other
   // address, including the public domain and Vercel's own *.vercel.app addresses, gets a 404.
-  // Exception: the online preview, on this project's own *.vercel.app addresses (behind Vercel login).
-  const onlinePreview = isOnlinePreviewHost(host);
+  // Exception: the online preview (src/lib/preview.ts): protected Vercel address AND the preview key.
+  if (isLpPath && isPreviewHost(host) && previewKeyMatches(request.nextUrl.searchParams.get("preview_key") ?? undefined)) {
+    const clean = request.nextUrl.clone();
+    clean.searchParams.delete("preview_key");
+    const res = NextResponse.redirect(clean);
+    res.cookies.set(PREVIEW_COOKIE, request.nextUrl.searchParams.get("preview_key")!, { httpOnly: true, secure: true, sameSite: "lax", path: "/lp", maxAge: 60 * 60 * 12 });
+    res.headers.set("Cache-Control", "private, no-store");
+    return res;
+  }
+  const onlinePreview = isOnlinePreview(host, request.cookies.get(PREVIEW_COOKIE)?.value);
   if (isLpPath && !LP_HOSTS.has(host) && !isLocal && !onlinePreview) return notFound();
 
   // The founder DD questionnaire needs the database, which is not connected yet.
