@@ -13,7 +13,9 @@ export async function proxy(request: NextRequest) {
   const isLpPath = pathname === "/lp" || pathname.startsWith("/lp/");
 
   const isLocal = host === "localhost" || host === "127.0.0.1";
-  const notFound = () => NextResponse.rewrite(new URL("/_not-found", request.url), { status: 404 });
+  // Rewrite to an address no route matches, so Next renders its not-found page with a real 404.
+  // (Rewriting to /_not-found serves the cached static page with status 200 on Vercel.)
+  const notFound = () => NextResponse.rewrite(new URL("/__not-found", request.url), { status: 404 });
 
   // LP and admin pages exist only on the LP domain (and on a developer's machine). Every other
   // address, including the public domain and Vercel's own *.vercel.app addresses, gets a 404.
