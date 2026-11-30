@@ -87,6 +87,7 @@ export const people: Person[] = [
     group: "partners",
     bio: "30+ years in banking, fintech and digital assets across Latin America and the US. Former CFO, CRO and Global VP of OTC at Ripio. Based in Miami.",
     photo: "/team/matias-dajcz.jpg",
+    linkedin: "https://www.linkedin.com/in/mat%C3%ADas-dajcz-2031603/",
     location: "Miami",
     credentials: ["30+ years in banking, fintech and digital assets", "Latin America and the US", "Former CFO, CRO and Global VP of OTC at Ripio", "Based in Miami"],
     record: "30+ years in banking, fintech and digital assets; former CFO, CRO and Global VP of OTC at Ripio.",
