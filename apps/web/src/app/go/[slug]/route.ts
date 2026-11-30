@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { recordServerEvent } from "@/lib/analytics";
-import { createAdminClient, supabaseConfigured } from "@/lib/supabase/server";
+import { createAdminClient, serviceConfigured } from "@/lib/supabase/server";
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,47}$/;
 const SAFE_PATH = /^\/($|[^/\\])/;
@@ -18,7 +18,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
     return res;
   };
   const home = new URL("/", request.url);
-  if (!SLUG.test(slug) || !supabaseConfigured) return go(home);
+  if (!SLUG.test(slug) || !serviceConfigured) return go(home);
 
   // Read with the service role after validating the slug: visitors are anonymous.
   const { data } = await createAdminClient()

@@ -7,6 +7,9 @@ export const supabaseConfigured = Boolean(
   process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
 );
 
+/** The service-role secret is also present (server-side writes, analytics, campaign links). */
+export const serviceConfigured = supabaseConfigured && Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
+
 /** Client acting as the signed-in visitor. Row-level security applies. */
 export async function createSessionClient() {
   const store = await cookies();

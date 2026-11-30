@@ -1,7 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { getViewer } from "./auth";
-import { createAdminClient, supabaseConfigured } from "./supabase/server";
+import { createAdminClient, serviceConfigured } from "./supabase/server";
 
 /**
  * Analytics ingest, shared by /api/e (public site) and /lp/e (LP site).
@@ -92,7 +92,7 @@ function toRow(e: Incoming, site: Site, base: Omit<Row, "kind" | "path" | "targe
 
 async function write(rows: Row[]) {
   if (!rows.length) return;
-  if (!supabaseConfigured) {
+  if (!serviceConfigured) {
     if (process.env.NODE_ENV === "development") {
       console.log("[analytics]", rows.map((r) => `${r.site}:${r.kind} ${r.path} ${r.target}${r.value != null ? `=${r.value}` : ""}`).join(" | "));
     }
