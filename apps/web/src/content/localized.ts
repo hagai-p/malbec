@@ -19,7 +19,7 @@ const companyEs = (c: Company): Company => ({
   bridge: c.es ? c.es.bridge : c.bridge,
 });
 
-const personEs = (p: Person): Person => ({ ...p, role: p.es?.role ?? p.role, bio: p.es?.bio ?? p.bio });
+const personEs = (p: Person): Person => ({ ...p, role: p.es?.role ?? p.role, highlights: p.es?.highlights ?? p.highlights });
 
 export function getContent(locale: Locale) {
   if (locale === "en") {

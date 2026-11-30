@@ -71,25 +71,67 @@ export function CompanyPage({ locale, slug }: { locale: Locale; slug: string }) 
 }
 
 // ----------------------------------------------------------------------- team
-function People({ title, people, large }: { title: string; people: Person[]; large: boolean }) {
-  const grid = large ? (people.length % 3 === 0 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-4") : "md:grid-cols-2 lg:grid-cols-3";
+function Highlights({ items, small }: { items: string[]; small?: boolean }) {
+  return (
+    <ul className={`space-y-2 leading-relaxed text-muted ${small ? "text-sm" : ""}`}>
+      {items.map((h) => (
+        <li key={h} className="flex gap-3">
+          <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-gold-deep" />
+          <span>{h}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function LinkedIn({ person }: { person: Person }) {
+  if (!person.linkedin) return null;
+  return (
+    <a href={person.linkedin} target="_blank" rel="noopener noreferrer" className="mt-auto inline-block pt-5 text-sm font-medium text-accent hover:underline">
+      LinkedIn ↗<span className="sr-only"> — {person.name}</span>
+    </a>
+  );
+}
+
+/** Partners: open columns. Titles get equal height so every bio starts on the same line. */
+function Partners({ title, people }: { title: string; people: Person[] }) {
+  const cols = people.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4";
   return (
     <section className="border-t border-line py-14">
       <h2 className="eyebrow">{title}</h2>
-      <ul className={`mt-10 grid gap-x-10 gap-y-12 ${grid}`}>
+      <ul className={`mt-10 grid gap-x-10 gap-y-14 sm:grid-cols-2 ${cols}`}>
         {people.map((p) => (
-          <li key={p.name} className={large ? "" : "flex gap-5"}>
-            <Avatar person={p} size={large ? "lg" : "md"} />
-            <div className={large ? "mt-6" : ""}>
-              <h3 className={`font-display text-heading ${large ? "text-2xl" : "text-xl"}`}>{p.name}</h3>
-              <p className="mt-1 text-sm text-gold-deep">{p.role}</p>
-              <p className={`mt-4 leading-relaxed text-muted ${large ? "" : "text-sm"}`}>{p.bio}</p>
-              {p.linkedin && (
-                <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm font-medium text-accent hover:underline">
-                  LinkedIn ↗<span className="sr-only"> — {p.name}</span>
-                </a>
-              )}
+          <li key={p.name} className="flex flex-col">
+            <Avatar person={p} size="lg" />
+            <h3 className="mt-6 font-display text-2xl text-heading">{p.name}</h3>
+            <p className="mt-1 text-sm leading-5 text-gold-deep sm:min-h-10">{p.role}</p>
+            <div className="mt-5">
+              <Highlights items={p.highlights} />
             </div>
+            <LinkedIn person={p} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Advisors: equal-height cards in one row on desktop. */
+function Advisors({ title, people }: { title: string; people: Person[] }) {
+  const cols = people.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";
+  return (
+    <section className="border-t border-line py-14">
+      <h2 className="eyebrow">{title}</h2>
+      <ul className={`mt-10 grid gap-5 sm:grid-cols-2 ${cols}`}>
+        {people.map((p) => (
+          <li key={p.name} className="flex flex-col rounded-xl border border-line bg-paper p-6">
+            <Avatar person={p} />
+            <h3 className="mt-4 font-display text-xl leading-tight text-heading">{p.name}</h3>
+            <p className="mt-1 text-sm text-gold-deep">{p.role}</p>
+            <div className="mt-5">
+              <Highlights items={p.highlights} small />
+            </div>
+            <LinkedIn person={p} />
           </li>
         ))}
       </ul>
@@ -105,7 +147,7 @@ export function TeamPage({ locale }: { locale: Locale }) {
       <main id="main">
         <PageIntro eyebrow={t.eyebrow} title={t.title} lede={t.lede} />
         <div className="page pb-12">
-          {team.map((g) => <People key={g.key} title={g.title} people={g.people} large={g.size === "large"} />)}
+          {team.map((g) => (g.size === "large" ? <Partners key={g.key} title={g.title} people={g.people} /> : <Advisors key={g.key} title={g.title} people={g.people} />))}
         </div>
       </main>
     </SiteFrame>

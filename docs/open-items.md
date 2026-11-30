@@ -3,7 +3,7 @@
 - Terms per vehicle: fee, carry, minimum commitment, closing dates for Malbec POC and Malbec 1.
 - Team (roster updated from the November 2026 one-pager; edit in `apps/web/src/content/team.ts`):
   - Better photos wanted: Ido Almany, Dan Block (only 200px available in the one-pager).
-  - Dan Block's link (linkedin.com/in/dan-block, impact investing / Mercy Corps Ventures) is the best match found: confirm it is him.
+  - Bios rewritten as short points from the Sept/Nov 2026 one-pagers and public LinkedIn profiles (Dec 2026). To confirm: Dan Block (LinkedIn shows Mercy Corps Ventures; one-pager says Prime Coalition; site shows both), Franck Atlan ("orthopedic and hand surgeon, board-certified in Israel, France and Europe" is from a LinkedIn profile that lists Microsoft), Alejandro Stivelman ("founding investor" is from the September one-pager).
 - The November 2026 one-pager differs from both sites on fund facts (first cheque up to $300K; Fund 1 warehousing $1M raised closing at $2M; Fund 2 first close $5M by 31 Dec 2027; market figures; 200+ startups reviewed; 0 write-offs, 7 of 7 at or above entry; new co-investors). Not applied: confirm which numbers are current.
 - Investment committee members.
 - Data-room document list.

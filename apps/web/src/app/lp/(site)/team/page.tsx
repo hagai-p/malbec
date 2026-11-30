@@ -8,14 +8,18 @@ export const metadata: Metadata = { title: "Team & governance" };
 
 function Compact({ people }: { people: Person[] }) {
   return (
-    <ul className="grid gap-8 md:grid-cols-2">
+    <ul className="grid gap-5 sm:grid-cols-2">
       {people.map((p) => (
-        <li key={p.name} className="flex gap-5">
+        <li key={p.name} className="flex gap-5 rounded-xl border border-line p-5">
           <Avatar person={p} />
           <div>
             <h3 className="font-display text-xl text-heading">{p.name}</h3>
             <p className="text-sm text-gold-deep">{p.role}</p>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{p.bio}</p>
+            <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-muted">
+              {p.highlights.map((h) => (
+                <li key={h} className="flex gap-2"><span aria-hidden className="text-gold-deep">·</span>{h}</li>
+              ))}
+            </ul>
           </div>
         </li>
       ))}
@@ -48,7 +52,7 @@ export default function LpTeam() {
                     </div>
                   </div>
                   <ul className="mt-5 space-y-2 text-sm leading-relaxed text-cream/80">
-                    {(p.credentials ?? [p.bio]).map((c) => (
+                    {p.highlights.map((c) => (
                       <li key={c} className="flex gap-2"><span aria-hidden className="text-gold">·</span>{c}</li>
                     ))}
                   </ul>

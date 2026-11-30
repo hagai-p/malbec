@@ -9,9 +9,10 @@
  * To add a photo:      put a square image in `apps/web/public/team/` and set `photo: "/team/<file>"`.
  *                      Without a photo the site shows the person's initials.
  * To add a new group:  add a line to `teamGroups` (e.g. "Venture partners"), then use its `key`.
- * Spanish site:        each person has `es: { role, bio }`; each group has `titleEs`. If missing, English shows.
+ * To edit a bio:       edit `highlights` (short parallel points) and the same points in `es.highlights`.
+ * Spanish site:        each person has `es: { role, highlights }`; each group has `titleEs`. If missing, English shows.
  *
- * Source for the current roster: Malbec Ventures one-pager, November 2026.
+ * Sources: Malbec Ventures one-pagers (September and November 2026) and public LinkedIn profiles.
  */
 
 export type TeamGroup = {
@@ -36,18 +37,20 @@ export type Person = {
   role: string;
   /** Must match a `key` in `teamGroups`. */
   group: string;
-  bio: string;
+  /**
+   * The bio, as short parallel points (shown as a bulleted list on both sites).
+   * Keep them short and similar in length: partners 3–4 points, advisors 2–3.
+   */
+  highlights: string[];
   photo?: string;
   linkedin?: string;
   location?: string;
-  /** LP site only: short bullet points shown on partner cards instead of the bio. */
-  credentials?: string[];
   /** LP site only: one line for "The partners' own records". */
   record?: string;
   /** Keep on file but do not show on either site. */
   hidden?: boolean;
-  /** Spanish site (Argentine Spanish). */
-  es?: { role?: string; bio?: string };
+  /** Spanish site (Argentine Spanish): same points, same order. */
+  es?: { role?: string; highlights?: string[] };
 };
 
 export const people: Person[] = [
@@ -56,95 +59,134 @@ export const people: Person[] = [
     name: "Hagai Platin",
     role: "Managing Partner",
     group: "partners",
-    bio: "Tech and startups lawyer. Executed dozens of venture deals worth $450M in total, from pre-seed to round E and M&A. Ex operator and project manager. Ex Chief Engineer in the IDF Navy.",
+    highlights: [
+      "Tech and startups lawyer",
+      "Dozens of venture deals worth $450M in total, from pre-seed to round E and M&A",
+      "Former operator and project manager",
+      "Former Chief Engineer, IDF Navy",
+    ],
     photo: "/team/hagai-platin.jpg",
     linkedin: "https://www.linkedin.com/in/hagai-platin-57620225/",
-    credentials: ["Dozens of venture deals as counsel, $450M in total value", "Pre-seed to round E and M&A", "Ex operator and project manager", "Ex Chief Engineer, IDF Navy"],
     record: "Dozens of venture deals as counsel, $450M in total value, from pre-seed to round E and M&A.",
     es: {
       role: "Socio Director",
-      bio: "Abogado especializado en tecnología y startups. Participó en decenas de operaciones de venture capital por un total de US$450 millones, desde pre-seed hasta Serie E y fusiones y adquisiciones. Ex operador y gerente de proyectos. Ex Ingeniero Jefe en la Armada de Israel.",
+      highlights: [
+        "Abogado especializado en tecnología y startups",
+        "Decenas de operaciones de venture capital por US$450 millones en total, desde pre-seed hasta Serie E y fusiones y adquisiciones",
+        "Ex operador y gerente de proyectos",
+        "Ex Ingeniero Jefe de la Armada de Israel",
+      ],
     },
   },
   {
     name: "Dr. Franck Atlan",
     role: "Partner, Head of Malbec Health",
     group: "partners",
-    bio: "Clinical surgeon. Member of The Israeli Society for Health-Tech. Advised Israeli VCs on health-tech investments worth $650M in total. Ex Medical Scientist for digital health at Microsoft Israel.",
+    highlights: [
+      "Orthopedic and hand surgeon, board-certified in Israel, France and Europe",
+      "Advised Israeli VCs on health-tech investments worth $650M in total",
+      "Former Medical Scientist for digital health, Microsoft Israel",
+      "Member, The Israeli Society for Health-Tech",
+    ],
     photo: "/team/franck-atlan.jpg",
     linkedin: "https://www.linkedin.com/in/docatlan/",
-    credentials: ["Clinical surgeon", "Advised Israeli VCs on $650M of health-tech investments", "Ex Medical Scientist, digital health, Microsoft Israel", "Member, The Israeli Society for Health-Tech"],
     record: "Advised Israeli VCs on health-tech investments worth $650M in total.",
     es: {
       role: "Socio, Director de Malbec Health",
-      bio: "Cirujano clínico. Miembro de la Sociedad Israelí de Health-Tech. Asesoró a fondos de venture capital israelíes en inversiones en salud digital por un total de US$650 millones. Ex Científico Médico de salud digital en Microsoft Israel.",
+      highlights: [
+        "Cirujano ortopédico y de mano, certificado en Israel, Francia y Europa",
+        "Asesoró a fondos israelíes en inversiones en salud digital por US$650 millones en total",
+        "Ex Científico Médico de salud digital en Microsoft Israel",
+        "Miembro de la Sociedad Israelí de Health-Tech",
+      ],
     },
   },
-
   {
     name: "Matias Dajcz",
     role: "Partner, Head of US & Latin America Investor Relations",
     group: "partners",
-    bio: "30+ years in banking, fintech and digital assets across Latin America and the US. Former CFO, CRO and Global VP of OTC at Ripio. Based in Miami.",
+    highlights: [
+      "30+ years in banking, fintech and digital assets across Latin America and the US",
+      "Former CFO, CRO and Global VP of OTC at Ripio",
+      "Based in Miami",
+    ],
     photo: "/team/matias-dajcz.jpg",
     linkedin: "https://www.linkedin.com/in/mat%C3%ADas-dajcz-2031603/",
     location: "Miami",
-    credentials: ["30+ years in banking, fintech and digital assets", "Latin America and the US", "Former CFO, CRO and Global VP of OTC at Ripio", "Based in Miami"],
     record: "30+ years in banking, fintech and digital assets; former CFO, CRO and Global VP of OTC at Ripio.",
     es: {
       role: "Socio, Director de Relaciones con Inversores para EE. UU. y América Latina",
-      bio: "Más de 30 años en banca, fintech y activos digitales en América Latina y Estados Unidos. Ex CFO, CRO y Global VP of OTC de Ripio. Vive en Miami.",
+      highlights: [
+        "Más de 30 años en banca, fintech y activos digitales en América Latina y Estados Unidos",
+        "Ex CFO, CRO y Global VP of OTC de Ripio",
+        "Vive en Miami",
+      ],
     },
   },
 
   // ───────────────────────────── Advisors
-
   {
     name: "Ido Almany",
     role: "Advisory Board",
     group: "advisors",
-    bio: "CEO of ZOOMD (TSX). Former CEO of American Express Israel.",
+    highlights: ["CEO of Zoomd (TSXV: ZOMD)", "Former CEO of American Express Israel"],
     photo: "/team/ido-almany.jpg",
     linkedin: "https://www.linkedin.com/in/ido-almany/",
     es: {
       role: "Consejo Asesor",
-      bio: "CEO de ZOOMD (TSX). Ex CEO de American Express Israel.",
+      highlights: ["CEO de Zoomd (TSXV: ZOMD)", "Ex CEO de American Express Israel"],
     },
   },
   {
     name: "Javier Shocron",
     role: "Strategic Advisor",
     group: "advisors",
-    bio: "Engineer and VC investor. Chairman of the Unit 81 alumni association.",
+    highlights: ["Engineer and VC investor", "Chairman of the Unit 81 alumni association (AMIT)"],
     photo: "/team/javier-shocron.jpg",
     linkedin: "https://www.linkedin.com/in/javiershocron/",
     es: {
       role: "Asesor Estratégico",
-      bio: "Ingeniero e inversor de venture capital. Presidente de la asociación de egresados de la Unidad 81.",
+      highlights: ["Ingeniero e inversor de venture capital", "Presidente de la asociación de egresados de la Unidad 81 (AMIT)"],
     },
   },
-
   {
     name: "Alejandro Stivelman",
     role: "Strategic Advisor",
     group: "advisors",
-    bio: "Product executive, leader and intelligence veteran with an MBA from Tel Aviv University, deep expertise across the Argentine and Israeli tech ecosystems, and a track record of guiding startups from MVP to exit.",
+    highlights: [
+      "Senior product leader at Latil.io; intelligence veteran",
+      "Guides startups from MVP to exit across Argentina and Israel",
+      "MBA, Tel Aviv University; founding investor in Malbec Ventures",
+    ],
     photo: "/team/alejandro-stivelman.jpg",
     linkedin: "https://www.linkedin.com/in/alejandro-stivelman/",
     es: {
       role: "Asesor Estratégico",
-      bio: "Ejecutivo de producto, líder y veterano de inteligencia, con un MBA de la Universidad de Tel Aviv, profundo conocimiento de los ecosistemas tecnológicos de Argentina e Israel y una trayectoria guiando startups desde el MVP hasta la salida.",
+      highlights: [
+        "Líder de producto senior en Latil.io; veterano de inteligencia",
+        "Acompaña startups desde el MVP hasta la salida en Argentina e Israel",
+        "MBA de la Universidad de Tel Aviv; inversor fundador de Malbec Ventures",
+      ],
     },
-  },  {
+  },
+  {
     name: "Dan Block",
     role: "Strategic Advisor",
     group: "advisors",
-    bio: "Leads Catalytic Investing at Prime Coalition. Ex Goldman Sachs.",
+    highlights: [
+      "Leads Catalytic Investing at Prime Coalition",
+      "Former Partner at Mercy Corps Ventures",
+      "Began his career at Goldman Sachs",
+    ],
     photo: "/team/dan-block.jpg",
     linkedin: "https://www.linkedin.com/in/dan-block/",
     es: {
       role: "Asesor Estratégico",
-      bio: "Lidera Catalytic Investing en Prime Coalition. Ex Goldman Sachs.",
+      highlights: [
+        "Lidera Catalytic Investing en Prime Coalition",
+        "Ex Partner de Mercy Corps Ventures",
+        "Comenzó su carrera en Goldman Sachs",
+      ],
     },
   },
 ];
