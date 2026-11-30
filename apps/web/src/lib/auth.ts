@@ -1,6 +1,7 @@
 import "server-only";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { isOnlinePreviewHost, localPreview, PREVIEW_VIEWER_ID } from "./preview";
 import { createAdminClient, createSessionClient, supabaseConfigured } from "./supabase/server";
 
 export type Viewer = {
@@ -13,10 +14,9 @@ export type Viewer = {
   personalNote: string;
 };
 
-/** Local design preview only: never active in a production build. */
-const previewMode = process.env.NODE_ENV === "development" && process.env.LP_PREVIEW === "1";
+/** Local design preview (development only): an admin, so the admin pages can be designed too. */
 const previewViewer: Viewer = {
-  id: "00000000-0000-0000-0000-000000000000",
+  id: PREVIEW_VIEWER_ID,
   email: "preview@example.com",
   fullName: "Preview Investor",
   firm: "Example Family Office",
@@ -24,13 +24,24 @@ const previewViewer: Viewer = {
   status: "active",
   personalNote: "",
 };
+/** Online preview (behind Vercel login): a sample investor. Not an admin, so no admin pages or actions. */
+const onlinePreviewViewer: Viewer = { ...previewViewer, role: "lp" };
+
+/** The request's host name, lower-case, without port. */
+export async function requestHost() {
+  return ((await headers()).get("host") ?? "").split(":")[0].toLowerCase();
+}
+
+/** True for the sample viewer of either preview: never write, log or email on their behalf. */
+export const isPreviewViewer = (v: Pick<Viewer, "id">) => v.id === PREVIEW_VIEWER_ID;
 
 /** The signed-in person and their profile, or null. Always verified with the auth server. */
 export async function getViewer(): Promise<Viewer | null> {
   // Reading the request first guarantees this is never evaluated at build time,
   // so no gated page can be prerendered into static output.
   await cookies();
-  if (previewMode) return previewViewer;
+  if (localPreview) return previewViewer;
+  if (isOnlinePreviewHost(await requestHost())) return onlinePreviewViewer;
   if (!supabaseConfigured) return null;
 
   const supabase = await createSessionClient();
@@ -75,7 +86,7 @@ export async function requireAdmin(): Promise<Viewer> {
 }
 
 export async function logActivity(userId: string, kind: string, target = "") {
-  if (previewMode || !supabaseConfigured) return;
+  if (userId === PREVIEW_VIEWER_ID || !supabaseConfigured) return;
   const { error } = await createAdminClient().from("activity_log").insert({ user_id: userId, kind, target });
   if (error) console.error("[activity] failed to log", kind, error.message);
 }

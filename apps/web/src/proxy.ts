@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isOnlinePreviewHost, localPreview } from "@/lib/preview";
 
 const LP_HOSTS = new Set(["malbec.online", "www.malbec.online"]);
 const PUBLIC_ORIGIN = "https://www.malbec.ventures";
@@ -19,7 +20,9 @@ export async function proxy(request: NextRequest) {
 
   // LP and admin pages exist only on the LP domain (and on a developer's machine). Every other
   // address, including the public domain and Vercel's own *.vercel.app addresses, gets a 404.
-  if (isLpPath && !LP_HOSTS.has(host) && !isLocal) return notFound();
+  // Exception: the online preview, on this project's own *.vercel.app addresses (behind Vercel login).
+  const onlinePreview = isOnlinePreviewHost(host);
+  if (isLpPath && !LP_HOSTS.has(host) && !isLocal && !onlinePreview) return notFound();
 
   // The founder DD questionnaire needs the database, which is not connected yet.
   // Until it is, the links only work on a developer's machine.
@@ -36,7 +39,7 @@ export async function proxy(request: NextRequest) {
   // ---- LP paths: refresh the session and require one before anything is served.
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  const preview = process.env.NODE_ENV === "development" && process.env.LP_PREVIEW === "1";
+  const preview = localPreview || onlinePreview;
   const open = OPEN_LP_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/"));
 
   let response = NextResponse.next({ request });

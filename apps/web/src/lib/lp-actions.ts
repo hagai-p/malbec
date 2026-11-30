@@ -1,7 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { logActivity, requireInvited, requireLp } from "./auth";
+import { isPreviewViewer, logActivity, requestHost, requireInvited, requireLp } from "./auth";
+import { isOnlinePreviewHost } from "./preview";
 import { notifyAdmin, sendEmail } from "./email";
 import { requestOrigin } from "./origin";
 import { createAdminClient, createSessionClient, supabaseConfigured } from "./supabase/server";
@@ -16,7 +17,7 @@ export async function requestLoginLink(_prev: FormState, form: FormData): Promis
   if (!EMAIL.test(email)) return { status: "error", errors: { email: "Please enter a valid email address." } };
   // Same answer whether or not the address is invited, so the form reveals nothing.
   const answer: FormState = { status: "ok" };
-  if (!supabaseConfigured) return answer;
+  if (!supabaseConfigured || isOnlinePreviewHost(await requestHost())) return answer; // preview: never send
 
   const admin = createAdminClient();
   const { data: profile } = await admin.from("profiles").select("id,status,full_name").eq("email", email).maybeSingle();
@@ -43,6 +44,7 @@ export async function requestLoginLink(_prev: FormState, form: FormData): Promis
 export async function confirmLogin(form: FormData) {
   const token_hash = String(form.get("token_hash") ?? "");
   const type = String(form.get("type") ?? "");
+  if (isOnlinePreviewHost(await requestHost())) redirect("/lp");
   if (!supabaseConfigured || !token_hash || !["magiclink", "invite"].includes(type)) redirect("/lp/login?error=link");
 
   const supabase = await createSessionClient();
@@ -70,6 +72,7 @@ export async function submitAttestation(_prev: FormState, form: FormData): Promi
   if (form.get("confirm_identity") !== "on") errors.confirm_identity = "Please confirm this invitation was addressed to you.";
   if (form.get("accept_terms") !== "on") errors.accept_terms = "Please accept the confidentiality terms to continue.";
   if (Object.keys(errors).length) return { status: "error", errors };
+  if (isPreviewViewer(viewer)) redirect("/lp");
 
   const admin = createAdminClient();
   const { error: e1 } = await admin
@@ -96,6 +99,7 @@ export async function submitInterest(_prev: FormState, form: FormData): Promise<
   if (!vehicles.length) errors.vehicles = "Please choose at least one.";
   if (!interestRanges.includes(amount_range)) errors.amount_range = "Please choose a range.";
   if (Object.keys(errors).length) return { status: "error", errors };
+  if (isPreviewViewer(viewer)) return { status: "ok" }; // preview: nothing recorded or sent
 
   if (supabaseConfigured) {
     const { error } = await createAdminClient().from("lp_interest").insert({ user_id: viewer.id, vehicles, amount_range, note });

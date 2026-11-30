@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { logActivity, requireLp, type Viewer } from "@/lib/auth";
+import { isPreviewViewer, logActivity, requireLp, type Viewer } from "@/lib/auth";
 import { signOut } from "@/lib/lp-actions";
 import { lpNav } from "@/content/lp/fund";
 import { Logo } from "@/components/logo";
@@ -53,6 +53,11 @@ async function Verified({ slug, number, eyebrow, title, lede, children }: PagePr
   await logActivity(viewer.id, "page_view", slug);
   return (
     <>
+      {isPreviewViewer(viewer) && (
+        <p role="note" className="border-b border-line bg-paper px-6 py-2.5 text-center text-xs text-muted sm:px-12">
+          Preview: this is the site as a sample investor sees it. Nothing here is saved or sent.
+        </p>
+      )}
       <main id="main" className="mx-auto max-w-5xl px-6 pb-20 pt-12 sm:px-12 sm:pt-16">
         <p className="eyebrow">
           {number && <span className="mr-2 text-accent">{number} ·</span>}

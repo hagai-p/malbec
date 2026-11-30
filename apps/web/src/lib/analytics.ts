@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { getViewer } from "./auth";
+import { getViewer, isPreviewViewer } from "./auth";
 import { createAdminClient, serviceConfigured } from "./supabase/server";
 
 /**
@@ -126,7 +126,7 @@ export async function ingest(request: Request, site: Site): Promise<Response> {
   if (site === "lp") {
     const viewer = await getViewer();
     // only signed-in, attested investors; admins are not counted
-    if (!viewer || viewer.status !== "active" || viewer.role === "admin") return noContent();
+    if (!viewer || viewer.status !== "active" || viewer.role === "admin" || isPreviewViewer(viewer)) return noContent();
     user_id = viewer.id;
   }
 

@@ -55,6 +55,12 @@ Verify the `malbec.ventures` sending domain and create an API key. Invitations, 
   or run by hand: `delete from public.site_events where site = 'public' and created_at < now() - interval '13 months';`
 - **What counts as a conversion, the LP funnel and the engagement score** are set in `apps/web/src/content/analytics.ts`.
 
+## 6. LP site preview (online, behind Vercel login)
+- On: Vercel → malbec-web → Settings → Environment Variables → `LP_ONLINE_PREVIEW` = `1` (Production and Preview), then redeploy.
+  Open https://malbec-web.vercel.app/lp (sign in to Vercel when asked). You see the LP site as a sample investor, with a "Preview" banner.
+- Off: delete the variable and redeploy. Keep Vercel Deployment Protection on ("all except custom domains"): it is what keeps the preview private.
+- The preview never writes to the database or sends email; data-room files and admin pages are not available in it.
+
 ## Local development
 `cd apps/web && pnpm dev`. To see the LP site without a database: `LP_PREVIEW=1 pnpm dev` (works only in dev).
 Without a database, `/dd/preview-anything-20-chars-long` shows the DD questionnaire.

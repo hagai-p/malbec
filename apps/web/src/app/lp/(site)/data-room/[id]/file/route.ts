@@ -1,4 +1,4 @@
-import { getViewer, logActivity } from "@/lib/auth";
+import { getViewer, isPreviewViewer, logActivity } from "@/lib/auth";
 import { getDocument } from "@/lib/lp-data";
 import { createAdminClient } from "@/lib/supabase/server";
 
@@ -7,7 +7,7 @@ const TYPES: Record<string, string> = { pdf: "application/pdf", png: "image/png"
 /** Streams one data-room file to a verified, active LP and records the view. */
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const viewer = await getViewer();
-  if (!viewer || viewer.status !== "active") return new Response("Not found", { status: 404 });
+  if (!viewer || viewer.status !== "active" || isPreviewViewer(viewer)) return new Response("Not found", { status: 404 });
 
   const { id } = await params;
   const doc = await getDocument(id); // read with the viewer's own session: RLS must allow it
