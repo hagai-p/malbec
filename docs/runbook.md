@@ -43,8 +43,8 @@ Verify the `malbec.ventures` sending domain and create an API key. Invitations, 
 - Send yourself an invitation and walk the whole LP flow.
 
 ## 5. Analytics
-- **Vercel Web Analytics (works now):** enable once in Vercel → project `malbec-web` → Analytics → Enable
-  (https://vercel.com/hagai-5042/malbec-web/analytics). Counts public-site traffic without cookies. Free plan: page views only.
+- **Vercel Web Analytics (on since 30 Nov 2026):** https://vercel.com/hagai-5042/malbec-web/analytics. Counts public-site traffic without cookies. Free plan: page views only.
+  Its `/_vercel/insights/*` routes exist only in deployments made after it was enabled.
 - **First-party events (with the database):** the analytics migration creates `site_events` and `campaigns`. Nothing else to switch on:
   the tracker on both sites starts recording as soon as the Supabase environment variables are set.
   Optionally set `ANALYTICS_SALT` (any long random string) in Vercel; otherwise the service-role key is used as the secret for visitor hashes.
