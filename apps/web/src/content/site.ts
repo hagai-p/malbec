@@ -1,3 +1,4 @@
+/** Firm-level copy. Spanish versions are in content/es.ts. */
 export const site = {
   name: "Malbec Ventures",
   publicUrl: "https://www.malbec.ventures",
@@ -16,12 +17,7 @@ export const site = {
   year: 2026,
 } as const;
 
-export const nav = [
-  { href: "/", label: "Home" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/team", label: "Team" },
-  { href: "/contact", label: "Contact" },
-] as const;
+/* Navigation and page addresses (English and Spanish) live in src/i18n/config.ts and src/i18n/ui.tsx. */
 
 export const pillars = [
   {

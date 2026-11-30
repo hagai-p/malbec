@@ -3,16 +3,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { bridgeGroups, type Company } from "@/content/portfolio";
+import type { Company } from "@/content/portfolio";
 
-export function PortfolioGrid({ companies }: { companies: Company[] }) {
-  const [filter, setFilter] = useState("All");
-  const filters = ["All", "Israel", "Argentina", ...Array.from(new Set(companies.map((c) => c.sector)))];
-  const shown = companies.filter((c) => filter === "All" || c.country === filter || c.sector === filter);
+type Labels = { filter: string; all: string; readMore: string; moreTitle: string; moreText: string };
+
+export function PortfolioGrid({ companies, groups, hrefs, labels }: { companies: Company[]; groups: { key: string; title: string }[]; hrefs: Record<string, string>; labels: Labels }) {
+  const [filter, setFilter] = useState(labels.all);
+  const filters = [labels.all, "Israel", "Argentina", ...Array.from(new Set(companies.map((c) => c.sector)))];
+  const shown = companies.filter((c) => filter === labels.all || c.country === filter || c.sector === filter);
 
   return (
     <>
-      <div role="group" aria-label="Filter companies" className="flex flex-wrap gap-2">
+      <div role="group" aria-label={labels.filter} className="flex flex-wrap gap-2">
         {filters.map((f) => (
           <button
             key={f}
@@ -27,7 +29,7 @@ export function PortfolioGrid({ companies }: { companies: Company[] }) {
           </button>
         ))}
       </div>
-      {bridgeGroups.map((g) => {
+      {groups.map((g) => {
         const items = shown.filter((c) => c.group === g.key);
         if (!items.length) return null;
         return (
@@ -38,7 +40,7 @@ export function PortfolioGrid({ companies }: { companies: Company[] }) {
 
           <li key={c.slug}>
             <Link
-              href={`/portfolio/${c.slug}`}
+              href={hrefs[c.slug]}
               className="group flex h-full flex-col rounded-xl border border-line bg-paper p-7 transition-shadow hover:shadow-[0_12px_40px_-20px_rgba(78,14,37,0.35)]"
             >
               <div className="flex items-start justify-between gap-4">
@@ -52,7 +54,7 @@ export function PortfolioGrid({ companies }: { companies: Company[] }) {
               <h3 className="display mt-6 text-2xl text-heading">{c.name}</h3>
               <p className="mt-3 leading-relaxed text-muted">{c.oneLiner}</p>
               {c.bridge && <p className="mt-4 font-display italic text-gold-deep">{c.bridge}</p>}
-              <span className="mt-auto pt-6 text-sm font-medium text-accent group-hover:underline">Read more →</span>
+              <span className="mt-auto pt-6 text-sm font-medium text-accent group-hover:underline">{labels.readMore}</span>
             </Link>
           </li>
                       ))}
@@ -62,9 +64,9 @@ export function PortfolioGrid({ companies }: { companies: Company[] }) {
       })}
       <ul className="mt-12">
         <li className="flex min-h-48 flex-col justify-center rounded-xl border border-dashed border-gold-deep/50 p-7">
-          <p className="display text-2xl italic text-heading">More in the oven.</p>
+          <p className="display text-2xl italic text-heading">{labels.moreTitle}</p>
           <p className="mt-3 max-w-xl leading-relaxed text-muted">
-            Several more companies are on their way. We&apos;ll introduce them when the time is right.
+            {labels.moreText}
           </p>
         </li>
       </ul>

@@ -1,20 +1,25 @@
 import Link from "next/link";
-import { nav, site } from "@/content/site";
+import { routes, type Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+import { getContent } from "@/content/localized";
+import { navFor } from "./header";
 import { Logo } from "./logo";
 
-export function Footer() {
+export function Footer({ locale = "en" }: { locale?: Locale }) {
+  const t = ui[locale];
+  const { site } = getContent(locale);
   return (
     <footer className="bg-wine-950 text-cream/80">
       <div className="page grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Logo className="text-cream" />
+          <Logo href={routes.home[locale]} label={t.homeLabel} className="text-cream" />
           <p className="mt-6 max-w-xs font-display text-xl italic leading-snug text-cream">{site.footerLine}</p>
-          <p className="mt-6 text-xs uppercase tracking-[0.22em] text-gold">Tel Aviv — Buenos Aires</p>
+          <p className="mt-6 text-xs uppercase tracking-[0.22em] text-gold">{t.cities}</p>
         </div>
         <div>
-          <h2 className="eyebrow !text-gold">Explore</h2>
+          <h2 className="eyebrow !text-gold">{t.footer.explore}</h2>
           <ul className="mt-5 space-y-3 text-sm">
-            {nav.map((item) => (
+            {navFor(locale).map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="hover:text-cream">
                   {item.label}
@@ -24,7 +29,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h2 className="eyebrow !text-gold">Contact</h2>
+          <h2 className="eyebrow !text-gold">{t.footer.contact}</h2>
           <ul className="mt-5 space-y-3 text-sm">
             <li>
               <a href={`mailto:${site.email}`} className="hover:text-cream">
@@ -46,17 +51,13 @@ export function Footer() {
       </div>
       <div className="border-t border-cream/10">
         <div className="page flex flex-col gap-4 py-8 text-xs leading-relaxed text-cream/55 md:flex-row md:items-start md:justify-between">
-          <p className="max-w-2xl">
-            This website is for general information only. Nothing on it is an offer to sell, or a solicitation of an offer
-            to buy, any security or interest in any fund. Any such offer is made only to qualified investors through
-            confidential offering documents.
-          </p>
+          <p className="max-w-2xl">{t.footer.disclaimer}</p>
           <p className="flex shrink-0 gap-5">
-            <Link href="/legal/privacy" className="hover:text-cream">
-              Privacy
+            <Link href={routes.privacy[locale]} className="hover:text-cream">
+              {t.footer.privacy}
             </Link>
-            <Link href="/legal/terms" className="hover:text-cream">
-              Terms
+            <Link href={routes.terms[locale]} className="hover:text-cream">
+              {t.footer.terms}
             </Link>
             <span>© {site.year} Malbec Ventures</span>
           </p>

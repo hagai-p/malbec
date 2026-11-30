@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { DdForm } from "@/components/dd-form";
-import { Header } from "@/components/header";
+import { SiteFrame } from "@/components/site/frame";
 import { ddRequired, ddSteps } from "@/content/dd";
 import { getDdInvite } from "@/lib/dd";
 
@@ -40,8 +40,7 @@ async function Questionnaire({ params }: { params: Promise<{ token: string }> })
 
 export default function DdPage({ params }: { params: Promise<{ token: string }> }) {
   return (
-    <>
-      <Header />
+    <SiteFrame locale="en">
       <main id="main" className="page max-w-3xl pb-24 pt-14">
         <p className="eyebrow">Due diligence</p>
         <h1 className="display mt-4 text-4xl text-heading sm:text-5xl">Tell us the whole story.</h1>
@@ -54,6 +53,6 @@ export default function DdPage({ params }: { params: Promise<{ token: string }> 
           </Suspense>
         </div>
       </main>
-    </>
+    </SiteFrame>
   );
 }

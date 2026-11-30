@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { nav } from "@/content/site";
 
-export function MobileNav({ onDark }: { onDark: boolean }) {
+export function MobileNav({ onDark, items, labels }: { onDark: boolean; items: { href: string; label: string }[]; labels: { menu: string; close: string } }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="lg:hidden">
+    <div>
       <button
         type="button"
         aria-expanded={open}
@@ -15,12 +14,12 @@ export function MobileNav({ onDark }: { onDark: boolean }) {
         onClick={() => setOpen((v) => !v)}
         className={`btn !px-4 !py-2 border ${onDark ? "border-cream/40 text-cream" : "border-accent/25 text-accent"}`}
       >
-        {open ? "Close" : "Menu"}
+        {open ? labels.close : labels.menu}
       </button>
       {open && (
         <div id="mobile-nav" className="absolute inset-x-0 top-20 border-y border-line bg-page text-ink shadow-lg">
           <nav aria-label="Mobile" className="page flex flex-col py-4">
-            {nav.map((item) => (
+            {items.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

@@ -1,4 +1,4 @@
-type LegalDoc = { title: string; sections: { heading: string; body: string[] }[] };
+export type LegalDoc = { title: string; sections: { heading: string; body: string[] }[] };
 
 /** DRAFT wording, to be reviewed and finalised by Hagai as counsel before launch. */
 export const legal: Record<string, LegalDoc> = {
@@ -61,6 +61,72 @@ export const legal: Record<string, LegalDoc> = {
       {
         heading: "Intellectual property",
         body: ["The content and design of this website belong to Malbec Ventures or its licensors. Company names and logos belong to their respective owners."],
+      },
+    ],
+  },
+};
+
+/** Spanish courtesy translation (Argentine Spanish). The English version prevails. DRAFT, for counsel review. */
+export const legalEs: Record<string, LegalDoc> = {
+  privacy: {
+    title: "Aviso de privacidad",
+    sections: [
+      {
+        heading: "Quiénes somos",
+        body: ["Este sitio es operado por Malbec Ventures. Podés escribirnos a hagai@malbec.ventures."],
+      },
+      {
+        heading: "Qué datos recopilamos",
+        body: [
+          "Cuando nos enviás un mensaje o nos contás sobre tu compañía, recopilamos los datos que elegís darnos: tu nombre, dirección de email, organización y el contenido de tu mensaje.",
+          "Recopilamos información básica y agregada sobre las visitas a este sitio, para que funcione correctamente y para mejorarlo.",
+        ],
+      },
+      {
+        heading: "Analítica",
+        body: [
+          "Medimos cómo se usa este sitio: qué páginas se visitan, cuánto tiempo se leen, en qué enlaces se hace clic y desde dónde llegan los visitantes (por ejemplo, un enlace que compartimos en LinkedIn). Usamos esta información solo de forma agregada, para entender qué resulta útil y mejorar el sitio.",
+          "Para esto no usamos cookies ni almacenamiento similar en tu dispositivo, y no guardamos tu dirección IP. Cada visita se cuenta con un código derivado de tu conexión que cambia todos los días, de modo que las visitas no pueden vincularse de un día a otro ni con vos. Solo registramos tu país y el tipo de dispositivo.",
+          "El sitio está alojado en Vercel, que también nos provee estadísticas anónimas de visitas. Los registros de uso se eliminan a los 13 meses.",
+        ],
+      },
+      {
+        heading: "Cómo usamos los datos",
+        body: [
+          "Usamos tus datos para responderte, para evaluar las oportunidades de inversión que compartas con nosotros y para llevar un registro de nuestra correspondencia. No vendemos información personal.",
+          "Compartimos información con los proveedores que alojan este sitio y almacenan sus datos por cuenta nuestra, y cuando la ley lo exige.",
+        ],
+      },
+      {
+        heading: "Tus opciones",
+        body: ["Podés pedirnos que te mostremos, corrijamos o eliminemos la información personal que tenemos sobre vos, escribiendo a la dirección indicada arriba."],
+      },
+    ],
+  },
+  terms: {
+    title: "Términos de uso",
+    sections: [
+      {
+        heading: "Solo información",
+        body: [
+          "El contenido de este sitio se ofrece con fines informativos generales. No constituye asesoramiento de inversión, legal ni impositivo, y no debés basarte en él para tomar ninguna decisión.",
+        ],
+      },
+      {
+        heading: "No es una oferta",
+        body: [
+          "Nada de lo que se publica en este sitio constituye una oferta de venta, ni una solicitud de oferta de compra, de valores negociables o de participaciones en ningún fondo administrado o asesorado por Malbec Ventures. Cualquier oferta de ese tipo se hará únicamente a inversores calificados, solo mediante documentos de oferta confidenciales y solo en jurisdicciones donde sea legal.",
+        ],
+      },
+      {
+        heading: "Compañías del portfolio",
+        body: [
+          "Las referencias a compañías del portfolio son ilustrativas y no constituyen una recomendación de ninguna compañía ni valor negociable. Los resultados pasados no garantizan resultados futuros.",
+        ],
+      },
+      {
+        heading: "Propiedad intelectual",
+        body: ["El contenido y el diseño de este sitio pertenecen a Malbec Ventures o a sus licenciantes. Los nombres y logos de las compañías pertenecen a sus respectivos titulares."],
       },
     ],
   },

@@ -19,6 +19,8 @@ export const trackedClicks: Record<string, string> = {
   hero_contact: "Home hero: Get in touch",
   home_portfolio: "Home: View the portfolio",
   home_contact: "Home: Get in touch",
+  lang_es: "Switched to Spanish",
+  lang_en: "Switched to English",
 };
 
 /** data-track names whose click also counts as a conversion. */
