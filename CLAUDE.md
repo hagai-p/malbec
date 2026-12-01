@@ -36,7 +36,8 @@ Work is split into two Claude sessions on this same repo and Vercel project. Sta
 `pnpm dev` · `pnpm build` · `pnpm lint`
 
 ## Access rules (do not weaken)
-- Every LP page renders through `LpPage` (`components/lp/shell.tsx`) or calls `requireLp()` / `requireAdmin()` itself. `getViewer()` reads cookies first so gated pages are never prerendered.
+- Every LP page renders through `LpPage` (`components/lp/shell.tsx`) or calls `requireLp()` / `requireAdmin()` itself. Investor-portal pages (`/lp/portal`) render through `PortalPage` (`components/lp/portal-shell.tsx`), which calls `requireInvestor()` (active LP with `portal_access`, or an admin).
+- Portal reads (`lib/portal.ts`) always filter by the viewer's own id as well as RLS, because admins can read every investor's rows. `getViewer()` reads cookies first so gated pages are never prerendered.
 - `proxy.ts` also requires a session for all `/lp/*` paths except login and link confirmation.
 - Reads use the visitor's session (row-level security applies). The service-role client is used only after an explicit check, for writes, for streaming data-room files, for validated analytics beacons (`/api/e`, `/lp/e`, user id taken from the session) and for campaign-link lookups (`/go/<slug>`).
 - After changing LP pages, run `pnpm build` and confirm no LP-only text appears in `.next/static` or prerendered HTML.

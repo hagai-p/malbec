@@ -12,6 +12,8 @@ export type Viewer = {
   role: "admin" | "lp";
   status: "invited" | "active" | "suspended";
   personalNote: string;
+  /** Active investor: may use the investor portal (/lp/portal). Set by an admin. */
+  portalAccess: boolean;
 };
 
 /** Local design preview (development only): an admin, so the admin pages can be designed too. */
@@ -23,6 +25,7 @@ const previewViewer: Viewer = {
   role: "admin",
   status: "active",
   personalNote: "",
+  portalAccess: true,
 };
 /** Online preview (behind Vercel login): a sample investor. Not an admin, so no admin pages or actions. */
 const onlinePreviewViewer: Viewer = { ...previewViewer, role: "lp" };
@@ -55,7 +58,7 @@ export async function getViewer(): Promise<Viewer | null> {
 
   const { data: p } = await supabase
     .from("profiles")
-    .select("id,email,full_name,firm,role,status,personal_note,access_expires_at")
+    .select("id,email,full_name,firm,role,status,personal_note,access_expires_at,portal_access")
     .eq("id", user.id)
     .maybeSingle();
   if (!p) return null;
@@ -63,7 +66,7 @@ export async function getViewer(): Promise<Viewer | null> {
 
   return {
     id: p.id, email: p.email, fullName: p.full_name, firm: p.firm,
-    role: p.role, status: p.status, personalNote: p.personal_note,
+    role: p.role, status: p.status, personalNote: p.personal_note, portalAccess: Boolean(p.portal_access),
   };
 }
 
@@ -72,6 +75,13 @@ export async function requireLp(): Promise<Viewer> {
   const viewer = await getViewer();
   if (!viewer || viewer.status === "suspended") redirect("/lp/login");
   if (viewer.status === "invited") redirect("/lp/welcome");
+  return viewer;
+}
+
+/** Gate for the investor portal: an active LP whom an admin has marked as an investor (or an admin). */
+export async function requireInvestor(): Promise<Viewer> {
+  const viewer = await requireLp();
+  if (!viewer.portalAccess && viewer.role !== "admin") redirect("/lp");
   return viewer;
 }
 

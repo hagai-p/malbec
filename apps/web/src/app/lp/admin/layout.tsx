@@ -8,6 +8,7 @@ export const metadata: Metadata = { title: "Admin" };
 
 const tabs = [
   { href: "/lp/admin", label: "Investors" },
+  { href: "/lp/admin/portal", label: "Investor portal" },
   { href: "/lp/admin/analytics", label: "Analytics" },
   { href: "/lp/admin/campaigns", label: "Campaigns" },
   { href: "/lp/admin/activity", label: "Activity" },

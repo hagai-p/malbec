@@ -36,6 +36,9 @@ export default function Login({ searchParams }: { searchParams: Promise<{ error?
             Access is by invitation. Enter the email address your invitation was sent to and we&apos;ll email you a
             one-time sign-in link. No password needed.
           </p>
+          <p className="mt-3 leading-relaxed text-muted">
+            Already a Malbec investor? Sign in the same way and you&apos;ll go straight to your investor portal.
+          </p>
           <div className="mt-8">
             <Suspense>
               <LinkError searchParams={searchParams} />

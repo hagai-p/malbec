@@ -51,9 +51,12 @@ export async function confirmLogin(form: FormData) {
   const { data, error } = await supabase.auth.verifyOtp({ token_hash, type: type as "magiclink" | "invite" });
   if (error || !data.user) redirect("/lp/login?error=link");
 
-  await createAdminClient().from("profiles").update({ last_seen_at: new Date().toISOString() }).eq("id", data.user.id);
+  const { data: p } = await createAdminClient()
+    .from("profiles").update({ last_seen_at: new Date().toISOString() }).eq("id", data.user.id)
+    .select("status,portal_access").maybeSingle();
   await logActivity(data.user.id, "login");
-  redirect("/lp");
+  // Active investors land in their portal; prospects (and anyone still to attest) on the LP site.
+  redirect(p?.status === "active" && p.portal_access ? "/lp/portal" : "/lp");
 }
 
 export async function signOut() {
@@ -87,7 +90,7 @@ export async function submitAttestation(_prev: FormState, form: FormData): Promi
   }
   await logActivity(viewer.id, "attestation", investor_status);
   await notifyAdmin("LP accepted invitation", `${viewer.fullName} (${viewer.email}) has entered the investor site.`);
-  redirect("/lp");
+  redirect(viewer.portalAccess ? "/lp/portal" : "/lp");
 }
 
 export async function submitInterest(_prev: FormState, form: FormData): Promise<FormState> {

@@ -64,6 +64,12 @@ Verify the `malbec.ventures` sending domain and create an API key. Invitations, 
 - The preview never writes to the database or sends email; data-room files and admin pages are not available in it.
 - Incident, 30 Nov 2026: the first version allowed the production alias and was publicly reachable there for about 4 minutes (16:06–16:10 UTC); fixed by the two-lock design above.
 
+## 7. Investor portal (active investors)
+- Two audiences, one sign-in at `www.malbec.online/lp/login`. Prospects see the fund materials (`/lp`). People marked as investors also get a private portal at `/lp/portal` (their commitment, capital called, paid in, unfunded, distributions, NAV, TVPI/DPI, per vehicle, and their own documents) and land there after signing in.
+- To set up an investor: invite them on Admin → Investors (as for a prospect), then Admin → Investor portal → "Make investor" → "Figures & documents": enter the figures per vehicle with an "as of" date, and upload their statements and notices. Uploading can email them a notice with no details in it.
+- Their documents are stored in the private `investor-docs` bucket and streamed only after the app confirms, with the investor's own session, that the document is theirs. Investors can open and save their own documents.
+- Tables: `holdings` (one row per investor per vehicle) and `investor_documents` (migrations `20261202000000_investor_portal`, `20261202000001_investor_portal_policy_tidy`, applied 1 Dec 2026). The online preview shows a sample investor with made-up figures.
+
 ## Local development
 `cd apps/web && pnpm dev`. To see the LP site without a database: `LP_PREVIEW=1 pnpm dev` (works only in dev).
 Without a database, `/dd/preview-anything-20-chars-long` shows the DD questionnaire.

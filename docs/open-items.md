@@ -30,6 +30,12 @@
 
 Sources for content: "ARG VC Ecosystem as an Export Story" (ASHRA, 18.8.26) and "The Argentine Tech Opportunity" (Ambassador's residence, Aug 2026), both in Gmail. Structure borrowed from the E44, iAngels and Breeze decks; none of their figures or wording is used.
 
+## Investor portal (Dec 2026)
+
+- Approve the portal wording: footer disclaimer ("Figures are unaudited … statements and the fund documents prevail"), the TVPI/DPI explanation, and the new-document email.
+- Confirm the metrics shown (commitment, called, paid in, unfunded, distributions, NAV, TVPI, DPI) and whether NAV should be shown before the first audited statement.
+- Figures per investor are entered by hand in Admin; quarterly history is not kept (the portal shows the latest position). Say if you want a quarter-by-quarter history.
+
 ## Design (decided Nov 2026)
 
 - Public site: Estate (cream, wine, gold, Playfair Display). LP site and admin: Gallery (white, Malbec red, navy, Inter Tight). Set in `apps/web/src/app/globals.css`; the LP look is applied in `src/app/lp/layout.tsx`.

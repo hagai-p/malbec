@@ -58,6 +58,11 @@ async function Verified({ slug, number, eyebrow, title, lede, children }: PagePr
           Preview: this is the site as a sample investor sees it. Nothing here is saved or sent.
         </p>
       )}
+      {viewer.portalAccess && (
+        <p className="border-b border-line bg-paper px-6 py-2.5 text-sm sm:px-12">
+          You are a Malbec investor. <a href="/lp/portal" className="text-accent underline">Go to your investor portal</a>
+        </p>
+      )}
       <main id="main" className="mx-auto max-w-5xl px-6 pb-20 pt-12 sm:px-12 sm:pt-16">
         <p className="eyebrow">
           {number && <span className="mr-2 text-accent">{number} ·</span>}
