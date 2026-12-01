@@ -25,6 +25,13 @@ One repo for everything Malbec Ventures runs. First mission: the websites.
 - Analytics: conversions, the LP funnel and engagement weights live in `apps/web/src/content/analytics.ts`. Track a button with `data-track="<name>"`; mailto and LinkedIn links are tracked automatically. Public-site analytics must stay cookie-free and storage-free (no consent banner); the LP site is never sent to third-party analytics.
 - Anything marked `TO CONFIRM` in content is a placeholder awaiting Hagai's input; see `docs/open-items.md`.
 
+## Two working sessions (from Dec 2026)
+Work is split into two Claude sessions on this same repo and Vercel project. Stay in your lane:
+- **Public site session** (www.malbec.ventures): `src/app/(public)`, `components/site`, `components/header.tsx`, `footer.tsx`, `mobile-nav.tsx`, `portfolio-grid.tsx`, `src/i18n`, `content/site.ts`, `content/es.ts`, `content/legal.ts`, `public/brand`, `packages/brand`.
+- **LP site session** (www.malbec.online): `src/app/lp` (site and admin), `components/lp`, `components/admin`, `content/lp`, `src/lib` (auth, actions, analytics, preview), `src/proxy.ts`, `supabase/migrations`, the LP go-live steps.
+- **Shared, change with care** (pull first, keep the change small, mention it in the commit): `content/team.ts`, `content/portfolio.ts`, `content/analytics.ts`, `globals.css`, `next.config.ts`, `package.json`. Access rules (`proxy.ts`, `lib/auth.ts`, `lib/preview.ts`) belong to the LP session only.
+- Always `git pull --rebase` before starting and before pushing; push small commits to `main` (every push deploys). Commit as `git -c user.name="Malbec Ventures" -c user.email="noreply@malbec.invalid"`.
+
 ## Commands (in `apps/web`)
 `pnpm dev` · `pnpm build` · `pnpm lint`
 
