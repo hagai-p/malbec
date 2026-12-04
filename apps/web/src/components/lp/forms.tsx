@@ -85,7 +85,7 @@ export function InterestForm({ ranges }: { ranges: readonly string[] }) {
       <fieldset aria-describedby="vehicles-error">
         <legend className="label">I&apos;m interested in</legend>
         <div className="grid gap-3 sm:grid-cols-2">
-          {[["poc", "Malbec POC", "$5M"], ["malbec-1", "Malbec 1", "$25M target"]].map(([value, name, size]) => (
+          {[["poc", "Malbec POC", "$2M"], ["malbec-1", "Malbec 1", "$10M target"]].map(([value, name, size]) => (
             <label key={value} className="flex cursor-pointer items-start gap-3 rounded-md border border-line p-4 has-[:checked]:border-accent has-[:checked]:bg-sand/50">
               <input type="checkbox" name="vehicles" value={value} className="mt-1 accent-accent" />
               <span>

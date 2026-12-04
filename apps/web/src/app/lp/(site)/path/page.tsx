@@ -25,7 +25,6 @@ export default function Path() {
               <div className="space-y-4 leading-relaxed">
                 <p className="text-lg text-ink/85">{v.summary}</p>
                 <p className="text-muted"><span className="eyebrow mr-3">What it proves</span>{v.proves}</p>
-                {v.key === "poc" && <p className="text-muted"><span className="eyebrow mr-3">Initial closing</span>$1M</p>}
                 {v.open && <p className="text-muted"><span className="eyebrow mr-3">First cheque</span>{v.key === "poc" ? "Up to $250K" : "Up to $500K, follow-on up to $3M"}</p>}
               </div>
             </li>

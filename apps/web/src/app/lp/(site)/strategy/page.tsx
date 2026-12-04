@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Bubbles, Contrast, StackedBars, Timeline } from "@/components/figures";
 import { Block, Facts, LpPage } from "@/components/lp/shell";
-import { afterTheCheque, alphaLevers, construction, contrast, deployment, processTimeline, sourcingNetwork, vehiclePillars, whyThroughMalbec } from "@/content/lp/fund";
+import { afterTheCheque, alphaLevers, communities, construction, contrast, deployment, israeliValue, physicalAi, processTimeline, sourcingNetwork, vehiclePillars, whyThroughMalbec } from "@/content/lp/fund";
 import { sectors } from "@/content/site";
 
 export const metadata: Metadata = { title: "Strategy" };
@@ -39,6 +39,28 @@ export default function Strategy() {
         </div>
       </Block>
 
+      <Block title={israeliValue.title} note={israeliValue.note}>
+        <ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          {israeliValue.items.map((v) => (
+            <li key={v.title} className="bg-paper p-6">
+              <h3 className="font-display text-lg text-heading">{v.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{v.text}</p>
+            </li>
+          ))}
+        </ul>
+      </Block>
+
+      <Block title={communities.title} note={communities.note}>
+        <ul className="grid gap-4 md:grid-cols-3">
+          {communities.items.map((c) => (
+            <li key={c.title} className="rounded-xl bg-wine-900 p-6 text-cream">
+              <h3 className="font-display text-xl">{c.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-cream/80">{c.text}</p>
+            </li>
+          ))}
+        </ul>
+      </Block>
+
       <Block title="How we create returns" note="Structural advantages that compound before any company outperforms.">
         <ol className="grid gap-px overflow-hidden rounded-xl bg-wine-800/60 sm:grid-cols-2 lg:grid-cols-5">
           {alphaLevers.map((l) => (
@@ -63,6 +85,19 @@ export default function Strategy() {
           ))}
         </ul>
         <p className="mt-4 text-sm text-muted">Opportunistically, for exceptional founders: {sectors.opportunistic.join(" and ")}.</p>
+        <section className="mt-8 rounded-xl bg-wine-950 p-7 text-cream sm:p-9">
+          <h3 className="display text-2xl sm:text-3xl">{physicalAi.title}</h3>
+          <p className="mt-4 max-w-3xl leading-relaxed text-cream/85">{physicalAi.text}</p>
+          <ul className="mt-7 grid gap-px overflow-hidden rounded-lg bg-cream/10 sm:grid-cols-2">
+            {physicalAi.companies.map((c) => (
+              <li key={c.name} className="bg-wine-950 p-5">
+                <p className="font-display text-lg text-gold">{c.name}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-cream/75">{c.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-sm text-cream/70">{physicalAi.pipeline}</p>
+        </section>
       </Block>
 
       <Block title="It starts with sourcing">

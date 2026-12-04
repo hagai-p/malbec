@@ -36,6 +36,13 @@ Sources for content: "ARG VC Ecosystem as an Export Story" (ASHRA, 18.8.26) and 
 - Confirm the metrics shown (commitment, called, paid in, unfunded, distributions, NAV, TVPI, DPI) and whether NAV should be shown before the first audited statement.
 - Figures per investor are entered by hand in Admin; quarterly history is not kept (the portal shows the latest position). Say if you want a quarter-by-quarter history.
 
+## LP content revision (4 Dec 2026)
+
+- Fund sizes now POC $2M, Malbec 1 $10M, Malbec 2 $25M everywhere on the LP site. To check against the smaller sizes: Malbec 1 "20–30 companies" and "follow-on up to $3M per company", and the first-cheque sizes ($250K POC, $500K Malbec 1).
+- New drafts to approve: the "Access" section (Opportunity), "What we bring to Israeli startups" and "Cross-border communities" (Strategy), and "Physical AI" (Strategy; REplace and Nandi are framed as AI for the physical economy, Satellites on Fire named from the pipeline).
+- Portfolio and track record now use the Malbec Manager (Base44) records as of 4 Dec 2026: cheques, entry and latest valuations, $459K deployed, $716K fair value, 1.56x gross. Update `holdings` in `content/lp/fund.ts` when the records change.
+- For LPs page still says 12+ investors, > $1M committed, and countries incl. Uruguay and Mexico. Malbec Manager shows 23 investors, $541.6K committed ($471.6K paid in, $560K soft), in Israel, US, Argentina, Panama, UK and Portugal. Not changed: confirm which to show.
+
 ## Guests (Dec 2026)
 
 - Guests enter with their email only (no code), by Hagai's decision. Revisit before the guest list grows beyond close partners; adding an emailed code later is a small change.

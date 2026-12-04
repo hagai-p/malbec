@@ -33,14 +33,13 @@ export const vehicles = [
   {
     key: "poc",
     name: "Malbec POC",
-    size: "$5M",
+    size: "$2M",
     status: "Open",
     open: true,
     summary: "The proof of concept. A concentrated first portfolio that shows the cross-border thesis working with real companies and real co-investors.",
     proves: "Proprietary deal flow in both countries, the ability to lead and co-invest, and early mark-ups.",
     terms: [
-      { label: "Size", value: "$5M" },
-      { label: "Initial closing", value: "$1M" },
+      { label: "Size", value: "$2M" },
       { label: "First cheque", value: "Up to $250K" },
       { label: "Management fee", value: TBC },
       { label: "Carried interest", value: TBC },
@@ -55,13 +54,13 @@ export const vehicles = [
   {
     key: "malbec-1",
     name: "Malbec 1",
-    size: "$25M",
+    size: "$10M",
     status: "Open",
     open: true,
     summary: "The first institutional fund: 20–30 companies from pre-seed to Series A, with reserves to follow the winners.",
     proves: "The model at fund scale, with a full reserve strategy and institutional reporting.",
     terms: [
-      { label: "Target size", value: "$25M" },
+      { label: "Target size", value: "$10M" },
       { label: "First closing", value: TBC },
       { label: "First cheque", value: "Up to $500K" },
       { label: "Follow-on", value: "Up to $3M per company" },
@@ -78,12 +77,12 @@ export const vehicles = [
   {
     key: "malbec-2",
     name: "Malbec 2",
-    size: "$50M",
+    size: "$25M",
     status: "Future",
     open: false,
     summary: "The successor fund, extending the corridor across Latin America with a larger cheque and deeper reserves.",
     proves: "Malbec as the standing bridge between Israel and Latin America.",
-    terms: [{ label: "Target size", value: "$50M" }],
+    terms: [{ label: "Target size", value: "$25M" }],
   },
 ];
 
@@ -142,21 +141,54 @@ export const lpPortfolio = [
   { name: "Nandi", country: "Israel", sector: "Agri-Tech", round: "$1.5M raised", coInvestors: TBC, role: "Investor", note: "Herd-management SaaS. Israeli technology aimed squarely at Argentina's cattle industry." },
   { name: "Dtect Vision", country: "Israel", sector: "Cybersecurity", round: "$300K bridge · $5.4M raised in total", coInvestors: TBC, role: "Led the bridge round", note: "Patented deepfake detection for financial institutions. Selected for Google's AI First Accelerator." },
   { name: "Motivia", country: "Argentina", sector: "Digital Health", round: "$1.2M seed", coInvestors: "Alaya Capital, Sancor Seguros Ventures", role: "Investor", note: "Chronic-care management app; clinical trials showed 87% fewer hospital readmissions." },
-  { name: "WATCHIT", country: "Israel", sector: "AI", round: "$6M raised", coInvestors: TBC, role: "Investor", note: "Collision prevention for boats, with Ferretti Group and Azimut as customers." },
+  { name: "WATCHIT", country: "Israel", sector: "Marine-tech · Physical AI", round: "$6M raised", coInvestors: TBC, role: "Investor", note: "Collision prevention for boats, with Ferretti Group and Azimut as customers." },
   { name: "BloomX", country: "Israel", sector: "Agri-Tech", round: "$13M Series A · $20M raised in total", coInvestors: "Elah Fund (lead)", role: "Investor", note: "Robotic pollination; expanding in Latin America and entering the US." },
   { name: "ZULA Cybersecurity", country: "Argentina", sector: "Cybersecurity", round: "$300K raised", coInvestors: TBC, role: "Investor", note: "Human-risk reduction through attack simulation and awareness training." },
 ];
 
-export const pipeline = [
-  "Propin", "Satellites on Fire", "Drift Sense", "Biomakers", "Propello", "Better.Charge",
-  "Chatty", "Teamcubation", "Kabuta", "Cydome Security", "BiggerPicture.AI", "ProScout",
+/** Next investments, from the Malbec Manager app (status "pipeline"), 4 Dec 2026. */
+export const nextInvestments = [
+  { name: "Propin", sector: "Geo-tech", stage: "Pre-seed" },
+  { name: "BiggerPicture.AI", sector: "SaaS", stage: "Seed" },
+  { name: "Sigma", sector: "Fintech", stage: "Pre-seed" },
 ];
+
+export const pipeline = [
+  "Satellites on Fire", "Drift Sense", "Biomakers", "Propello", "Better.Charge",
+  "Chatty", "Teamcubation", "Kabuta", "Cydome Security", "ProScout",
+];
+
+/**
+ * Fund records, from the Malbec Manager app (Base44), as of 4 December 2026.
+ * cheque = Malbec's investment; entry = company valuation at investment; current = latest valuation (mark).
+ * Marks are unaudited and gross of fees. Update here when the records change.
+ */
+export const recordsAsOf = "4 December 2026";
+export const holdings = [
+  { name: "REplace", date: "Mar 2025", sector: "Energy-tech", stage: "Seed", cheque: 23_560, entry: 5_900_000, current: 15_000_000 },
+  { name: "Dtect Vision", date: "Jan 2026", sector: "Cyber", stage: "Seed bridge", cheque: 145_000, entry: 12_000_000, current: 15_000_000 },
+  { name: "Nandi", date: "Mar 2026", sector: "Agri-tech", stage: "Seed", cheque: 50_000, entry: 6_300_000, current: 10_000_000 },
+  { name: "Motivia", date: "Apr 2026", sector: "Digital health", stage: "Pre-seed", cheque: 50_000, entry: 6_000_000, current: 15_000_000 },
+  { name: "WATCHIT", date: "May 2026", sector: "Marine-tech", stage: "Seed", cheque: 100_000, entry: 10_000_000, current: 18_000_000 },
+  { name: "ZULA Cybersecurity", date: "Oct 2026", sector: "Cyber", stage: "Pre-seed", cheque: 50_000, entry: 4_000_000, current: 4_000_000 },
+  { name: "BloomX", date: "Oct 2026", sector: "Agri-tech", stage: "Series A", cheque: 40_000, entry: 17_500_000, current: 17_500_000 },
+];
+
+const invested = holdings.reduce((a, h) => a + h.cheque, 0);
+const fairValue = holdings.reduce((a, h) => a + (h.cheque * h.current) / h.entry, 0);
+export const money = (n: number) =>
+  n >= 1_000_000 ? `$${(n / 1_000_000).toFixed(n % 1_000_000 ? 1 : 0)}M` : `$${Math.round(n / 1000)}K`;
+export const portfolioTotals = {
+  invested, fairValue, moic: fairValue / invested,
+  upRounds: holdings.filter((h) => h.current > h.entry).length,
+  atEntry: holdings.filter((h) => h.current === h.entry).length,
+};
 
 export const trackRecord = [
   { value: "7", label: "portfolio companies" },
   { value: "250+", label: "startups evaluated" },
   { value: "11", label: "co-investing funds" },
-  { value: TBC, label: "capital deployed to date" },
+  { value: money(invested), label: "capital deployed to date" },
 ];
 
 /** Derived from the roster in content/team.ts (the `record` line on each partner). */
@@ -184,7 +216,7 @@ export const investorBase = {
 };
 
 export const faq = [
-  { q: "What exactly can I commit to today?", a: "Two vehicles are open: the $5M Malbec POC and the $25M Malbec 1 fund. You can indicate interest in either or both below; an indication is not binding." },
+  { q: "What exactly can I commit to today?", a: "Two vehicles are open: the $2M Malbec POC and the $10M Malbec 1 fund. Malbec 2, a $25M fund, follows. You can indicate interest in either or both below; an indication is not binding." },
   { q: "How are investments held before the fund's closing?", a: "Investments made during the warehousing period are held by a trustee, IBI Capital, on behalf of the investors." },
   { q: "How do you split capital between the two countries?", a: "Around 75% in Israeli companies and 25% in Argentine companies. Many sit on both sides: Israeli companies with Argentine teams or markets, and the reverse." },
   { q: "Do you lead rounds?", a: "We co-invest with reputable funds and lead when our involvement makes the difference, as we did with Dtect Vision's bridge round." },
@@ -219,12 +251,12 @@ export const execSummary = [
   { lead: "The same trade, one generation later.", text: "Venture capital turned Israel from an orange exporter into an $85B high-tech exporter. Argentina stands where Israel once stood." },
   { lead: "The entry price.", text: "Seed rounds price at about $3M in Argentina against about $8M in Israel, with almost no competing term sheets." },
   { lead: "Smart money is already moving.", text: "RIGI, Stargate Argentina, a seven-year high in exits, and Israel's first export-credit line to Argentina in twenty years." },
-  { lead: "Seven companies, one bridge.", text: "250+ startups evaluated, seven investments made, alongside funds such as Techstars, Gravity Climate and Alaya Capital." },
+  { lead: "Seven companies, one bridge.", text: "250+ startups evaluated, seven investments made, alongside funds such as Techstars, Gravity Climate and Alaya Capital. Five are already marked up." },
 ];
 
 export const glance = [
-  { value: "$5M", label: "Malbec POC", note: "Initial closing $1M · open" },
-  { value: "$25M", label: "Malbec 1", note: "Target · open" },
+  { value: "$2M", label: "Malbec POC", note: "Open" },
+  { value: "$10M", label: "Malbec 1", note: "Target · open · then Malbec 2, $25M" },
   { value: "Pre-seed → A", label: "Stage", note: "Data-driven B2B" },
   { value: "20–30", label: "Companies per fund", note: "75% Israel · 25% Argentina" },
   { value: "$250K · $500K", label: "First cheque, up to", note: "POC · Malbec 1" },
@@ -290,13 +322,31 @@ export const alphaLevers = [
   { n: "05", title: "Exit where multiples are highest", number: "$8B", text: "of Argentine M&A in 2024, a seven-year high." },
 ];
 
+/** Opportunity page, first block: the access argument. Drafted Dec 2026; to approve (docs/open-items.md). */
+export const access = {
+  line: "In early-stage venture, returns follow access: seeing the best founders first, and being the investor they choose. Ours runs both ways between Israel and Latin America.",
+  advantages: [
+    { title: "First call in two ecosystems", text: "Partners rooted in Tel Aviv and Buenos Aires, so founders on both sides meet us before they meet the market." },
+    { title: "Inside Israel's founder networks", text: "IDF alumni networks (Navy, Air Force, 8200, 81, Talpiot), universities and tech-transfer offices, government innovation agencies and Israel's angel community." },
+    { title: "Latin America's best, before the crowd", text: "ARCAP and local funds, INTA and CONICET research hubs, embassies and chambers. With about 20 active venture funds in Argentina against 800+ in Israel, the best founders are not yet fought over." },
+    { title: "Founders choose us for the other side", text: "Israeli startups want Latin American customers and engineers; Latin American startups want the Israeli playbook and investors. We are the bridge they need, so we see the deal early and win the allocation." },
+    { title: "A seat in the rounds that matter", text: "We co-invest with funds such as Techstars, Gravity Climate, Alaya Capital and Elah Fund, and lead when it makes the difference, as in Dtect Vision's bridge round." },
+  ],
+  proof: [
+    { value: "250+", label: "startups evaluated" },
+    { value: "7", label: "investments made" },
+    { value: "11", label: "co-investing funds" },
+    { value: "800+ · ~20", label: "competing funds, Israel · Argentina" },
+  ],
+};
+
 export const contrast = {
   others: "Two distant markets, a currency with a past, and nobody to call on the ground.",
   we: "One corridor: the same trade Israeli investors already watched work, one generation later, at the entry price.",
 };
 
 export const whyThroughMalbec = [
-  { title: "Access", text: "The Israel–LATAM bridge is our core thesis, not a side pocket." },
+  { title: "Access", text: "First call for the best founders in Israel and Latin America. The bridge is our core thesis, not a side pocket." },
   { title: "Selection", text: "250+ startups evaluated, seven chosen." },
   { title: "Geography", text: "An Israeli VC with boots on the ground in both regions." },
   { title: "Management", text: "Sourced, diligenced, and managed through follow-on." },
@@ -308,6 +358,42 @@ export const vehiclePillars = [
   { title: "B2B software with unique data", text: "Products for the traditional industries both countries know deeply: agriculture, energy and climate, cyber, fintech, digital health." },
   { title: "On the ground in both ecosystems", text: "Proprietary deal flow from Tel Aviv and Buenos Aires: deals most funds never see." },
 ];
+
+/** Strategy page: our value to Israeli startups, and the cross-border communities. Drafted Dec 2026; to approve. */
+export const israeliValue = {
+  title: "What we bring to Israeli startups",
+  note: "Most investors offer Israeli founders capital. We add a second home market.",
+  items: [
+    { title: "A second home market", text: "Introductions to customers, design partners and distributors across Latin America, starting with Argentina's agriculture, energy, mining and financial sectors." },
+    { title: "Engineering at 50–55% below US cost", text: "Argentine engineering teams that extend runway and reduce dilution, as REplace does with its engineering team in Argentina." },
+    { title: "Go-to-market on the ground", text: "Partners who speak the language, know local regulation and business culture, and open doors in person." },
+    { title: "Latin American capital and buyers", text: "Regional co-investors for the next round, and a path to the strategic acquirers already buying in the region." },
+    { title: "A corridor with government backing", text: "Embassy and chamber networks, and ASHRA's new state-backed credit-insurance line to Argentina, the first in twenty years." },
+  ],
+};
+
+export const communities = {
+  title: "Cross-border communities of founders and investors",
+  note: "A fund is also a network. Ours is built to connect the two sides, not to sit in one.",
+  items: [
+    { title: "The Malbec founders' community", text: "Portfolio founders from Tel Aviv and Buenos Aires sharing customers, hires, suppliers and lessons, across the corridor." },
+    { title: "The Malbec investors' community", text: "Limited partners in six countries who co-invest alongside the fund, open doors for the portfolio and meet the founders directly." },
+    { title: "Corridor events and delegations", text: "Briefings such as \u201cVC as an Export?\u201d at ASHRA and \u201cThe Argentine Tech Opportunity\u201d at the Ambassador's residence, and trade delegations to Argentina." },
+  ],
+};
+
+/** Strategy page, under "Where we invest". Drafted Dec 2026; company descriptions to approve. */
+export const physicalAi = {
+  title: "Physical AI: where our two countries meet",
+  text: "AI is moving off the screen and into the physical world: machines, vessels, robots and sensors that perceive and act. It needs what Israel has, deep-tech engineering and defence-grade vision and sensing, and what Latin America has, a real economy of farms, fleets, energy and mines that produces the data these systems learn from and the customers who need them.",
+  companies: [
+    { name: "WATCHIT", text: "AI vision that prevents collisions at sea, with Ferretti Group and Azimut as customers." },
+    { name: "BloomX", text: "Robotic pollination for orchards and fields, expanding across Latin America and into the US." },
+    { name: "REplace", text: "AI that sites renewable-energy and data-center projects in the physical world." },
+    { name: "Nandi", text: "Herd management for Argentina's cattle industry, built on data from the field." },
+  ],
+  pipeline: "In the pipeline: Satellites on Fire, wildfire detection from space.",
+};
 
 export const sourcingNetwork = [
   "Government innovation agencies", "Universities & tech-transfer", "IDF alumni: Navy, 8200, 81, Talpiot", "ARCAP & local funds",
@@ -346,18 +432,18 @@ export const afterTheCheque = [
 ];
 
 export const featuredCases = [
-  { name: "REplace", tag: "Israeli company, Argentine engineering", story: "AI-powered GIS for siting renewable-energy and data-center projects. Built in part by an Argentine team; backed alongside Gravity Climate and Techstars.", facts: [["Entry", TBC], ["Malbec's cheque", TBC], ["Since entry", "$2.1M raised"]] },
-  { name: "Dtect Vision", tag: "We led", story: "Patented deepfake detection for financial institutions, selected for Google's AI First Accelerator. Malbec led the bridge round that funded its first commercial agreements.", facts: [["Entry", "$300K bridge, led by Malbec"], ["Malbec's cheque", TBC], ["Since entry", TBC]] },
-  { name: "Motivia", tag: "Argentine founders", story: "Chronic-care management with an 87% reduction in hospital readmissions in clinical trials. Seed led by Alaya Capital and Sancor Seguros Ventures.", facts: [["Entry", "$1.2M seed"], ["Malbec's cheque", TBC], ["Since entry", TBC]] },
+  { name: "REplace", tag: "Israeli company, Argentine engineering", story: "AI-powered GIS for siting renewable-energy and data-center projects. Built in part by an Argentine team; backed alongside Gravity Climate and Techstars.", facts: [["Entry", "$5.9M valuation, Mar 2025"], ["Malbec's cheque", "$24K"], ["Since entry", "Marked at $15M (2.5x)"]] },
+  { name: "Dtect Vision", tag: "We led", story: "Patented deepfake detection for financial institutions, selected for Google's AI First Accelerator. Malbec led the bridge round that funded its first commercial agreements.", facts: [["Entry", "$12M valuation, Jan 2026 bridge, led by Malbec"], ["Malbec's cheque", "$145K"], ["Since entry", "Marked at $15M (1.25x)"]] },
+  { name: "Motivia", tag: "Argentine founders", story: "Chronic-care management with an 87% reduction in hospital readmissions in clinical trials. Seed led by Alaya Capital and Sancor Seguros Ventures.", facts: [["Entry", "$6M valuation, Apr 2026 ($1.2M seed)"], ["Malbec's cheque", "$50K"], ["Since entry", "Marked at $15M (2.5x)"]] },
 ] as { name: string; tag: string; story: string; facts: [string, string][] }[];
 
 export const scoreboard = [
-  { value: "7", label: "investments" },
-  { value: "250+", label: "startups evaluated" },
-  { value: "11", label: "co-investing funds" },
-  { value: TBC, label: "up-rounds" },
-  { value: TBC, label: "write-offs" },
-  { value: TBC, label: "capital deployed" },
+  { value: "7", label: "investments", note: "from 250+ startups evaluated" },
+  { value: money(invested), label: "capital deployed" },
+  { value: money(fairValue), label: "fair value of holdings", note: `as of ${recordsAsOf}` },
+  { value: `${(fairValue / invested).toFixed(2)}x`, label: "gross multiple on invested capital", note: "unrealised, unaudited" },
+  { value: `${portfolioTotals.upRounds} of 7`, label: "marked up since entry", note: `the other ${portfolioTotals.atEntry} invested in Oct 2026, held at cost` },
+  { value: "0", label: "write-offs" },
 ];
 
 export const quotes = {

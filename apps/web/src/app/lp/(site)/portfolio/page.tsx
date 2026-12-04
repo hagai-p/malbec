@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CaseCard } from "@/components/figures";
 import { Block, LpPage } from "@/components/lp/shell";
-import { featuredCases, lpPortfolio, pipeline, TBC } from "@/content/lp/fund";
+import { featuredCases, holdings, lpPortfolio, money, nextInvestments, pipeline, recordsAsOf, TBC } from "@/content/lp/fund";
 import { bridgeGroups, companies } from "@/content/portfolio";
 
 export const metadata: Metadata = { title: "Portfolio & pipeline" };
@@ -27,7 +27,9 @@ export default function LpPortfolio() {
         return (
           <Block key={g.key} title={g.title}>
             <ul className="space-y-4">
-              {items.map((c) => (
+              {items.map((c) => {
+                const h = holdings.find((x) => x.name === c.name);
+                return (
                 <li key={c.name} className="rounded-xl border border-line bg-paper p-6 sm:p-7">
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
                     <h3 className="font-display text-2xl text-heading">{c.name}</h3>
@@ -39,14 +41,36 @@ export default function LpPortfolio() {
                     <div><dt className="eyebrow">Malbec&apos;s role</dt><dd className="mt-1.5 text-ink">{c.role}</dd></div>
                     <div><dt className="eyebrow">Alongside</dt><dd className={`mt-1.5 ${c.coInvestors === TBC ? "italic text-muted" : "text-ink"}`}>{c.coInvestors}</dd></div>
                   </dl>
+                  {h && (
+                    <dl className="mt-4 grid gap-4 rounded-lg bg-sand/50 px-4 py-3 text-sm sm:grid-cols-4">
+                      <div><dt className="eyebrow">Invested</dt><dd className="mt-1 text-ink">{h.date} · {h.stage}</dd></div>
+                      <div><dt className="eyebrow">Malbec&apos;s cheque</dt><dd className="mt-1 text-ink">{money(h.cheque)}</dd></div>
+                      <div><dt className="eyebrow">Entry valuation</dt><dd className="mt-1 text-ink">{money(h.entry)}</dd></div>
+                      <div><dt className="eyebrow">Latest valuation</dt><dd className="mt-1 text-ink">{money(h.current)} <span className="text-accent">({(h.current / h.entry).toFixed(2)}x)</span></dd></div>
+                    </dl>
+                  )}
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </Block>
         );
       })}
 
-      <Block title="Pipeline" note="Companies we are in active conversation with, across agritech, cyber and digital health. Named in confidence; inclusion does not mean an investment will be made.">
+      <p className="-mt-8 text-xs text-muted">Malbec&apos;s figures from fund records as of {recordsAsOf}. Latest valuations are unaudited marks.</p>
+
+      <Block title="Next investments" note="In the fund's records as the next cheques. Named in confidence; not final until closed.">
+        <ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-3">
+          {nextInvestments.map((n) => (
+            <li key={n.name} className="bg-paper px-5 py-4">
+              <p className="font-display text-lg text-heading">{n.name}</p>
+              <p className="mt-1 text-sm text-muted">{n.sector} · {n.stage}</p>
+            </li>
+          ))}
+        </ul>
+      </Block>
+
+      <Block title="Pipeline" note="Companies we are in active conversation with, across agritech, cyber, climate and digital health. Named in confidence; inclusion does not mean an investment will be made.">
         <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-3">
           {pipeline.map((p) => (
             <li key={p} className="bg-paper px-5 py-4 font-display text-lg text-heading">{p}</li>

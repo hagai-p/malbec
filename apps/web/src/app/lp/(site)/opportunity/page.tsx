@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Chain, ExportMixChart, PriceBars } from "@/components/figures";
 import { Block, LpPage, Sources, StatBand } from "@/components/lp/shell";
-import { acquirers, chain, chainSource, ecosystem, gap, signals, signalsSource } from "@/content/lp/fund";
+import { access, acquirers, chain, chainSource, ecosystem, gap, signals, signalsSource } from "@/content/lp/fund";
 import { mirror, talent } from "@/content/site";
 
 export const metadata: Metadata = { title: "Opportunity" };
@@ -13,8 +13,31 @@ export default function Opportunity() {
       number="02"
       eyebrow="Opportunity"
       title={<>You have seen this movie before. <em>Argentina is the same trade, one generation later.</em></>}
-      lede="World-class talent. A developing tech ecosystem. Almost no competing capital. The window between recognition and repricing is where venture returns are made."
+      lede="World-class talent. A developing tech ecosystem. Almost no competing capital. And the access to reach the best founders on both sides first. The window between recognition and repricing is where venture returns are made."
     >
+      <section aria-labelledby="access-title" className="rounded-2xl bg-wine-950 p-8 text-cream sm:p-12">
+        <p className="eyebrow !text-gold">Our edge</p>
+        <h2 id="access-title" className="display mt-3 text-6xl sm:text-7xl">Access<span className="text-gold">.</span></h2>
+        <p className="mt-6 max-w-3xl font-display text-xl leading-relaxed text-cream/90 sm:text-2xl">{access.line}</p>
+        <ol className="mt-10 grid gap-px overflow-hidden rounded-xl bg-cream/10 md:grid-cols-2 lg:grid-cols-3">
+          {access.advantages.map((a, i) => (
+            <li key={a.title} className="bg-wine-950 p-6 md:last:col-span-2">
+              <p className="text-xs text-gold">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-1 font-display text-xl">{a.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-cream/75">{a.text}</p>
+            </li>
+          ))}
+        </ol>
+        <dl className="mt-8 grid gap-6 border-t border-cream/15 pt-8 sm:grid-cols-4">
+          {access.proof.map((p) => (
+            <div key={p.label}>
+              <dd className="font-display text-3xl text-gold">{p.value}</dd>
+              <dt className="mt-1 text-sm text-cream/75">{p.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       <Block title="The argument in five steps">
         <Chain steps={chain} />
         <Sources>{chainSource}</Sources>
