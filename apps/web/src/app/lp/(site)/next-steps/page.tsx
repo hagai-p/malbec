@@ -11,6 +11,8 @@ export default function NextSteps() {
     <LpPage slug="next-steps" number="12" eyebrow="FAQ & next steps" title="Questions, and what happens next."
       lede="Malbec exports the Israeli VC playbook. The window between recognition and repricing is where venture returns are made."
     >
+      {(viewer) => (
+        <>
       <Block title="Frequently asked">
         <div className="divide-y divide-line border-y border-line">
           {faq.map((f) => (
@@ -32,9 +34,13 @@ export default function NextSteps() {
         </div>
       </Block>
 
-      <Block title="Indicate interest" note="Tell us which vehicle you are considering and roughly how much. It commits you to nothing.">
-        <InterestForm ranges={interestRanges} />
-      </Block>
+      {!viewer.guest && (
+        <Block title="Indicate interest" note="Tell us which vehicle you are considering and roughly how much. It commits you to nothing.">
+          <InterestForm ranges={interestRanges} />
+        </Block>
+      )}
+        </>
+      )}
     </LpPage>
   );
 }

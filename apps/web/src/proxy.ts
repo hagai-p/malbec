@@ -1,12 +1,13 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { checkGuest, GUEST_COOKIE } from "@/lib/guest";
 import { isOnlinePreview, isPreviewHost, localPreview, PREVIEW_COOKIE, previewKeyMatches } from "@/lib/preview";
 
 const LP_HOSTS = new Set(["malbec.online", "www.malbec.online"]);
 const PUBLIC_ORIGIN = "https://www.malbec.ventures";
 
 /** LP paths reachable without a session. */
-const OPEN_LP_PATHS = ["/lp/login", "/lp/auth"];
+const OPEN_LP_PATHS = ["/lp/login", "/lp/auth", "/lp/guest"];
 
 export async function proxy(request: NextRequest) {
   const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
@@ -72,6 +73,10 @@ export async function proxy(request: NextRequest) {
     },
   });
   const { data: { user } } = await supabase.auth.getUser();
+
+  // Personal guest link (src/lib/guest.ts): no account, but a live link checked against the database.
+  // Only reachable here on the LP domain or localhost: every other host was turned away above.
+  if (!user && !open && (await checkGuest(request.cookies.get(GUEST_COOKIE)?.value))) return response;
 
   if (!user && !open) {
     const login = new URL("/lp/login", request.url);

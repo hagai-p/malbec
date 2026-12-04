@@ -1,6 +1,8 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { GUEST_COOKIE } from "./guest";
 import { isPreviewViewer, logActivity, onOnlinePreview, requestHost, requireInvited, requireLp } from "./auth";
 import { isPreviewHost } from "./preview";
 import { notifyAdmin, sendEmail } from "./email";
@@ -60,6 +62,7 @@ export async function confirmLogin(form: FormData) {
 }
 
 export async function signOut() {
+  (await cookies()).delete({ name: GUEST_COOKIE, path: "/lp" });
   if (supabaseConfigured) await (await createSessionClient()).auth.signOut();
   redirect("/lp/login");
 }

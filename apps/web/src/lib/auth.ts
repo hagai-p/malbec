@@ -1,6 +1,7 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { checkGuest, GUEST_COOKIE } from "./guest";
 import { isOnlinePreview, localPreview, PREVIEW_COOKIE, PREVIEW_VIEWER_ID } from "./preview";
 import { createAdminClient, createSessionClient, supabaseConfigured } from "./supabase/server";
 
@@ -14,6 +15,8 @@ export type Viewer = {
   personalNote: string;
   /** Active investor: may use the investor portal (/lp/portal). Set by an admin. */
   portalAccess: boolean;
+  /** Visitor on a personal guest link (src/lib/guest.ts): fund materials only, read-only. */
+  guest: boolean;
 };
 
 /** Local design preview (development only): an admin, so the admin pages can be designed too. */
@@ -26,6 +29,7 @@ const previewViewer: Viewer = {
   status: "active",
   personalNote: "",
   portalAccess: true,
+  guest: false,
 };
 /** Online preview (behind Vercel login): a sample investor. Not an admin, so no admin pages or actions. */
 const onlinePreviewViewer: Viewer = { ...previewViewer, role: "lp" };
@@ -54,7 +58,16 @@ export async function getViewer(): Promise<Viewer | null> {
 
   const supabase = await createSessionClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return null;
+  if (!user) {
+    // A guest link: checked against the database on every request, so a revoked link stops at once.
+    // The guest gets the sample viewer's id, so every "never write for the preview" guard applies.
+    const guest = await checkGuest(jar.get(GUEST_COOKIE)?.value);
+    if (!guest) return null;
+    return {
+      id: PREVIEW_VIEWER_ID, email: guest.email, fullName: guest.name, firm: "",
+      role: "lp", status: "active", personalNote: "", portalAccess: false, guest: true,
+    };
+  }
 
   const { data: p } = await supabase
     .from("profiles")
@@ -66,7 +79,7 @@ export async function getViewer(): Promise<Viewer | null> {
 
   return {
     id: p.id, email: p.email, fullName: p.full_name, firm: p.firm,
-    role: p.role, status: p.status, personalNote: p.personal_note, portalAccess: Boolean(p.portal_access),
+    role: p.role, status: p.status, personalNote: p.personal_note, portalAccess: Boolean(p.portal_access), guest: false,
   };
 }
 

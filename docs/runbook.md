@@ -70,6 +70,13 @@ Verify the `malbec.ventures` sending domain and create an API key. Invitations, 
 - Their documents are stored in the private `investor-docs` bucket and streamed only after the app confirms, with the investor's own session, that the document is theirs. Investors can open and save their own documents.
 - Tables: `holdings` (one row per investor per vehicle) and `investor_documents` (migrations `20261202000000_investor_portal`, `20261202000001_investor_portal_policy_tidy`, applied 1 Dec 2026). The online preview shows a sample investor with made-up figures.
 
+## 8. Guest links (partners and consultants)
+- Personal links to the fund materials without an account: `https://www.malbec.online/lp/guest/<token>`. They work only on malbec.online (so only after the IONOS DNS switch), never on `*.vercel.app`.
+- A guest sees the LP fund materials read-only, with "Shared personally with <name>" on every page. They never see the investor portal, admin, data-room files or the interest form, and nothing is recorded for them except that the link was opened (count and last time).
+- Manage in Admin → Guest links: create (the link is shown once; only its hash is stored), see how often each was opened, revoke (takes effect at once). Default validity 90 days.
+- The first 7 links were created on 4 Dec 2026 (valid to 4 Mar 2027) for Hagai, Alejandro Stivelman, Daniel Block, Franck Atlan, Ido Almany, Javier Shocron and Matias Dajcz.
+- Database: table `guest_links` and function `guest_link_check` (migration `20261204000000_guest_links`). The security advisor reports that this function can be called without signing in: intended, since it is how a guest is let in; it answers only for a valid 256-bit token. Once `SUPABASE_SERVICE_ROLE_KEY` is set this could move to server-only.
+
 ## Local development
 `cd apps/web && pnpm dev`. To see the LP site without a database: `LP_PREVIEW=1 pnpm dev` (works only in dev).
 Without a database, `/dd/preview-anything-20-chars-long` shows the DD questionnaire.
