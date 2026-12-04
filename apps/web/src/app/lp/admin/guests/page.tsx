@@ -19,16 +19,16 @@ export default async function AdminGuests() {
   return (
     <div className="space-y-14">
       <section>
-        <h1 className="display text-4xl text-heading">Guest links</h1>
+        <h1 className="display text-4xl text-heading">Guests</h1>
         <p className="mt-2 max-w-3xl text-muted">
-          Personal links to the fund materials for partners and consultants, without an account. A guest sees the
-          LP site read-only with their name on every page; never the investor portal, data-room files or the forms.
-          Revoking a link stops it at once.
+          Partners and consultants on this list enter the fund materials at www.malbec.online by typing their email,
+          with no code. They see the LP site read-only with their name on every page; never the investor portal,
+          data-room files or the forms. You are emailed each time a guest enters. Revoking stops access at once.
         </p>
         <div className="mt-8 overflow-x-auto rounded-xl border border-line bg-paper">
           <table className="w-full min-w-[46rem] text-left text-sm">
             <thead className="border-b border-line text-xs uppercase tracking-[0.15em] text-gold-deep">
-              <tr>{["Guest", "Status", "Expires", "Opened", "Last opened", ""].map((h) => <th key={h} scope="col" className="px-4 py-3 font-medium">{h}</th>)}</tr>
+              <tr>{["Guest", "Status", "Expires", "Entries", "Last entry", ""].map((h) => <th key={h} scope="col" className="px-4 py-3 font-medium">{h}</th>)}</tr>
             </thead>
             <tbody>
               {rows.map((r) => {
@@ -48,14 +48,14 @@ export default async function AdminGuests() {
                   </tr>
                 );
               })}
-              {!rows.length && <tr><td colSpan={6} className="px-4 py-8 text-center italic text-muted">No guest links yet.</td></tr>}
+              {!rows.length && <tr><td colSpan={6} className="px-4 py-8 text-center italic text-muted">No guests yet.</td></tr>}
             </tbody>
           </table>
         </div>
       </section>
       <section className="max-w-3xl">
-        <h2 className="display text-2xl text-heading">New guest link</h2>
-        <p className="mb-6 mt-2 text-muted">Send the link yourself. It works on www.malbec.online only.</p>
+        <h2 className="display text-2xl text-heading">Add a guest</h2>
+        <p className="mb-6 mt-2 text-muted">Then tell them to go to www.malbec.online and enter this email.</p>
         <GuestLinkForm />
       </section>
     </div>

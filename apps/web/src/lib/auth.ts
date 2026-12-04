@@ -15,7 +15,7 @@ export type Viewer = {
   personalNote: string;
   /** Active investor: may use the investor portal (/lp/portal). Set by an admin. */
   portalAccess: boolean;
-  /** Visitor on a personal guest link (src/lib/guest.ts): fund materials only, read-only. */
+  /** Guest by email (src/lib/guest.ts): fund materials only, read-only. */
   guest: boolean;
 };
 
@@ -59,7 +59,7 @@ export async function getViewer(): Promise<Viewer | null> {
   const supabase = await createSessionClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) {
-    // A guest link: checked against the database on every request, so a revoked link stops at once.
+    // A guest: their email is re-checked against the guest list on every request, so revoking stops it at once.
     // The guest gets the sample viewer's id, so every "never write for the preview" guard applies.
     const guest = await checkGuest(jar.get(GUEST_COOKIE)?.value);
     if (!guest) return null;

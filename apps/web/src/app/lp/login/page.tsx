@@ -8,12 +8,10 @@ export const metadata: Metadata = { title: "Sign in" };
 
 async function LinkError({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams;
-  if (error !== "link" && error !== "guest") return null;
+  if (error !== "link") return null;
   return (
     <p role="alert" className="mb-6 rounded-md border border-danger/40 bg-paper px-4 py-3 text-sm text-accent">
-      {error === "guest"
-        ? "This guest link has expired or is no longer active. Please ask Hagai for a new one."
-        : "That link has expired or was already used. Enter your email for a new one."}
+      That link has expired or was already used. Enter your email for a new one.
     </p>
   );
 }
@@ -40,6 +38,9 @@ export default function Login({ searchParams }: { searchParams: Promise<{ error?
           </p>
           <p className="mt-3 leading-relaxed text-muted">
             Already a Malbec investor? Sign in the same way and you&apos;ll go straight to your investor portal.
+          </p>
+          <p className="mt-3 leading-relaxed text-muted">
+            Partners and advisers on our guest list: enter your email and you&apos;ll go straight to the fund materials.
           </p>
           <div className="mt-8">
             <Suspense>

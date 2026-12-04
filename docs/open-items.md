@@ -36,10 +36,10 @@ Sources for content: "ARG VC Ecosystem as an Export Story" (ASHRA, 18.8.26) and 
 - Confirm the metrics shown (commitment, called, paid in, unfunded, distributions, NAV, TVPI, DPI) and whether NAV should be shown before the first audited statement.
 - Figures per investor are entered by hand in Admin; quarterly history is not kept (the portal shows the latest position). Say if you want a quarter-by-quarter history.
 
-## Guest links (Dec 2026)
+## Guests (Dec 2026)
 
-- The 7 guest links work only once malbec.online points to Vercel (IONOS step: A @ 216.150.1.1, CNAME www f236ed7147b57885.vercel-dns-016.com).
-- Approve the guest banner wording: "Shared personally with <name> by Hagai Platin. Confidential: please don't forward this link."
+- Guests enter with their email only (no code), by Hagai's decision. Revisit before the guest list grows beyond close partners; adding an emailed code later is a small change.
+- Approve the guest banner wording: "Shared personally with <name> by Hagai Platin. Confidential: please don't share what you see here."
 
 ## Design (decided Nov 2026)
 

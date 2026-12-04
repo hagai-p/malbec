@@ -2,12 +2,12 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { GUEST_COOKIE } from "./guest";
+import { checkGuest, GUEST_COOKIE } from "./guest";
 import { isPreviewViewer, logActivity, onOnlinePreview, requestHost, requireInvited, requireLp } from "./auth";
 import { isPreviewHost } from "./preview";
 import { notifyAdmin, sendEmail } from "./email";
 import { requestOrigin } from "./origin";
-import { createAdminClient, createSessionClient, supabaseConfigured } from "./supabase/server";
+import { createAdminClient, createSessionClient, serviceConfigured, supabaseConfigured } from "./supabase/server";
 import { interestRanges, investorStatuses, termsVersion } from "@/content/lp/fund";
 import type { FormState } from "./actions";
 
@@ -21,9 +21,21 @@ export async function requestLoginLink(_prev: FormState, form: FormData): Promis
   const answer: FormState = { status: "ok" };
   if (!supabaseConfigured || isPreviewHost(await requestHost())) return answer; // preview address: never send
 
-  const admin = createAdminClient();
-  const { data: profile } = await admin.from("profiles").select("id,status,full_name").eq("email", email).maybeSingle();
-  if (!profile || profile.status === "suspended") return answer;
+  // Invited LPs and investors (a profile) always get the emailed one-time link.
+  const admin = serviceConfigured ? createAdminClient() : null;
+  const { data: profile } = admin
+    ? await admin.from("profiles").select("id,status,full_name").eq("email", email).maybeSingle()
+    : { data: null };
+  if (!profile) {
+    // Guests (partners, consultants) go straight in with their email alone: Hagai's choice, see lib/guest.ts.
+    const guest = await checkGuest(email, true);
+    if (!guest) return answer;
+    const maxAge = Math.max(0, Math.floor((new Date(guest.expiresAt).getTime() - Date.now()) / 1000));
+    (await cookies()).set(GUEST_COOKIE, guest.email, { httpOnly: true, secure: true, sameSite: "lax", path: "/lp", maxAge });
+    await notifyAdmin("Guest entered the LP site", `${guest.name} (${guest.email}) entered the fund materials as a guest.`);
+    redirect("/lp");
+  }
+  if (!admin || profile.status === "suspended") return answer;
 
   const { data, error } = await admin.auth.admin.generateLink({ type: "magiclink", email });
   if (error || !data.properties?.hashed_token) {

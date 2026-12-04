@@ -24,7 +24,7 @@ export function LoginForm() {
         <Err id="email-error" text={state.errors?.email} />
       </div>
       <button type="submit" disabled={pending} className="btn-wine w-full disabled:opacity-60">
-        {pending ? "Sending…" : "Email me a sign-in link"}
+        {pending ? "One moment…" : "Continue"}
       </button>
     </form>
   );

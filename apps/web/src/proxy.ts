@@ -7,7 +7,7 @@ const LP_HOSTS = new Set(["malbec.online", "www.malbec.online"]);
 const PUBLIC_ORIGIN = "https://www.malbec.ventures";
 
 /** LP paths reachable without a session. */
-const OPEN_LP_PATHS = ["/lp/login", "/lp/auth", "/lp/guest"];
+const OPEN_LP_PATHS = ["/lp/login", "/lp/auth"];
 
 export async function proxy(request: NextRequest) {
   const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
@@ -74,7 +74,7 @@ export async function proxy(request: NextRequest) {
   });
   const { data: { user } } = await supabase.auth.getUser();
 
-  // Personal guest link (src/lib/guest.ts): no account, but a live link checked against the database.
+  // Guest (src/lib/guest.ts): no account, but an email on the live guest list, checked against the database.
   // Only reachable here on the LP domain or localhost: every other host was turned away above.
   if (!user && !open && (await checkGuest(request.cookies.get(GUEST_COOKIE)?.value))) return response;
 

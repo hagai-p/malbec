@@ -55,7 +55,7 @@ async function Verified({ slug, number, eyebrow, title, lede, children }: PagePr
     <>
       {viewer.guest ? (
         <p role="note" className="border-b border-line bg-paper px-6 py-2.5 text-center text-xs text-muted sm:px-12">
-          Shared personally with <strong className="font-medium text-ink">{viewer.fullName}</strong> by Hagai Platin. Confidential: please don&apos;t forward this link.
+          Shared personally with <strong className="font-medium text-ink">{viewer.fullName}</strong> by Hagai Platin. Confidential: please don&apos;t share what you see here.
         </p>
       ) : isPreviewViewer(viewer) && (
         <p role="note" className="border-b border-line bg-paper px-6 py-2.5 text-center text-xs text-muted sm:px-12">
