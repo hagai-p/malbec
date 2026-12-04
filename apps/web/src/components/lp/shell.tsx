@@ -4,6 +4,7 @@ import { isPreviewViewer, logActivity, requireLp, type Viewer } from "@/lib/auth
 import { signOut } from "@/lib/lp-actions";
 import { getLpLocale } from "@/lib/lp-locale";
 import { getLp, type Lp } from "@/content/lp";
+import { trackGuest } from "@/lib/guest";
 import { Logo } from "@/components/logo";
 import { LangSwitch } from "./lang-switch";
 import { LpNavLinks } from "./nav-links";
@@ -69,7 +70,8 @@ export function LpPage(props: PageProps) {
 
 async function Verified({ slug, number, children }: PageProps) {
   const viewer = await requireLp();
-  await logActivity(viewer.id, "page_view", slug);
+  if (viewer.guest) await trackGuest(viewer.email, "page_view", slug);
+  else await logActivity(viewer.id, "page_view", slug);
   const c = getLp(await getLpLocale());
   const t = c.ui.shell;
   const head = c.ui.pages[slug] as { eyebrow: string; title: string; em?: string; lede?: string };

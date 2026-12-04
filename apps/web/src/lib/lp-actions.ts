@@ -2,7 +2,7 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { checkGuest, GUEST_COOKIE } from "./guest";
+import { checkGuest, GUEST_COOKIE, trackGuest } from "./guest";
 import { LP_LANG_COOKIE } from "./lp-locale";
 import { isPreviewViewer, logActivity, onOnlinePreview, requestHost, requireInvited, requireLp } from "./auth";
 import { isPreviewHost } from "./preview";
@@ -75,8 +75,16 @@ export async function confirmLogin(form: FormData) {
 }
 
 export async function signOut() {
-  (await cookies()).delete({ name: GUEST_COOKIE, path: "/lp" });
-  if (supabaseConfigured) await (await createSessionClient()).auth.signOut();
+  const jar = await cookies();
+  const guestEmail = jar.get(GUEST_COOKIE)?.value;
+  if (guestEmail) await trackGuest(guestEmail, "sign_out");
+  jar.delete({ name: GUEST_COOKIE, path: "/lp" });
+  if (supabaseConfigured) {
+    const supabase = await createSessionClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user) await logActivity(user.id, "logout");
+    await supabase.auth.signOut();
+  }
   redirect("/lp/login");
 }
 

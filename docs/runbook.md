@@ -74,7 +74,8 @@ Verify the `malbec.ventures` sending domain and create an API key. Invitations, 
 - Hagai's choice (4 Dec 2026): guests enter at `www.malbec.online` by typing their email on the sign-in page, with no emailed code. If the address is on the guest list (not revoked, not expired) they go straight to the fund materials. Anyone who knows a listed address can therefore enter; each entry is counted and emailed to `ADMIN_NOTIFY_EMAIL` (once `RESEND_API_KEY` is set).
 - Invited LPs and investors (anyone with a profile) always get the emailed one-time link instead, even if they are also on the guest list.
 - A guest sees the LP fund materials read-only, with "Shared personally with <name>" on every page; never the investor portal, admin, data-room files or the interest form. Works only on malbec.online, never on `*.vercel.app`.
-- Manage in Admin → Guests: add (name, email, validity, default 90 days), see entries, revoke (takes effect at once).
+- Manage in Admin → Guests: add (name, email, validity, default 90 days), extend by 90 days, revoke (takes effect at once) and reactivate. Each guest's page shows their visits: when they entered, the sections they viewed in order, time on site, and whether they signed out (a visit also ends after 30 minutes without activity). Recorded in `guest_events` since 4 Dec 2026 (migration `20261204000002_guest_activity`); guests are told on every page that their visits are recorded.
+- LP sign-outs are now recorded too (Admin → Activity, "Signed out").
 - First guests added 4 Dec 2026, valid to 4 Mar 2027: Hagai, Alejandro Stivelman, Daniel Block, Franck Atlan, Ido Almany, Javier Shocron, Matias Dajcz.
 - Database: table `guest_links`, function `guest_email_check` (migrations `20261204000000_guest_links`, `20261204000001_guest_email_entry`). The security advisor reports that this function can be called without signing in: intended, since that is how a guest is let in.
 

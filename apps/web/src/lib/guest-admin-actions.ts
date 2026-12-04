@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "./auth";
-import { createAdminClient, supabaseConfigured } from "./supabase/server";
+import { createSessionClient, supabaseConfigured } from "./supabase/server";
 import type { FormState } from "./actions";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -21,7 +21,7 @@ export async function createGuestLink(_prev: FormState, form: FormData): Promise
   if (!Number.isInteger(days) || days < 1 || days > 365) errors.days = "Between 1 and 365 days.";
   if (Object.keys(errors).length) return { status: "error", message: "Please check the highlighted fields.", errors };
 
-  const { error } = await createAdminClient().from("guest_links").insert({
+  const { error } = await (await createSessionClient()).from("guest_links").insert({
     name, email, expires_at: new Date(Date.now() + days * 86_400_000).toISOString(),
   });
   if (error) {
@@ -33,11 +33,50 @@ export async function createGuestLink(_prev: FormState, form: FormData): Promise
   return { status: "ok", message: `${name} can now enter at www.malbec.online with ${email}.` };
 }
 
+const ID = /^[0-9a-f-]{36}$/i;
+const refresh = (id?: string) => {
+  revalidatePath("/lp/admin/guests");
+  if (id) revalidatePath(`/lp/admin/guests/${id}`);
+};
+
+/** Guest admin writes run as the signed-in admin: row-level security confirms the role again. */
 export async function revokeGuestLink(form: FormData) {
   await requireAdmin();
   if (!supabaseConfigured) return;
   const id = str(form, "id", 36);
-  if (!/^[0-9a-f-]{36}$/i.test(id)) return;
-  await createAdminClient().from("guest_links").update({ revoked_at: new Date().toISOString() }).eq("id", id).is("revoked_at", null);
-  revalidatePath("/lp/admin/guests");
+  if (!ID.test(id)) return;
+  await (await createSessionClient()).from("guest_links").update({ revoked_at: new Date().toISOString() }).eq("id", id).is("revoked_at", null);
+  refresh(id);
+}
+
+/** Restores a revoked guest; if their access had also expired, it runs 90 more days from today. */
+export async function reactivateGuest(form: FormData) {
+  await requireAdmin();
+  if (!supabaseConfigured) return;
+  const id = str(form, "id", 36);
+  if (!ID.test(id)) return;
+  const supabase = await createSessionClient();
+  const { data: g } = await supabase.from("guest_links").select("expires_at").eq("id", id).maybeSingle();
+  if (!g) return;
+  const expired = new Date(g.expires_at) <= new Date();
+  const { error } = await supabase.from("guest_links").update({
+    revoked_at: null,
+    ...(expired ? { expires_at: new Date(Date.now() + 90 * 86_400_000).toISOString() } : {}),
+  }).eq("id", id);
+  if (error) console.error("[guests] reactivate:", error.message); // e.g. the email is already live on another row
+  refresh(id);
+}
+
+/** Extends access by 90 days from the later of today and the current expiry. */
+export async function extendGuest(form: FormData) {
+  await requireAdmin();
+  if (!supabaseConfigured) return;
+  const id = str(form, "id", 36);
+  if (!ID.test(id)) return;
+  const supabase = await createSessionClient();
+  const { data: g } = await supabase.from("guest_links").select("expires_at").eq("id", id).maybeSingle();
+  if (!g) return;
+  const from = Math.max(Date.now(), new Date(g.expires_at).getTime());
+  await supabase.from("guest_links").update({ expires_at: new Date(from + 90 * 86_400_000).toISOString() }).eq("id", id);
+  refresh(id);
 }

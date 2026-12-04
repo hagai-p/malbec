@@ -8,8 +8,9 @@
  * - The guest's email is kept in an httpOnly cookie for /lp and re-checked against the database on every
  *   request (proxy and page), so revoking or expiring a guest takes effect at once.
  * - Works only where the LP site is served (malbec.online, localhost). Never on *.vercel.app.
- * - A guest is treated like the preview's sample investor: nothing is written for them, and they never
- *   see the investor portal, the admin, data-room files or any form.
+ * - A guest is treated like the preview's sample investor (no forms, no portal, admin or data-room files),
+ *   except that their entries, page views and sign-outs are recorded in `guest_events` for the admin
+ *   (Hagai's request, 4 Dec 2026). Every page tells them so.
  * Used by proxy.ts as well as server code, so it relies only on fetch.
  */
 export const GUEST_COOKIE = "lp_guest";
@@ -35,5 +36,22 @@ export async function checkGuest(email: string | undefined, open = false): Promi
     return g ? { name: g.name, email: g.email, expiresAt: g.expires_at } : null;
   } catch {
     return null;
+  }
+}
+
+/** Records a guest's page view or sign-out (admin: Guests). Never throws. */
+export async function trackGuest(email: string, kind: "page_view" | "sign_out", target = "") {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!email || !url || !key) return;
+  try {
+    await fetch(`${url}/rest/v1/rpc/guest_track`, {
+      method: "POST",
+      headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_email: email, p_kind: kind, p_target: target.slice(0, 200) }),
+      cache: "no-store",
+    });
+  } catch {
+    // Recording must never break the page.
   }
 }

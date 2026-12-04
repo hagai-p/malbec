@@ -1,7 +1,7 @@
 import { fmt, listActivity } from "@/lib/admin-data";
 import { requireAdmin } from "@/lib/auth";
 
-const labels: Record<string, string> = { login: "Signed in", page_view: "Viewed section", document_view: "Opened document", attestation: "Accepted terms", interest: "Indicated interest" };
+const labels: Record<string, string> = { login: "Signed in", logout: "Signed out", page_view: "Viewed section", document_view: "Opened document", attestation: "Accepted terms", interest: "Indicated interest" };
 
 export default async function AdminActivity() {
   await requireAdmin();

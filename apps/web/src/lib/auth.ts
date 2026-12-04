@@ -3,7 +3,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { checkGuest, GUEST_COOKIE } from "./guest";
 import { isOnlinePreview, localPreview, PREVIEW_COOKIE, PREVIEW_VIEWER_ID } from "./preview";
-import { createAdminClient, createSessionClient, supabaseConfigured } from "./supabase/server";
+import { createAdminClient, createSessionClient, serviceConfigured, supabaseConfigured } from "./supabase/server";
 
 export type Viewer = {
   id: string;
@@ -114,7 +114,7 @@ export async function requireAdmin(): Promise<Viewer> {
 }
 
 export async function logActivity(userId: string, kind: string, target = "") {
-  if (userId === PREVIEW_VIEWER_ID || !supabaseConfigured) return;
+  if (userId === PREVIEW_VIEWER_ID || !serviceConfigured) return;
   const { error } = await createAdminClient().from("activity_log").insert({ user_id: userId, kind, target });
   if (error) console.error("[activity] failed to log", kind, error.message);
 }

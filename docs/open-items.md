@@ -55,6 +55,9 @@ Sources for content: "ARG VC Ecosystem as an Export Story" (ASHRA, 18.8.26) and 
 
 ## Guests (Dec 2026)
 
+- Admin account: hagai@platin-law.co.il is to be the admin. Waiting on: the user in Supabase (Authentication → Users → Add user, auto-confirm), then the profile SQL; and admin sign-in needs SUPABASE_SERVICE_ROLE_KEY and RESEND_API_KEY in Vercel plus the Supabase Site URL / redirect settings.
+- Guest banner now also says "Your visits are recorded." / "Tus visitas quedan registradas.": approve the wording.
+
 - Guests enter with their email only (no code), by Hagai's decision. Revisit before the guest list grows beyond close partners; adding an emailed code later is a small change.
 - Approve the guest banner wording: "Shared personally with <name> by Hagai Platin. Confidential: please don't share what you see here."
 
