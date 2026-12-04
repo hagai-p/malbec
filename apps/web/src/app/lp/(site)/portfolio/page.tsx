@@ -23,7 +23,7 @@ export default function LpPortfolio() {
       </Block>
 
       {bridgeGroups.map((g) => {
-        const items = lpPortfolio.filter((c) => groupOf(c.name) === g.key);
+        const items = lpPortfolio.filter((c) => groupOf(c.name) === g.key && !c.possibleBridge);
         return (
           <Block key={g.key} title={g.title}>
             <ul className="space-y-4">
@@ -57,14 +57,40 @@ export default function LpPortfolio() {
         );
       })}
 
+      <Block title="Possible bridges: global companies we take into Latin America" note="Portfolio companies that already sell in Europe and the United States. The bridge here is the market: we open Latin America for them.">
+        <ul className="space-y-4">
+          {lpPortfolio.filter((c) => c.possibleBridge).map((c) => {
+            const h = holdings.find((x) => x.name === c.name);
+            return (
+              <li key={c.name} className="rounded-xl border border-dashed border-accent/50 bg-paper p-6 sm:p-7">
+                <div className="flex flex-wrap items-baseline justify-between gap-3">
+                  <h3 className="font-display text-2xl text-heading">{c.name}</h3>
+                  <span className="rounded-full bg-sand px-3 py-1 text-xs text-muted">{c.country} · {c.sector}</span>
+                </div>
+                <p className="mt-3 leading-relaxed text-ink/85">{c.note}</p>
+                <p className="mt-4 rounded-lg bg-wine-900 px-4 py-3 text-sm leading-relaxed text-cream"><span className="eyebrow mr-2 !text-gold">The bridge</span>{c.possibleBridge}</p>
+                {h && (
+                  <dl className="mt-4 grid gap-4 rounded-lg bg-sand/50 px-4 py-3 text-sm sm:grid-cols-4">
+                    <div><dt className="eyebrow">Invested</dt><dd className="mt-1 text-ink">{h.date} · {h.stage}</dd></div>
+                    <div><dt className="eyebrow">Malbec&apos;s cheque</dt><dd className="mt-1 text-ink">{money(h.cheque)}</dd></div>
+                    <div><dt className="eyebrow">Entry valuation</dt><dd className="mt-1 text-ink">{money(h.entry)}</dd></div>
+                    <div><dt className="eyebrow">Latest valuation</dt><dd className="mt-1 text-ink">{money(h.current)} <span className="text-accent">({(h.current / h.entry).toFixed(2)}x)</span></dd></div>
+                  </dl>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </Block>
+
       <p className="-mt-8 text-xs text-muted">Malbec&apos;s figures from fund records as of {recordsAsOf}. Latest valuations are unaudited marks.</p>
 
       <Block title="Next investments" note="In the fund's records as the next cheques. Named in confidence; not final until closed.">
-        <ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-3">
+        <ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {nextInvestments.map((n) => (
             <li key={n.name} className="bg-paper px-5 py-4">
               <p className="font-display text-lg text-heading">{n.name}</p>
-              <p className="mt-1 text-sm text-muted">{n.sector} · {n.stage}</p>
+              <p className="mt-1 text-sm text-muted">{n.sector ? `${n.sector} · ${n.stage}` : "Details to follow"}</p>
             </li>
           ))}
         </ul>

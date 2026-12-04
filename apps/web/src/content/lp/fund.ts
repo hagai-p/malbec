@@ -136,12 +136,15 @@ export const construction = [
   { label: "Approach", value: "Co-invest with reputable funds; lead when it matters" },
 ];
 
-export const lpPortfolio = [
+/** `possibleBridge`: a company outside the corridor today that Malbec is helping into Latin America (LP site only). */
+export const lpPortfolio: {
+  name: string; country: string; sector: string; round: string; coInvestors: string; role: string; note: string; possibleBridge?: string;
+}[] = [
   { name: "REplace", country: "Israel", sector: "Energy & Climate", round: "$2.1M raised", coInvestors: "Gravity Climate, Techstars", role: "Investor", note: "AI-powered GIS for siting renewable energy and data centers. Israeli company with an Argentine engineering team." },
   { name: "Nandi", country: "Israel", sector: "Agri-Tech", round: "$1.5M raised", coInvestors: TBC, role: "Investor", note: "Herd-management SaaS. Israeli technology aimed squarely at Argentina's cattle industry." },
   { name: "Dtect Vision", country: "Israel", sector: "Cybersecurity", round: "$300K bridge · $5.4M raised in total", coInvestors: TBC, role: "Led the bridge round", note: "Patented deepfake detection for financial institutions. Selected for Google's AI First Accelerator." },
   { name: "Motivia", country: "Argentina", sector: "Digital Health", round: "$1.2M seed", coInvestors: "Alaya Capital, Sancor Seguros Ventures", role: "Investor", note: "Chronic-care management app; clinical trials showed 87% fewer hospital readmissions." },
-  { name: "WATCHIT", country: "Israel", sector: "Marine-tech · Physical AI", round: "$6M raised", coInvestors: TBC, role: "Investor", note: "Collision prevention for boats, with Ferretti Group and Azimut as customers." },
+  { name: "WATCHIT", country: "Israel", sector: "Marine-tech · Physical AI", round: "$6M raised", coInvestors: TBC, role: "Investor", note: "Collision prevention for boats, with Ferretti Group and Azimut as customers.", possibleBridge: "Sells in Europe and the United States today. Malbec is helping it expand into Latin America: introductions to boat builders, marinas, fleets and distributors across the region." },
   { name: "BloomX", country: "Israel", sector: "Agri-Tech", round: "$13M Series A · $20M raised in total", coInvestors: "Elah Fund (lead)", role: "Investor", note: "Robotic pollination; expanding in Latin America and entering the US." },
   { name: "ZULA Cybersecurity", country: "Argentina", sector: "Cybersecurity", round: "$300K raised", coInvestors: TBC, role: "Investor", note: "Human-risk reduction through attack simulation and awareness training." },
 ];
@@ -151,6 +154,7 @@ export const nextInvestments = [
   { name: "Propin", sector: "Geo-tech", stage: "Pre-seed" },
   { name: "BiggerPicture.AI", sector: "SaaS", stage: "Seed" },
   { name: "Sigma", sector: "Fintech", stage: "Pre-seed" },
+  { name: "AgriPass", sector: "", stage: "" },
 ];
 
 export const pipeline = [
