@@ -1,19 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Logo } from "@/components/logo";
-import { confirmLogin } from "@/lib/lp-actions";
+import { ConfirmForm as Form } from "@/components/lp/confirm-button";
 
 export const metadata: Metadata = { title: "Continue" };
 
 async function ConfirmForm({ searchParams }: { searchParams: Promise<{ token_hash?: string; type?: string }> }) {
   const { token_hash = "", type = "" } = await searchParams;
-  return (
-    <form action={confirmLogin}>
-      <input type="hidden" name="token_hash" value={token_hash} />
-      <input type="hidden" name="type" value={type} />
-      <button type="submit" className="btn-gold mt-10">Continue to the investor site</button>
-    </form>
-  );
+  return <Form tokenHash={token_hash} type={type} label="Continue to the investor site" pendingLabel="Signing you in…" />;
 }
 
 export default function Confirm({ searchParams }: { searchParams: Promise<{ token_hash?: string; type?: string }> }) {

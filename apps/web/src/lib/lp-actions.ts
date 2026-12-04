@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { checkGuest, GUEST_COOKIE, trackGuest } from "./guest";
 import { LP_LANG_COOKIE } from "./lp-locale";
-import { isPreviewViewer, logActivity, onOnlinePreview, requestHost, requireInvited, requireLp } from "./auth";
+import { isPreviewViewer, logActivity, requestHost, requireInvited, requireLp } from "./auth";
 import { isPreviewHost } from "./preview";
 import { notifyAdmin, sendEmail } from "./email";
 import { requestOrigin } from "./origin";
@@ -52,26 +52,6 @@ export async function requestLoginLink(_prev: FormState, form: FormData): Promis
     text: `Hi ${first},\n\nHere is your sign-in link for the Malbec Ventures investor site:\n\n${link}\n\nIt works once and expires in an hour. If you didn't ask for it, you can ignore this email.\n\nHagai`,
   });
   return answer;
-}
-
-/** Step 2 of sign-in: exchange the emailed token for a session. Runs on a button press, not on page load,
- *  so that email scanners which pre-open links cannot use up the token. */
-export async function confirmLogin(form: FormData) {
-  const token_hash = String(form.get("token_hash") ?? "");
-  const type = String(form.get("type") ?? "");
-  if (isPreviewHost(await requestHost()) || (await onOnlinePreview())) redirect("/lp");
-  if (!supabaseConfigured || !token_hash || !["magiclink", "invite"].includes(type)) redirect("/lp/login?error=link");
-
-  const supabase = await createSessionClient();
-  const { data, error } = await supabase.auth.verifyOtp({ token_hash, type: type as "magiclink" | "invite" });
-  if (error || !data.user) redirect("/lp/login?error=link");
-
-  const { data: p } = await createAdminClient()
-    .from("profiles").update({ last_seen_at: new Date().toISOString() }).eq("id", data.user.id)
-    .select("status,portal_access").maybeSingle();
-  await logActivity(data.user.id, "login");
-  // Active investors land in their portal; prospects (and anyone still to attest) on the LP site.
-  redirect(p?.status === "active" && p.portal_access ? "/lp/portal" : "/lp");
 }
 
 export async function signOut() {
