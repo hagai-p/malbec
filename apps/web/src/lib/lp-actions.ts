@@ -3,6 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { checkGuest, GUEST_COOKIE } from "./guest";
+import { LP_LANG_COOKIE } from "./lp-locale";
 import { isPreviewViewer, logActivity, onOnlinePreview, requestHost, requireInvited, requireLp } from "./auth";
 import { isPreviewHost } from "./preview";
 import { notifyAdmin, sendEmail } from "./email";
@@ -132,4 +133,12 @@ export async function submitInterest(_prev: FormState, form: FormData): Promise<
     `${viewer.fullName} (${viewer.firm || viewer.email})\nVehicles: ${vehicles.join(", ")}\nRange: ${amount_range}\n\n${note}`,
   );
   return { status: "ok" };
+}
+
+/** EN / ES buttons on the LP site: remember the choice for /lp, then reload the same page. */
+export async function setLpLanguage(form: FormData) {
+  const locale = form.get("locale") === "es" ? "es" : "en";
+  const path = String(form.get("path") ?? "/lp");
+  (await cookies()).set(LP_LANG_COOKIE, locale, { httpOnly: true, secure: true, sameSite: "lax", path: "/lp", maxAge: 60 * 60 * 24 * 365 });
+  redirect(/^\/lp(\/[\w\-/]*)?$/.test(path) ? path : "/lp");
 }

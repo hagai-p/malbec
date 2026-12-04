@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { isPreviewViewer, logActivity, requireLp, type Viewer } from "@/lib/auth";
 import { signOut } from "@/lib/lp-actions";
-import { lpNav } from "@/content/lp/fund";
+import { getLpLocale } from "@/lib/lp-locale";
+import { getLp, type Lp } from "@/content/lp";
 import { Logo } from "@/components/logo";
+import { LangSwitch } from "./lang-switch";
 import { LpNavLinks } from "./nav-links";
 import { Tracker } from "@/components/analytics/tracker";
 
@@ -11,18 +14,9 @@ export function LpFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[17rem_1fr]">
       <aside className="border-b border-line bg-page text-ink lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto lg:border-b-0 lg:border-r">
-        <div className="flex items-center justify-between px-6 py-6 lg:block">
-          <Logo href="/lp" className="text-heading" />
-          <p className="eyebrow lg:mt-6">Investor site</p>
-        </div>
-        <Suspense>
-          <LpNavLinks items={lpNav} />
+        <Suspense fallback={<div className="px-6 py-6"><Logo href="/lp" className="text-heading" /></div>}>
+          <FrameNav />
         </Suspense>
-        <form action={signOut} className="hidden px-6 py-6 lg:block">
-          <button type="submit" className="text-xs uppercase tracking-[0.2em] text-muted hover:text-accent">
-            Sign out
-          </button>
-        </form>
       </aside>
       <div className="min-w-0">{children}</div>
       <Tracker site="lp" />
@@ -30,66 +24,95 @@ export function LpFrame({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Logo, EN / ES, the section names in the chosen language, sign out. Reads the language cookie. */
+async function FrameNav() {
+  const { ui, lpNav, locale } = getLp(await getLpLocale());
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-6 lg:block">
+        <Logo href="/lp" className="text-heading" />
+        <div className="lg:mt-5"><LangSwitch current={locale} label={ui.shell.languages} /></div>
+        <p className="eyebrow hidden lg:mt-6 lg:block">{ui.shell.siteLabel}</p>
+      </div>
+      <LpNavLinks items={lpNav} />
+      <form action={signOut} className="hidden px-6 py-6 lg:block">
+        <button type="submit" className="text-xs uppercase tracking-[0.2em] text-muted hover:text-accent">
+          {ui.shell.signOut}
+        </button>
+      </form>
+    </>
+  );
+}
+
+export type LpSlug = keyof Lp["ui"]["pages"];
+
+/** Tab title in the visitor's language: `export const generateMetadata = lpMetadata("terms")`. */
+export const lpMetadata = (slug: LpSlug) => async (): Promise<Metadata> => ({
+  title: getLp(await getLpLocale()).ui.pages[slug].meta,
+});
+
 type PageProps = {
-  slug: string;
+  slug: LpSlug;
   number?: string;
-  eyebrow: string;
-  title: React.ReactNode;
-  lede?: React.ReactNode;
-  children: React.ReactNode | ((viewer: Viewer) => React.ReactNode);
+  children: (viewer: Viewer, c: Lp) => React.ReactNode | Promise<React.ReactNode>;
 };
 
-/** Every LP page renders through this: nothing inside is produced until the viewer is verified. */
+/** Every LP page renders through this: nothing inside is produced until the viewer is verified.
+ *  The heading comes from ui.pages[slug]; the body gets the content in the visitor's language. */
 export function LpPage(props: PageProps) {
   return (
-    <Suspense fallback={<div className="px-6 py-24 text-sm text-muted sm:px-12">Opening…</div>}>
+    <Suspense fallback={<div className="px-6 py-24 text-sm text-muted sm:px-12">…</div>}>
       <Verified {...props} />
     </Suspense>
   );
 }
 
-async function Verified({ slug, number, eyebrow, title, lede, children }: PageProps) {
+async function Verified({ slug, number, children }: PageProps) {
   const viewer = await requireLp();
   await logActivity(viewer.id, "page_view", slug);
+  const c = getLp(await getLpLocale());
+  const t = c.ui.shell;
+  const head = c.ui.pages[slug] as { eyebrow: string; title: string; em?: string; lede?: string };
+  const guest = t.guestBanner(viewer.fullName);
   return (
-    <>
+    <div lang={c.locale}>
       {viewer.guest ? (
         <p role="note" className="border-b border-line bg-paper px-6 py-2.5 text-center text-xs text-muted sm:px-12">
-          Shared personally with <strong className="font-medium text-ink">{viewer.fullName}</strong> by Hagai Platin. Confidential: please don&apos;t share what you see here.
+          {guest[0]}<strong className="font-medium text-ink">{guest[1]}</strong>{guest[2]}
         </p>
-      ) : isPreviewViewer(viewer) && (
-        <p role="note" className="border-b border-line bg-paper px-6 py-2.5 text-center text-xs text-muted sm:px-12">
-          Preview: this is the site as a sample investor sees it. Nothing here is saved or sent.
-        </p>
-      )}
+      ) : isPreviewViewer(viewer) ? (
+        <p role="note" className="border-b border-line bg-paper px-6 py-2.5 text-center text-xs text-muted sm:px-12">{t.previewBanner}</p>
+      ) : null}
       {viewer.portalAccess && (
         <p className="border-b border-line bg-paper px-6 py-2.5 text-sm sm:px-12">
-          You are a Malbec investor. <a href="/lp/portal" className="text-accent underline">Go to your investor portal</a>
+          {t.investorBanner} <a href="/lp/portal" className="text-accent underline">{t.investorLink}</a>
         </p>
       )}
       <main id="main" className="mx-auto max-w-5xl px-6 pb-20 pt-12 sm:px-12 sm:pt-16">
         <p className="eyebrow">
           {number && <span className="mr-2 text-accent">{number} ·</span>}
-          {eyebrow}
+          {head.eyebrow}
         </p>
-        <h1 className="display mt-4 max-w-3xl text-4xl text-heading sm:text-5xl">{title}</h1>
-        {lede && <p className="lede mt-6 max-w-2xl">{lede}</p>}
-        <div className="mt-12 space-y-16">{typeof children === "function" ? children(viewer) : children}</div>
+        <h1 className="display mt-4 max-w-3xl text-4xl text-heading sm:text-5xl">
+          {head.title}{head.em && <> <em>{head.em}</em></>}
+        </h1>
+        {head.lede && <p className="lede mt-6 max-w-2xl">{head.lede}</p>}
+        {t.translationNote && <p className="mt-4 text-xs text-muted">{t.translationNote}</p>}
+        <div className="mt-12 space-y-16">{await children(viewer, c)}</div>
       </main>
       <footer className="border-t border-line px-6 py-6 text-xs leading-relaxed text-muted sm:px-12">
         <p>
-          Confidential. Prepared for <strong className="font-medium text-ink">{viewer.fullName || viewer.email}</strong>
-          {viewer.firm && <> ({viewer.firm})</>}. Not for distribution. This is not an offer to sell or a solicitation to
-          buy any security; any offer is made only through the fund&apos;s offering documents.{" "}
-          <a href="/lp/important-information" className="text-accent underline">Important information</a>
+          {t.preparedFor} <strong className="font-medium text-ink">{viewer.fullName || viewer.email}</strong>
+          {viewer.firm && <> ({viewer.firm})</>}. {t.footer}{" "}
+          <a href="/lp/important-information" className="text-accent underline">{t.importantInformation}</a>
         </p>
         {viewer.role === "admin" && (
           <p className="mt-2">
-            <a href="/lp/admin" className="text-accent underline">Admin</a>
+            <a href="/lp/admin" className="text-accent underline">{t.admin}</a>
           </p>
         )}
       </footer>
-    </>
+    </div>
   );
 }
 
@@ -110,13 +133,16 @@ export function Facts({ items, cols = 4 }: { items: readonly { label: string; va
       {items.map((f) => (
         <div key={f.label} className="bg-paper p-6">
           <dt className="eyebrow">{f.label}</dt>
-          <dd className={`mt-3 font-display text-2xl ${f.value === "To be confirmed" ? "italic text-muted" : "text-heading"}`}>{f.value}</dd>
+          <dd className={`mt-3 font-display text-2xl ${isTbc(f.value) ? "italic text-muted" : "text-heading"}`}>{f.value}</dd>
           {f.note && <dd className="mt-1 text-sm text-muted">{f.note}</dd>}
         </div>
       ))}
     </dl>
   );
 }
+
+/** Placeholder values (English or Spanish) are shown muted. */
+export const isTbc = (v: string) => v === "To be confirmed" || v === "A confirmar";
 
 /** Dark band of headline numbers. */
 export function StatBand({ items, cols = 3 }: { items: readonly { value: string; label: string; note?: string }[]; cols?: 2 | 3 | 4 }) {
@@ -125,7 +151,7 @@ export function StatBand({ items, cols = 3 }: { items: readonly { value: string;
     <dl className={`grid gap-px overflow-hidden rounded-xl bg-wine-800/60 ${grid}`}>
       {items.map((s) => (
         <div key={s.label + s.value} className="bg-wine-900 p-6 text-cream">
-          <dd className={`font-display ${s.value === "To be confirmed" ? "text-xl italic text-cream/50" : "text-4xl text-gold"}`}>{s.value}</dd>
+          <dd className={`font-display ${isTbc(s.value) ? "text-xl italic text-cream/50" : "text-4xl text-gold"}`}>{s.value}</dd>
           <dt className="mt-3 text-sm leading-relaxed text-cream/85">{s.label}</dt>
           {s.note && <dd className="mt-1 text-xs text-cream/55">{s.note}</dd>}
         </div>
@@ -134,6 +160,6 @@ export function StatBand({ items, cols = 3 }: { items: readonly { value: string;
   );
 }
 
-export function Sources({ children }: { children: React.ReactNode }) {
-  return <p className="mt-3 text-xs leading-relaxed text-muted">Sources: {children}</p>;
+export function Sources({ children, label = "Sources:" }: { children: React.ReactNode; label?: string }) {
+  return <p className="mt-3 text-xs leading-relaxed text-muted">{label} {children}</p>;
 }

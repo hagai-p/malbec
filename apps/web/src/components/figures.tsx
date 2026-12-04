@@ -3,16 +3,19 @@
 type MirrorBar = { label: string; agriculture: number; tech: number; question?: boolean };
 
 /** Grouped bars: share of exports, agriculture vs tech & knowledge. */
-export function ExportMixChart({ bars, tone = "light" }: { bars: readonly MirrorBar[]; tone?: "light" | "dark" }) {
+type MixLabels = { agriculture: string; tech: string; share: string };
+const mixEn: MixLabels = { agriculture: "Agriculture", tech: "Tech & knowledge", share: "Share of exports, %" };
+
+export function ExportMixChart({ bars, tone = "light", labels = mixEn }: { bars: readonly MirrorBar[]; tone?: "light" | "dark"; labels?: MixLabels }) {
   const dark = tone === "dark";
   const H = 200;
   return (
     <figure>
       <div className={`rounded-xl border p-5 sm:p-7 ${dark ? "border-cream/15 bg-wine-950/40" : "border-line bg-paper"}`}>
         <div className={`flex flex-wrap gap-x-6 gap-y-1 text-xs uppercase tracking-[0.16em] ${dark ? "text-cream/70" : "text-muted"}`}>
-          <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-gold-deep" />Agriculture</span>
-          <span className="flex items-center gap-2"><span className={`h-2.5 w-2.5 rounded-sm ${dark ? "bg-cream" : "bg-chart"}`} />Tech &amp; knowledge</span>
-          <span className="ml-auto normal-case tracking-normal">Share of exports, %</span>
+          <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-gold-deep" />{labels.agriculture}</span>
+          <span className="flex items-center gap-2"><span className={`h-2.5 w-2.5 rounded-sm ${dark ? "bg-cream" : "bg-chart"}`} />{labels.tech}</span>
+          <span className="ml-auto normal-case tracking-normal">{labels.share}</span>
         </div>
         <div aria-hidden className="mt-6 grid grid-cols-3 gap-3 sm:gap-8">
           {bars.map((b) => (
@@ -113,14 +116,14 @@ export function Timeline({ steps }: { steps: readonly { title: string; text: str
 }
 
 /** Stacked yearly bars. Null values render as an outlined placeholder. */
-export function StackedBars({ years }: { years: readonly { year: string; initial: number | null; followOn: number | null }[] }) {
+export function StackedBars({ years, labels = { initial: "Initial", followOn: "Follow-on" } }: { years: readonly { year: string; initial: number | null; followOn: number | null }[]; labels?: { initial: string; followOn: string } }) {
   const max = Math.max(...years.map((y) => (y.initial ?? 0) + (y.followOn ?? 0)), 1);
   const pending = years.every((y) => y.initial === null && y.followOn === null);
   return (
     <div className="rounded-xl border border-line bg-paper p-6">
       <div className="flex gap-6 text-xs uppercase tracking-[0.16em] text-muted">
-        <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-chart" />Initial</span>
-        <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-gold-deep" />Follow-on</span>
+        <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-chart" />{labels.initial}</span>
+        <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-gold-deep" />{labels.followOn}</span>
       </div>
       <div className="mt-6 grid grid-cols-5 items-end gap-3 sm:gap-6" style={{ height: 170 }}>
         {years.map((y, i) => (
@@ -143,15 +146,15 @@ export function StackedBars({ years }: { years: readonly { year: string; initial
   );
 }
 
-export function Contrast({ others, we }: { others: string; we: string }) {
+export function Contrast({ others, we, labels = { others: "Where others see", we: "We see" } }: { others: string; we: string; labels?: { others: string; we: string } }) {
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <div className="rounded-xl border border-line bg-paper p-7">
-        <p className="eyebrow !text-muted">Where others see</p>
+        <p className="eyebrow !text-muted">{labels.others}</p>
         <p className="mt-3 font-display text-xl leading-snug text-muted">{others}</p>
       </div>
       <div className="rounded-xl border-2 border-accent bg-paper p-7">
-        <p className="eyebrow">We see</p>
+        <p className="eyebrow">{labels.we}</p>
         <p className="mt-3 font-display text-xl leading-snug text-heading">{we}</p>
       </div>
     </div>
@@ -170,7 +173,7 @@ export function CaseCard({ name, tag, story, facts }: { name: string; tag: strin
         {facts.map(([k, v]) => (
           <div key={k} className="flex items-baseline justify-between gap-4 border-b border-line/70 px-6 py-3 text-sm last:border-0">
             <dt className="text-muted">{k}</dt>
-            <dd className={`text-right ${v === "To be confirmed" ? "italic text-muted" : "font-medium text-heading"}`}>{v}</dd>
+            <dd className={`text-right ${v === "To be confirmed" || v === "A confirmar" ? "italic text-muted" : "font-medium text-heading"}`}>{v}</dd>
           </div>
         ))}
       </dl>
@@ -178,11 +181,11 @@ export function CaseCard({ name, tag, story, facts }: { name: string; tag: strin
   );
 }
 
-export function Quote({ text, who, pending }: { text: string; who: string; pending?: boolean }) {
+export function Quote({ text, who, pending, pendingText }: { text: string; who: string; pending?: boolean; pendingText?: string }) {
   if (pending)
     return (
       <div className="rounded-xl border border-dashed border-gold-deep/50 p-7 italic text-muted">
-        Quote to be added: {who.toLowerCase()}.
+        {pendingText ?? `Quote to be added: ${who.toLowerCase()}.`}
       </div>
     );
   return (

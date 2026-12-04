@@ -44,6 +44,14 @@ Sources for content: "ARG VC Ecosystem as an Export Story" (ASHRA, 18.8.26) and 
 - Portfolio (LP): WATCHIT shown as a "possible bridge" (sells in the EU and US; Malbec helping it into Latin America). Approve the wording; the public site still lists it under "Israeli deep tech, for Latin American customers" (public-site session). AgriPass added to Next investments without sector or stage: add it to Malbec Manager or send the details.
 - For LPs page still says 12+ investors, > $1M committed, and countries incl. Uruguay and Mexico. Malbec Manager shows 23 investors, $541.6K committed ($471.6K paid in, $560K soft), in Israel, US, Argentina, Panama, UK and Portugal. Not changed: confirm which to show.
 
+## LP site in Spanish (4 Dec 2026)
+
+- Review the Argentine Spanish of the fund materials (`content/lp/fund.es.ts`, `content/lp/ui.ts`), in particular:
+  - the legal names in "Información importante": Ley de Valores de Israel, 5728-1968; Autoridad de Valores de Israel; Ley de Fondos Comunes de Inversión, 5754-1994 (for the Joint Investment Trust Law);
+  - terminology: "ticket" for cheque, "revalorizadas" for marked up, "Fiduciario" for trustee, "Llamados de capital" for drawdowns, "FDI" for IDF;
+  - the courtesy-translation line ("prevalece la versión en inglés") on every Spanish page.
+- Still English in both languages: the investor portal, sign-in, welcome/attestation, admin, data-room document titles, updates (shown as written), the tab-title suffix.
+
 ## Guests (Dec 2026)
 
 - Guests enter with their email only (no code), by Hagai's decision. Revisit before the guest list grows beyond close partners; adding an emailed code later is a small change.

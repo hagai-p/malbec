@@ -71,21 +71,34 @@ export function AttestationForm({ statuses }: { statuses: readonly string[] }) {
   );
 }
 
-export function InterestForm({ ranges }: { ranges: readonly string[] }) {
+export type InterestText = {
+  thanks: string; thanksBody: string; interestedIn: string; amount: string; chooseRange: string;
+  note: string; optional: string; sending: string; send: string; nonBinding: string;
+  vehicles: readonly (readonly [value: string, name: string, size: string])[];
+};
+const interestEn: InterestText = {
+  thanks: "Thank you.", thanksBody: "Hagai has your note and will be in touch personally.", interestedIn: "I'm interested in",
+  amount: "Indicative amount", chooseRange: "Choose a range", note: "Anything you'd like us to know", optional: "optional",
+  sending: "Sending…", send: "Send indication", nonBinding: "Non-binding. It simply starts the conversation.",
+  vehicles: [["poc", "Malbec POC", "$2M"], ["malbec-1", "Malbec 1", "$10M target"]],
+};
+
+/** `ranges`: the submitted value (English, checked on the server) and the label shown. */
+export function InterestForm({ ranges, text = interestEn }: { ranges: readonly { value: string; label: string }[]; text?: InterestText }) {
   const [state, action, pending] = useActionState(submitInterest, initial);
   if (state.status === "ok")
     return (
       <div role="status" className="rounded-xl border border-gold-deep/40 bg-paper p-8">
-        <p className="display text-2xl text-heading">Thank you.</p>
-        <p className="mt-3 leading-relaxed text-muted">Hagai has your note and will be in touch personally.</p>
+        <p className="display text-2xl text-heading">{text.thanks}</p>
+        <p className="mt-3 leading-relaxed text-muted">{text.thanksBody}</p>
       </div>
     );
   return (
     <form action={action} noValidate className="space-y-7 rounded-xl border border-line bg-paper p-7 sm:p-9">
       <fieldset aria-describedby="vehicles-error">
-        <legend className="label">I&apos;m interested in</legend>
+        <legend className="label">{text.interestedIn}</legend>
         <div className="grid gap-3 sm:grid-cols-2">
-          {[["poc", "Malbec POC", "$2M"], ["malbec-1", "Malbec 1", "$10M target"]].map(([value, name, size]) => (
+          {text.vehicles.map(([value, name, size]) => (
             <label key={value} className="flex cursor-pointer items-start gap-3 rounded-md border border-line p-4 has-[:checked]:border-accent has-[:checked]:bg-sand/50">
               <input type="checkbox" name="vehicles" value={value} className="mt-1 accent-accent" />
               <span>
@@ -98,23 +111,23 @@ export function InterestForm({ ranges }: { ranges: readonly string[] }) {
         <Err id="vehicles-error" text={state.errors?.vehicles} />
       </fieldset>
       <div>
-        <label htmlFor="amount_range" className="label">Indicative amount</label>
+        <label htmlFor="amount_range" className="label">{text.amount}</label>
         <select id="amount_range" name="amount_range" defaultValue="" className="field" aria-describedby="amount-error">
-          <option value="" disabled>Choose a range</option>
-          {ranges.map((r) => <option key={r}>{r}</option>)}
+          <option value="" disabled>{text.chooseRange}</option>
+          {ranges.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
         </select>
         <Err id="amount-error" text={state.errors?.amount_range} />
       </div>
       <div>
-        <label htmlFor="note" className="label">Anything you&apos;d like us to know <span className="ml-2 font-normal text-muted">optional</span></label>
+        <label htmlFor="note" className="label">{text.note} <span className="ml-2 font-normal text-muted">{text.optional}</span></label>
         <textarea id="note" name="note" rows={4} className="field" />
       </div>
       {state.message && <p role="alert" className="text-sm text-danger">{state.message}</p>}
       <div className="flex flex-wrap items-center gap-4">
         <button type="submit" disabled={pending} className="btn-wine disabled:opacity-60">
-          {pending ? "Sending…" : "Send indication"}
+          {pending ? text.sending : text.send}
         </button>
-        <p className="text-sm text-muted">Non-binding. It simply starts the conversation.</p>
+        <p className="text-sm text-muted">{text.nonBinding}</p>
       </div>
     </form>
   );

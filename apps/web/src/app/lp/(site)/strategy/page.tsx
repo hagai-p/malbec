@@ -1,21 +1,17 @@
-import type { Metadata } from "next";
 import { Bubbles, Contrast, StackedBars, Timeline } from "@/components/figures";
-import { Block, Facts, LpPage } from "@/components/lp/shell";
-import { afterTheCheque, alphaLevers, communities, construction, contrast, deployment, israeliValue, physicalAi, processTimeline, sourcingNetwork, vehiclePillars, whyThroughMalbec } from "@/content/lp/fund";
-import { sectors } from "@/content/site";
+import { Block, Facts, LpPage, lpMetadata } from "@/components/lp/shell";
 
-export const metadata: Metadata = { title: "Strategy" };
+export const generateMetadata = lpMetadata("strategy");
 
 export default function Strategy() {
   return (
-    <LpPage
-      slug="strategy"
-      number="03"
-      eyebrow="Strategy"
-      title={<>Israeli playbook. Argentine execution. <em>Global markets.</em></>}
-      lede="Malbec is the vehicle: a cross-border, early-stage fund that closes the financing gap from both ends."
-    >
-      <Block title="The vehicle">
+    <LpPage slug="strategy" number="03">
+      {(_viewer, c) => {
+        const { afterTheCheque, alphaLevers, communities, construction, contrast, deployment, israeliValue, physicalAi, processTimeline, sourcingNetwork, vehiclePillars, whyThroughMalbec, sectors } = c;
+        const t = c.ui.strategy;
+        return (
+          <>
+      <Block title={t.vehicle}>
         <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
           <ul className="space-y-7">
             {vehiclePillars.map((p) => (
@@ -26,7 +22,7 @@ export default function Strategy() {
             ))}
           </ul>
           <aside className="rounded-xl bg-wine-950 p-7 text-cream">
-            <h3 className="eyebrow !text-gold">Why through Malbec</h3>
+            <h3 className="eyebrow !text-gold">{t.why}</h3>
             <dl className="mt-6 space-y-5">
               {whyThroughMalbec.map((w) => (
                 <div key={w.title}>
@@ -61,7 +57,7 @@ export default function Strategy() {
         </ul>
       </Block>
 
-      <Block title="How we create returns" note="Structural advantages that compound before any company outperforms.">
+      <Block title={t.returns} note={t.returnsNote}>
         <ol className="grid gap-px overflow-hidden rounded-xl bg-wine-800/60 sm:grid-cols-2 lg:grid-cols-5">
           {alphaLevers.map((l) => (
             <li key={l.n} className="bg-wine-900 p-5 text-cream">
@@ -72,10 +68,10 @@ export default function Strategy() {
             </li>
           ))}
         </ol>
-        <div className="mt-6"><Contrast others={contrast.others} we={contrast.we} /></div>
+        <div className="mt-6"><Contrast others={contrast.others} we={contrast.we} labels={{ others: c.ui.figures.othersSee, we: c.ui.figures.weSee }} /></div>
       </Block>
 
-      <Block title="Where we invest">
+      <Block title={t.where}>
         <ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
           {sectors.core.map((s) => (
             <li key={s.name} className="bg-paper p-6">
@@ -84,7 +80,7 @@ export default function Strategy() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-sm text-muted">Opportunistically, for exceptional founders: {sectors.opportunistic.join(" and ")}.</p>
+        <p className="mt-4 text-sm text-muted">{t.opportunistic} {sectors.opportunistic.join(` ${t.and} `)}.</p>
         <section className="mt-8 rounded-xl bg-wine-950 p-7 text-cream sm:p-9">
           <h3 className="display text-2xl sm:text-3xl">{physicalAi.title}</h3>
           <p className="mt-4 max-w-3xl leading-relaxed text-cream/85">{physicalAi.text}</p>
@@ -100,23 +96,23 @@ export default function Strategy() {
         </section>
       </Block>
 
-      <Block title="It starts with sourcing">
+      <Block title={t.sourcing}>
         <Bubbles items={sourcingNetwork} centre="Tel Aviv · Buenos Aires" />
       </Block>
 
-      <Block title="How a company gets in" note="Six steps, every time. Thorough, and respectful of founders' time: a clear answer, with reasons.">
+      <Block title={t.process} note={t.processNote}>
         <Timeline steps={processTimeline} />
       </Block>
 
-      <Block title="Portfolio construction">
+      <Block title={t.construction}>
         <Facts items={construction} cols={3} />
       </Block>
 
-      <Block title="Deployment plan" note={deployment.note}>
-        <StackedBars years={deployment.years} />
+      <Block title={t.deployment} note={deployment.note}>
+        <StackedBars years={deployment.years} labels={c.ui.figures} />
       </Block>
 
-      <Block title="The cheque is just the beginning">
+      <Block title={t.cheque}>
         <ul className="grid gap-x-10 sm:grid-cols-2">
           {afterTheCheque.map((a) => (
             <li key={a} className="flex gap-3 border-t border-line py-4 text-ink/85">
@@ -125,6 +121,9 @@ export default function Strategy() {
           ))}
         </ul>
       </Block>
+          </>
+        );
+      }}
     </LpPage>
   );
 }

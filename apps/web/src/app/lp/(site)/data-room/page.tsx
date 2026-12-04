@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { LpPage } from "@/components/lp/shell";
+import { LpPage, lpMetadata } from "@/components/lp/shell";
+import type { Lp } from "@/content/lp";
 import { listDocuments } from "@/lib/lp-data";
 
-export const metadata: Metadata = { title: "Data room" };
+export const generateMetadata = lpMetadata("data-room");
 
-async function DocumentList() {
+/** Document titles and categories are shown as entered in the admin. */
+async function DocumentList({ t }: { t: Lp["ui"]["dataRoom"] }) {
   const docs = await listDocuments();
   if (!docs.length)
-    return <p className="rounded-xl border border-dashed border-gold-deep/50 p-8 italic text-muted">Documents are being prepared and will appear here.</p>;
+    return <p className="rounded-xl border border-dashed border-gold-deep/50 p-8 italic text-muted">{t.empty}</p>;
   const groups = Map.groupBy(docs, (d) => d.category);
   return (
     <div className="space-y-12">
@@ -23,7 +24,7 @@ async function DocumentList() {
                     <span className="font-display text-xl text-heading group-hover:underline">{d.title}</span>
                     {d.description && <span className="mt-1 block text-sm text-muted">{d.description}</span>}
                   </span>
-                  <span className="shrink-0 text-sm text-accent">Open →</span>
+                  <span className="shrink-0 text-sm text-accent">{t.open}</span>
                 </Link>
               </li>
             ))}
@@ -36,13 +37,8 @@ async function DocumentList() {
 
 export default function DataRoom() {
   return (
-    <LpPage
-      slug="data-room" number="10"
-      eyebrow="Data room"
-      title="The documents."
-      lede="Documents open here in your browser and are for viewing only. Each one you open is recorded against your name."
-    >
-      <DocumentList />
+    <LpPage slug="data-room" number="10">
+      {(_viewer, c) => <DocumentList t={c.ui.dataRoom} />}
     </LpPage>
   );
 }
