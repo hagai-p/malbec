@@ -8,23 +8,23 @@ const initial: FormState = { status: "idle" };
 const Err = ({ id, text }: { id: string; text?: string }) =>
   text ? <p id={id} className="mt-2 text-sm text-danger">{text}</p> : null;
 
-export function LoginForm() {
+export type LoginText = { email: string; continue: string; wait: string; sent: string; invalid: string };
+
+export function LoginForm({ text }: { text: LoginText }) {
   const [state, action, pending] = useActionState(requestLoginLink, initial);
   if (state.status === "ok")
     return (
-      <p role="status" className="rounded-xl border border-gold-deep/40 bg-paper p-6 leading-relaxed text-ink">
-        If that address has been invited, a sign-in link is on its way. It works once and expires in an hour.
-      </p>
+      <p role="status" className="rounded-xl border border-gold-deep/40 bg-paper p-6 leading-relaxed text-ink">{text.sent}</p>
     );
   return (
     <form action={action} noValidate className="space-y-5">
       <div>
-        <label htmlFor="email" className="label">Email address</label>
+        <label htmlFor="email" className="label">{text.email}</label>
         <input id="email" name="email" type="email" required autoComplete="email" className="field" aria-describedby="email-error" />
-        <Err id="email-error" text={state.errors?.email} />
+        <Err id="email-error" text={state.errors?.email ? text.invalid : undefined} />
       </div>
       <button type="submit" disabled={pending} className="btn-wine w-full disabled:opacity-60">
-        {pending ? "One moment…" : "Continue"}
+        {pending ? text.wait : text.continue}
       </button>
     </form>
   );

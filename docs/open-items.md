@@ -50,7 +50,8 @@ Sources for content: "ARG VC Ecosystem as an Export Story" (ASHRA, 18.8.26) and 
   - the legal names in "Información importante": Ley de Valores de Israel, 5728-1968; Autoridad de Valores de Israel; Ley de Fondos Comunes de Inversión, 5754-1994 (for the Joint Investment Trust Law);
   - terminology: "ticket" for cheque, "revalorizadas" for marked up, "Fiduciario" for trustee, "Llamados de capital" for drawdowns, "FDI" for IDF;
   - the courtesy-translation line ("prevalece la versión en inglés") on every Spanish page.
-- Still English in both languages: the investor portal, sign-in, welcome/attestation, admin, data-room document titles, updates (shown as written), the tab-title suffix.
+- Sign-in page added in Spanish (4 Dec 2026); the emails themselves (sign-in link, invitation) are still English.
+- Still English in both languages: the investor portal, welcome/attestation, admin, data-room document titles, updates (shown as written), the tab-title suffix.
 
 ## Guests (Dec 2026)
 
