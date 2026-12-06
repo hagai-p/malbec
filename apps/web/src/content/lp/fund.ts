@@ -289,6 +289,7 @@ export const investorStatuses = [
   "Qualified investor under the Israeli Securities Law",
   "Professional or qualified investor under the laws of my jurisdiction",
   "Institutional investor or family office",
+  "Skip",
 ];
 
 
@@ -296,6 +297,14 @@ export const investorStatuses = [
  * Narrative blocks. Figures and wording come from Malbec's own presentations
  * ("VC as an Export?", ASHRA, Aug 2026; "The Argentine Tech Opportunity", Ambassador's residence, Aug 2026).
  * ---------------------------------------------------------------------------------------- */
+
+/** Welcome page, the four numbers under the letter. */
+export const welcomeStats = [
+  { value: "7", label: "investments, from 250+ startups evaluated" },
+  { value: "5 of 7", label: "already marked up since entry" },
+  { value: "$2M · $10M", label: "Malbec POC and Malbec 1, open now" },
+  { value: "75 / 25", label: "Israel / Latin America" },
+];
 
 export const execSummary = [
   { lead: "A >100× gap.", text: "Israel invests $1,245 per person in venture each year. Argentina invests less than $9, with talent of the same calibre." },

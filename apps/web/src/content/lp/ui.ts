@@ -33,7 +33,7 @@ const en = {
   },
   pages: {
     welcome: { eyebrow: "Welcome", title: "Thank you for", em: "pulling up a chair.", meta: "Welcome" },
-    opportunity: { eyebrow: "Opportunity", title: "You have seen this movie before.", em: "Argentina is the same trade, one generation later.", lede: "World-class talent. A developing tech ecosystem. Almost no competing capital. And the access to reach the best founders on both sides first. The window between recognition and repricing is where venture returns are made.", meta: "Opportunity" },
+    opportunity: { eyebrow: "Opportunity", title: "Argentine founders already build global leaders.", em: "Back the next ones from the first round.", lede: "MercadoLibre, Globant, Auth0 and Vercel, the platform this site runs on, were all built by Argentine founders. The next generation is raising its first rounds now, at a fraction of US and Israeli prices and with almost no competing capital. Malbec lets you invest early, with Israel's venture playbook and network behind every company.", meta: "Opportunity" },
     strategy: { eyebrow: "Strategy", title: "Israeli playbook. Argentine execution.", em: "Global markets.", lede: "Malbec is the vehicle: a cross-border, early-stage fund that closes the financing gap from both ends.", meta: "Strategy" },
     path: { eyebrow: "The path", title: "Prove it, then scale it:", em: "POC → Malbec 1 → Malbec 2 → Malbec 3.", lede: "We are building Malbec the way we ask founders to build companies: show it works with a small amount of capital, then raise more on the evidence.", meta: "The path" },
     portfolio: { eyebrow: "Portfolio & pipeline", title: "Seven companies,", em: "one bridge.", lede: "Seven investments from 250+ startups evaluated. Every one increases high-tech exports for both countries.", meta: "Portfolio & pipeline" },
@@ -62,6 +62,7 @@ const en = {
     indicate: "Indicate interest",
     talk: "Talk to Hagai",
     inRoom: "In this room",
+    call: "Call Hagai", email: "Email Hagai", byNumbers: "Where we stand", storyTitle: "Why “Malbec”", path: "Four stages", ourStory: "Our story",
   },
   opportunity: {
     edge: "Our edge", access: "Access",
@@ -192,7 +193,7 @@ const es: LpUi = {
   },
   pages: {
     welcome: { eyebrow: "Bienvenida", title: "Gracias por", em: "sumarte a la mesa.", meta: "Bienvenida" },
-    opportunity: { eyebrow: "Oportunidad", title: "Esta película ya la viste.", em: "Argentina es la misma jugada, una generación después.", lede: "Talento de primer nivel. Un ecosistema tecnológico en desarrollo. Casi nada de capital compitiendo. Y el acceso para llegar primero a los mejores fundadores de ambos lados. La ventana entre el reconocimiento y la revalorización es donde se generan los retornos del venture capital.", meta: "Oportunidad" },
+    opportunity: { eyebrow: "Oportunidad", title: "Los fundadores argentinos ya construyen líderes globales.", em: "Apostá por los próximos desde la primera ronda.", lede: "MercadoLibre, Globant, Auth0 y Vercel, la plataforma sobre la que funciona este sitio, fueron creadas por fundadores argentinos. La próxima generación está levantando sus primeras rondas ahora, a una fracción de los precios de Estados Unidos e Israel y casi sin capital que compita. Malbec te permite entrar temprano, con el método y la red del venture capital israelí detrás de cada compañía.", meta: "Oportunidad" },
     strategy: { eyebrow: "Estrategia", title: "Método israelí. Ejecución argentina.", em: "Mercados globales.", lede: "Malbec es el vehículo: un fondo early-stage transfronterizo que cierra la brecha de financiamiento desde las dos puntas.", meta: "Estrategia" },
     path: { eyebrow: "El camino", title: "Primero probarlo, después escalarlo:", em: "POC → Malbec 1 → Malbec 2 → Malbec 3.", lede: "Construimos Malbec como les pedimos a los fundadores que construyan sus empresas: demostrar que funciona con poco capital y, con esa evidencia, levantar más.", meta: "El camino" },
     portfolio: { eyebrow: "Portafolio y pipeline", title: "Siete empresas,", em: "un puente.", lede: "Siete inversiones entre más de 250 startups evaluadas. Cada una suma exportaciones de alta tecnología para los dos países.", meta: "Portafolio y pipeline" },
@@ -221,6 +222,7 @@ const es: LpUi = {
     indicate: "Indicar interés",
     talk: "Hablar con Hagai",
     inRoom: "En este espacio",
+    call: "Llamar a Hagai", email: "Escribirle a Hagai", byNumbers: "Dónde estamos", storyTitle: "¿Por qué “Malbec”?", path: "Cuatro etapas", ourStory: "Nuestra historia",
   },
   opportunity: {
     edge: "Nuestra ventaja", access: "Acceso",

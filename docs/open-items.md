@@ -44,6 +44,12 @@ Sources for content: "ARG VC Ecosystem as an Export Story" (ASHRA, 18.8.26) and 
 - Portfolio (LP): WATCHIT shown as a "possible bridge" (sells in the EU and US; Malbec helping it into Latin America). Approve the wording; the public site still lists it under "Israeli deep tech, for Latin American customers" (public-site session). AgriPass added to Next investments without sector or stage: add it to Malbec Manager or send the details.
 - For LPs page still says 12+ investors, > $1M committed, and countries incl. Uruguay and Mexico. Malbec Manager shows 23 investors, $541.6K committed ($471.6K paid in, $560K soft), in Israel, US, Argentina, Panama, UK and Portugal. Not changed: confirm which to show.
 
+## Welcome, Opportunity and attestation (7 Dec 2026)
+
+- Welcome page redesigned (letter with Hagai's photo and call/email buttons, key numbers, five points as cards, the four stages, the story, section cards including the annexes). Content unchanged except the four key numbers (7 investments; 5 of 7 marked up; $2M POC and $10M Malbec 1 open; 75/25 Israel/Latin America).
+- Opportunity headline now aimed at Latin American investors: "Argentine founders already build global leaders. Back the next ones from the first round.", with Vercel named in the introduction ("the platform this site runs on"). Approve the wording (EN and ES).
+- Attestation ("Which of these describes you?") now ends with "Skip". A skip is recorded as "Skip" and the visitor still gets in after accepting the confidentiality terms. Note: this means some visitors will see the materials without self-certifying as accredited/qualified; consider whether that fits the private-placement exemption you rely on.
+
 ## LP annexes (6 Dec 2026)
 
 Built from "Malbec Ventures - LP Website Annex Content Pack - DEC 2026" (`content/lp/annex.ts`, Spanish in `annex.es.ts`). Three pages under "Annexes" in the sidebar: VC as an asset class, Israel and Argentina, The vision.

@@ -11,6 +11,7 @@ import {
   partnerRecords as partnerRecordsEn,
   portfolioTotals as portfolioTotalsEn,
   vehicles as vehiclesEn,
+  welcomeStats as welcomeStatsEn,
   performanceNotes as performanceNotesEn,
   paidIn as paidInEn,
   nextInvestments as nextInvestmentsEn,
@@ -300,11 +301,19 @@ export const investorStatuses = [
   "Inversor calificado según la Ley de Valores de Israel",
   "Inversor profesional o calificado según las leyes de mi jurisdicción",
   "Inversor institucional o family office",
+  "Omitir",
 ];
 /** The values submitted and validated (lp-actions.ts checks against the English list). */
 export const investorStatusValues = investorStatusesEn;
 
 /* ---------- Narrative blocks ---------- */
+
+export const welcomeStats: typeof welcomeStatsEn = [
+  { value: "7", label: "inversiones, entre más de 250 startups evaluadas" },
+  { value: "5 de 7", label: "ya revalorizadas desde la entrada" },
+  { value: "US$2M · US$10M", label: "Malbec POC y Malbec 1, abiertos hoy" },
+  { value: "75 / 25", label: "Israel / América Latina" },
+];
 
 export const execSummary = [
   { lead: "Una brecha de más de 100×.", text: "Israel invierte US$1.245 por persona por año en venture capital. Argentina invierte menos de US$9, con un talento del mismo nivel." },
