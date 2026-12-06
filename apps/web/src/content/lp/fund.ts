@@ -372,6 +372,7 @@ export const acquirers = [
   { company: "Technisys", buyer: "SoFi", value: "~$1B", note: "Argentine-founded core banking, 2022" },
   { company: "MercadoLibre", buyer: "NASDAQ-listed", value: "~$98B", note: "Latin America's most valuable company" },
   { company: "Globant", buyer: "NYSE-listed", value: "IPO 2014", note: "Born in Buenos Aires; listed in 2014" },
+  { company: "Vercel", buyer: "Series F, Sept 2025 (Accel, GIC)", value: "$9.3B", note: "Founded by Argentine Guillermo Rauch; the cloud platform this site runs on. Valuation at its last financing round" },
 ];
 
 export const alphaLevers = [

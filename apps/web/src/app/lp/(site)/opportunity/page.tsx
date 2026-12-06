@@ -186,7 +186,7 @@ export default function Opportunity() {
                 <tr key={a.company} className="border-b border-line/70 last:border-0">
                   <th scope="row" className="px-5 py-4 font-display text-lg font-normal text-heading">{a.company}</th>
                   <td className="px-5 py-4">{a.buyer}</td>
-                  <td className="px-5 py-4 font-display text-lg text-accent">{a.value}</td>
+                  <td className="whitespace-nowrap px-5 py-4 font-display text-lg text-accent">{a.value}</td>
                   <td className="px-5 py-4 text-muted">{a.note}</td>
                 </tr>
               ))}

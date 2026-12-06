@@ -381,6 +381,7 @@ export const acquirers = [
   { company: "Technisys", buyer: "SoFi", value: "~US$1.000M", note: "Core bancario fundado por argentinos, 2022" },
   { company: "MercadoLibre", buyer: "Cotiza en NASDAQ", value: "~US$98.000M", note: "La compañía más valiosa de América Latina" },
   { company: "Globant", buyer: "Cotiza en NYSE", value: "IPO 2014", note: "Nació en Buenos Aires; salió a cotizar en 2014" },
+  { company: "Vercel", buyer: "Serie F, sept 2025 (Accel, GIC)", value: "US$9.300M", note: "Fundada por el argentino Guillermo Rauch; la plataforma en la nube sobre la que funciona este sitio. Valuación en su última ronda de financiamiento" },
 ];
 
 export const alphaLevers = [
