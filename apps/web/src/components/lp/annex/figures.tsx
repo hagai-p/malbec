@@ -4,14 +4,14 @@ import { CityClock } from "./city-clock";
 /**
  * Visuals for the three LP annexes. Server components (the clocks are a small client island).
  * Data colours validated with the dataviz palette checks on a white surface:
- *   blue #4f78b5 · rose #c0436a · gold #b8860b (Israel · Argentina · United States where regions are shown).
+ *   blue #2a5596 · gold #cc9c1a (Israel · Argentina), slate #7c8798 for a third region. Values live in globals.css.
  * Every chart has a legend or direct labels, and a table view (visible or visually hidden).
  */
-export const C = { blue: "var(--color-data-1)", rose: "var(--color-data-2)", gold: "var(--color-data-3)", neutral: "var(--color-data-0)" };
+export const C = { blue: "var(--color-data-1)", gold: "var(--color-data-2)", slate: "var(--color-data-3)", neutral: "var(--color-data-0)" };
 
 /* ------------------------------------------------------------ power law */
 export function DotGrid({ groups, annotation, title }: { groups: readonly { label: string; n: number }[]; annotation: string; title: string }) {
-  const colors = [C.neutral, C.blue, C.rose];
+  const colors = [C.neutral, C.blue, C.gold];
   const dots = groups.flatMap((g, gi) => Array.from({ length: g.n }, () => gi));
   return (
     <figure className="rounded-xl border border-line bg-paper p-5 sm:p-7">
@@ -19,7 +19,7 @@ export function DotGrid({ groups, annotation, title }: { groups: readonly { labe
       <div className="mt-5 grid gap-8 md:grid-cols-[minmax(0,22rem)_1fr] md:items-center">
         <div role="img" aria-label={groups.map((g) => `${g.n} ${g.label}`).join("; ")} className="grid grid-cols-10 gap-1.5">
           {dots.map((gi, i) => (
-            <span key={i} title={groups[gi].label} className={`aspect-square rounded-full ${gi === 2 ? "ring-2 ring-offset-2 ring-offset-paper" : ""}`} style={{ background: colors[gi], ...(gi === 2 ? { ["--tw-ring-color" as string]: C.rose } : {}) }} />
+            <span key={i} title={groups[gi].label} className={`aspect-square rounded-full ${gi === 2 ? "ring-2 ring-offset-2 ring-offset-paper" : ""}`} style={{ background: colors[gi], ...(gi === 2 ? { ["--tw-ring-color" as string]: C.gold } : {}) }} />
           ))}
         </div>
         <ul className="space-y-4">
@@ -43,7 +43,7 @@ export function GroupedBars({ title, horizons, series, pick, tableLabel, decimal
   pick: readonly number[]; tableLabel: string; decimal?: string;
 }) {
   const shown = series.slice(0, 2);
-  const colors = [C.rose, C.blue];
+  const colors = [C.gold, C.blue];
   const max = Math.max(...shown.flatMap((s) => pick.map((i) => s.values[i])));
   const top = Math.ceil(max / 5) * 5;
   const fmt = (v: number) => `${v.toFixed(1).replace(".", decimal)}%`;
@@ -94,7 +94,7 @@ export function GroupedBars({ title, horizons, series, pick, tableLabel, decimal
 export function GapBars({ title, bars, ratio }: { title: string; bars: readonly { label: string; value: number; text: string; detail: string }[]; ratio: string }) {
   const max = Math.max(...bars.map((b) => b.value));
   return (
-    <figure className="rounded-xl bg-wine-950 p-6 text-cream sm:p-9">
+    <figure className="quiet rounded-xl bg-wine-950 p-6 text-cream sm:p-9">
       <figcaption className="eyebrow !text-gold">{title}</figcaption>
       <ul className="mt-6 space-y-6">
         {bars.map((b, i) => (
@@ -104,7 +104,7 @@ export function GapBars({ title, bars, ratio }: { title: string; bars: readonly 
               <span className="font-display text-4xl tabular-nums">{b.text}</span>
             </div>
             <div className="mt-2 h-4 rounded-full bg-cream/10" title={`${b.label}: ${b.text}`}>
-              <div className="h-4 rounded-full" style={{ width: `max(${(b.value / max) * 100}%, 6px)`, background: i === 0 ? C.blue : C.rose }} />
+              <div className="h-4 rounded-full" style={{ width: `max(${(b.value / max) * 100}%, 6px)`, background: i === 0 ? C.blue : C.gold }} />
             </div>
             <p className="mt-1.5 text-xs text-cream/60">{b.detail}</p>
           </li>
@@ -128,8 +128,8 @@ export function RunwayBars({ title, rows, months }: { title: string; rows: reado
           <li key={r.label} className="grid grid-cols-[6rem_1fr] items-center gap-4">
             <span className="text-ink">{r.label}</span>
             <div className="relative h-8" title={`${r.label}: ${r.lo}–${r.hi} ${months}`}>
-              <div className="absolute inset-y-2 rounded-r-md" style={{ left: 0, width: x(r.mid), background: i === 0 ? C.blue : C.rose }} />
-              <div className="absolute inset-y-3.5 border-y-2 border-dashed opacity-60" style={{ left: x(r.lo), width: `calc(${x(r.hi)} - ${x(r.lo)})`, borderColor: i === 0 ? C.blue : C.rose }} />
+              <div className="absolute inset-y-2 rounded-r-md" style={{ left: 0, width: x(r.mid), background: i === 0 ? C.blue : C.gold }} />
+              <div className="absolute inset-y-3.5 border-y-2 border-dashed opacity-60" style={{ left: x(r.lo), width: `calc(${x(r.hi)} - ${x(r.lo)})`, borderColor: i === 0 ? C.blue : C.gold }} />
               <span className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded bg-paper/90 px-1.5 text-sm tabular-nums text-ink" style={r.hi > 30 ? { right: `calc(${100 - (r.hi / max) * 100}% + 0.5rem)` } : { left: `calc(${x(r.hi)} + 0.5rem)` }}>{r.lo}–{r.hi} {months}</span>
             </div>
           </li>
@@ -291,7 +291,7 @@ export function Skyline({ city, className = "" }: { city: "tlv" | "eze" | "mia";
 /* ----------------------------------------- founders around one table */
 export function FoundersTable({ seats, links }: { seats: { il: string; ar: string; us: string }; links: readonly string[] }) {
   const region = ["il", "ar", "us", "il", "ar", "il", "us", "ar", "il", "ar"] as const;
-  const col = { il: C.blue, ar: C.rose, us: C.gold };
+  const col = { il: C.blue, ar: C.gold, us: C.slate };
   const n = region.length;
   const pos = region.map((r, i) => {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2;

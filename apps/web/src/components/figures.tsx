@@ -13,15 +13,18 @@ export function ExportMixChart({ bars, tone = "light", labels = mixEn }: { bars:
     <figure>
       <div className={`rounded-xl border p-5 sm:p-7 ${dark ? "border-cream/15 bg-wine-950/40" : "border-line bg-paper"}`}>
         <div className={`flex flex-wrap gap-x-6 gap-y-1 text-xs uppercase tracking-[0.16em] ${dark ? "text-cream/70" : "text-muted"}`}>
-          <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-data-3" />{labels.agriculture}</span>
-          <span className="flex items-center gap-2"><span className={`h-2.5 w-2.5 rounded-sm ${dark ? "bg-cream" : "bg-data-2"}`} />{labels.tech}</span>
+          <span className="flex items-center gap-2"><span className={`h-2.5 w-2.5 rounded-sm bg-data-3 ${dark ? "" : "opacity-40"}`} />{labels.agriculture}</span>
+          <span className="flex items-center gap-2"><span className={`h-2.5 w-2.5 rounded-sm ${dark ? "bg-cream" : "bg-data-3"}`} />{labels.tech}</span>
           <span className="ml-auto normal-case tracking-normal">{labels.share}</span>
         </div>
         <div aria-hidden className="mt-6 grid grid-cols-3 gap-3 sm:gap-8">
-          {bars.map((b) => (
+          {bars.map((b) => {
+            // On white, each group wears its country's colour: pale for agriculture, solid for tech.
+            const hue = /^Arg/i.test(b.label) ? "bg-data-2" : "bg-data-1";
+            return (
             <div key={b.label}>
               <div className={`flex items-end justify-center gap-2 border-b sm:gap-4 ${dark ? "border-cream/25" : "border-line"}`} style={{ height: H + 28 }}>
-                {[{ v: b.agriculture, c: "bg-data-3" }, { v: b.tech, c: dark ? "bg-cream" : "bg-data-2" }].map((x, i) => (
+                {[{ v: b.agriculture, c: dark ? "bg-data-3" : `${hue} opacity-40` }, { v: b.tech, c: dark ? "bg-cream" : hue }].map((x, i) => (
                   <div key={i} className="flex w-9 flex-col items-center justify-end sm:w-14">
                     {i === 1 && b.question && (
                       <span className={`mb-1 font-display text-3xl italic ${dark ? "text-gold" : "text-danger"}`}>?</span>
@@ -33,7 +36,8 @@ export function ExportMixChart({ bars, tone = "light", labels = mixEn }: { bars:
               </div>
               <p className={`mt-3 text-center text-xs sm:text-sm ${dark ? "text-cream/80" : "text-muted"}`}>{b.label}</p>
             </div>
-          ))}
+            );
+          })}
         </div>
         <div className="sr-only">
         <table>
@@ -68,7 +72,7 @@ export function PriceBars({ items }: { items: readonly { label: string; text: st
 /** A linked chain of steps, one headline number each. */
 export function Chain({ steps }: { steps: readonly { step: string; number: string; text: string }[] }) {
   return (
-    <ol className="grid gap-px overflow-hidden rounded-xl bg-wine-800/60 md:grid-cols-5">
+    <ol className="quiet grid gap-px overflow-hidden rounded-xl border border-wine-800 bg-wine-800/60 md:grid-cols-5">
       {steps.map((s, i) => (
         <li key={s.step} className="relative bg-wine-900 p-5 text-cream">
           <p className="text-[0.65rem] uppercase tracking-[0.2em] text-gold">
@@ -223,11 +227,11 @@ export function TwoBrands({ brands, line, tone = "light" }: { brands: readonly {
 
 /**
  * Entry vs latest valuation per company, on one shared linear scale from zero (a dumbbell chart).
- * Colours validated with the dataviz palette checks (light surface): entry #4f78b5, latest #c0436a.
+ * Colours validated with the dataviz palette checks (light surface): entry slate, latest blue (globals.css data-3, data-1); blue and gold are kept for Israel and Argentina.
  * Identity is never colour alone: a legend, and the multiple written at the end of each row.
  * Hover any dot for its value; the investment table beneath is the table view.
  */
-const DUMBBELL = { entry: "var(--color-data-1)", latest: "var(--color-data-2)" };
+const DUMBBELL = { entry: "var(--color-data-3)", latest: "var(--color-data-1)" };
 
 export function ValuationDumbbell({
   rows, max, ticks, labels,

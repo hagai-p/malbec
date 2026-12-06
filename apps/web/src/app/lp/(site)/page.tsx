@@ -61,7 +61,7 @@ export default function LpHome() {
                     <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
                   </li>
                 ))}
-                <li className="flex flex-col justify-between gap-4 rounded-xl bg-wine-800 p-6 text-cream">
+                <li className="flex flex-col justify-between gap-4 band rounded-xl bg-wine-950 p-6 text-cream">
                   <div>
                     <p className="font-display text-xl leading-snug">{t.open}</p>
                     <p className="mt-2 text-sm text-cream/80">{c.vehicles.filter((v) => v.open).map((v) => `${v.name} · ${v.size}`).join("  ·  ")}</p>
@@ -100,7 +100,7 @@ export default function LpHome() {
             {/* Our story */}
             <Block title={t.brandsTitle}>
               <TwoBrands brands={c.story.brands} line={c.story.brandsLine} />
-              <div className="mt-6 grid gap-6 rounded-xl bg-wine-800 p-7 text-cream sm:grid-cols-[auto_1fr] sm:items-center sm:gap-10 sm:p-9">
+              <div className="mt-6 grid gap-6 quiet rounded-xl bg-wine-950 p-7 text-cream sm:grid-cols-[auto_1fr] sm:items-center sm:gap-10 sm:p-9">
                 <div className="text-center">
                   <p className="font-display text-6xl text-gold">{c.story.nameYear}</p>
                   <p className="mt-1 text-xs text-cream/70">{c.story.nameYearLabel}</p>

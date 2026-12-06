@@ -17,12 +17,18 @@ export function AnnexEnd({ disclaimer, title, next }: { disclaimer: string; titl
 }
 
 /** Three- or four-column table with a header row, as a real HTML table. */
+/** Column heads named after a country carry its colour: pale blue for Israel, pale gold for Argentina. */
+const countryHead = (h: string) =>
+  /^Israel/i.test(h) ? "bg-il-tint text-gold-deep shadow-[inset_0_2px_0_var(--color-data-1)]"
+  : /^(Argentina|Latin America|América Latina)/i.test(h) ? "bg-ar-tint text-ar-deep shadow-[inset_0_2px_0_var(--color-data-2)]"
+  : "";
+
 export function DataTable({ head, rows, firstCol = true, minWidth = "44rem" }: { head: readonly string[]; rows: readonly (readonly string[])[]; firstCol?: boolean; minWidth?: string }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-line bg-paper">
       <table className="w-full text-left text-sm" style={{ minWidth }}>
         <thead className="border-b border-line text-xs uppercase tracking-[0.14em] text-gold-deep">
-          <tr>{head.map((h, i) => <th key={i} scope="col" className="px-5 py-3 font-medium">{h}</th>)}</tr>
+          <tr>{head.map((h, i) => <th key={i} scope="col" className={`px-5 py-3 font-medium ${countryHead(h)}`}>{h}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((r) => (

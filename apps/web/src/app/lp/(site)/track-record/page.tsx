@@ -16,7 +16,7 @@ export default function TrackRecord() {
         return (
           <>
             <Block title={t.scoreboard}>
-              <StatBand items={c.scoreboard} />
+              <StatBand band items={c.scoreboard} />
             </Block>
 
             <Block title={t.chart}>

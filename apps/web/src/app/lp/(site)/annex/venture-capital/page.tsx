@@ -14,7 +14,7 @@ export default function AnnexVentureCapital() {
         const [before, after] = a.quote.short.split(a.quote.highlight);
         return (
           <>
-            <figure className="rounded-xl bg-wine-950 p-8 text-cream sm:p-12">
+            <figure className="band rounded-xl bg-wine-950 p-8 text-cream sm:p-12">
               <blockquote lang="en" className="font-display text-2xl leading-snug sm:text-4xl">
                 “{before}<span className="text-highlight">{a.quote.highlight}</span>{after}”
               </blockquote>
@@ -101,7 +101,7 @@ export default function AnnexVentureCapital() {
               </ol>
             </Block>
 
-            <section className="rounded-xl bg-wine-800 p-8 text-cream sm:p-10">
+            <section className="quiet rounded-xl bg-wine-950 p-8 text-cream sm:p-10">
               <h2 className="display text-3xl">{a.bridge.headline}</h2>
               <p className="mt-4 max-w-2xl leading-relaxed text-cream/85">{a.bridge.body}</p>
             </section>

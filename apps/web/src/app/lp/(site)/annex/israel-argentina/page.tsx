@@ -14,16 +14,16 @@ export default function AnnexEcosystems() {
         return (
           <>
             <section className="grid overflow-hidden rounded-xl sm:grid-cols-2">
-              <div className="bg-wine-950 p-8 text-cream sm:p-10">
+              <div className="quiet border-t-2 border-data-1 bg-il-tint p-8 text-cream sm:p-10">
                 <Skyline city="tlv" className="h-20 w-auto text-cream/60" />
                 <p className="mt-6 text-xs uppercase tracking-[0.2em] text-cream/70">Israel</p>
-                <p className="font-display text-6xl">{a.opening.israel.value}</p>
+                <p className="font-display text-4xl sm:text-5xl lg:text-6xl">{a.opening.israel.value}</p>
                 <p className="mt-2 text-sm text-cream/70">{a.opening.israel.label}</p>
               </div>
-              <div className="bg-wine-900 p-8 text-cream sm:p-10">
+              <div className="quiet border-t-2 border-data-2 bg-ar-tint p-8 text-cream sm:p-10">
                 <Skyline city="eze" className="h-20 w-auto text-cream/60" />
                 <p className="mt-6 text-xs uppercase tracking-[0.2em] text-cream/70">Argentina</p>
-                <p className="font-display text-6xl">{a.opening.argentina.value}</p>
+                <p className="font-display text-4xl sm:text-5xl lg:text-6xl">{a.opening.argentina.value}</p>
                 <p className="mt-2 text-sm text-cream/70">{a.opening.argentina.label}</p>
               </div>
             </section>
@@ -51,7 +51,7 @@ export default function AnnexEcosystems() {
 
             <Block title={a.heads.talent} headline={a.talent.headline}>
               <div className="mt-6 grid gap-5 md:grid-cols-2">
-                {([["Israel", "tlv", C.blue, 1], ["Argentina", "eze", C.rose, 2]] as const).map(([name, city, color, col]) => (
+                {([["Israel", "tlv", C.blue, 1], ["Argentina", "eze", C.gold, 2]] as const).map(([name, city, color, col]) => (
                   <section key={name} className="rounded-xl border border-line bg-paper">
                     <div className="flex items-end justify-between border-b border-line p-5" style={{ borderTop: `4px solid ${color}` }}>
                       <h4 className="font-display text-2xl text-heading">{name}</h4>
@@ -78,7 +78,7 @@ export default function AnnexEcosystems() {
               <Sources label={src}>{a.cost.source}</Sources>
             </Block>
 
-            <section className="rounded-xl bg-wine-950 p-8 text-cream sm:p-10">
+            <section className="band rounded-xl bg-wine-950 p-8 text-cream sm:p-10">
               <h2 className="display text-3xl">{a.mirror.headline}</h2>
               <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
                 <div className="space-y-4 leading-relaxed text-cream/85">{a.mirror.body.map((p) => <p key={p}>{p}</p>)}</div>
@@ -97,7 +97,7 @@ export default function AnnexEcosystems() {
 
             <Block title={a.heads.fit} headline={a.fit.headline}>
               <div className="relative mt-6 grid gap-0 overflow-hidden rounded-xl md:grid-cols-2">
-                {([[a.fit.israelHead, 0, C.blue], [a.fit.argentinaHead, 1, C.rose]] as const).map(([head, i, color]) => (
+                {([[a.fit.israelHead, 0, C.blue], [a.fit.argentinaHead, 1, C.gold]] as const).map(([head, i, color]) => (
                   <div key={head} className="p-7" style={{ background: `color-mix(in srgb, ${color} 8%, transparent)`, borderTop: `4px solid ${color}` }}>
                     <h4 className="font-display text-xl text-heading">{head}</h4>
                     <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink/85">
@@ -106,7 +106,7 @@ export default function AnnexEcosystems() {
                   </div>
                 ))}
               </div>
-              <p className="mx-auto mt-6 max-w-2xl rounded-xl bg-wine-800 p-6 text-center leading-relaxed text-cream">{a.fit.body}</p>
+              <p className="mx-auto mt-6 max-w-2xl quiet rounded-xl bg-wine-950 p-6 text-center leading-relaxed text-cream">{a.fit.body}</p>
             </Block>
 
             <section className="text-center">

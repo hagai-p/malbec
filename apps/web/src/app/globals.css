@@ -35,6 +35,10 @@
   --color-data-0: #c9ced8;
   --color-highlight: #e0b44c;
   --color-tint: #fbf4f6;
+  /* LP site country tints: pale blue for Israel, pale gold for Argentina, and a gold dark enough for text. */
+  --color-il-tint: #ecf1f8;
+  --color-ar-tint: #fbf4dc;
+  --color-ar-deep: #84640c;
 
   --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
   --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
@@ -51,20 +55,25 @@
 /* Gallery — white, modern, precise */
 [data-theme="gallery"] {
   /* Data colours and accents, set here as well so they exist even where no utility class uses them. */
+  /* Palette chosen by Hagai (Dec 2026): white page, blue = Israel (data-1), gold = Argentina (data-2),
+     slate = any third series (data-3), Malbec red only for small highlights. */
   --color-data-0: #c9ced8;
-  --color-data-1: #4f78b5;
-  --color-data-2: #c0436a;
-  --color-data-3: #b8860b;
+  --color-data-1: #2a5596;
+  --color-data-2: #cc9c1a;
+  --color-data-3: #7c8798;
   --color-highlight: #e0b44c;
-  --color-tint: #fbf4f6;
-  --color-wine-950: #0e1b30;
-  --color-wine-900: #1f3a5f;
+  --color-tint: #f4f7fb;
+  --color-il-tint: #ecf1f8;
+  --color-ar-tint: #fbf4dc;
+  --color-ar-deep: #84640c;
+  --color-wine-950: #16304f;
+  --color-wine-900: #1c3a5e;
   --color-wine-800: #7b1e3b;
   --color-wine-700: #651530;
   --color-wine-600: #a3234a;
   --color-cream: #ffffff;
   --color-gold: #c3d4ec;
-  --color-gold-deep: #1f3a5f;
+  --color-gold-deep: #1f3f70;
   --color-page: #ffffff;
   --color-paper: #ffffff;
   --color-sand: #f3f4f7;
@@ -82,6 +91,22 @@
   --radius-lg: 4px;
   --radius-xl: 4px;
   --radius-2xl: 6px;
+}
+
+/* One calm band per page. Panels written as dark blocks (bg-wine-*, text-cream, text-gold) turn into
+   pale, quiet panels when they carry `quiet`: the same classes, light values. `band` marks the one
+   deep-blue block a page keeps and softens the lines inside it. */
+[data-theme="gallery"] .quiet {
+  --color-wine-950: #f4f7fb;
+  --color-wine-900: #f4f7fb;
+  --color-wine-800: #dde4ee;
+  --color-cream: #14161b;
+  --color-gold: #1f3f70;
+  --color-highlight: #1f3f70;
+}
+[data-theme="gallery"] .band {
+  --color-wine-900: #16304f;
+  --color-wine-800: #6f86a3;
 }
 
 /* Gallery is sans-serif: weight and colour carry the emphasis that italics carry in Estate. */

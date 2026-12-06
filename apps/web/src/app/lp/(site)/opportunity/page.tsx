@@ -13,7 +13,7 @@ export default function Opportunity() {
         const src = c.ui.shell.sources;
         return (
           <>
-      <section aria-labelledby="access-title" className="rounded-xl bg-wine-950 p-8 text-cream sm:p-12">
+      <section aria-labelledby="access-title" className="band rounded-xl bg-wine-950 p-8 text-cream sm:p-12">
         <p className="eyebrow !text-gold">{t.edge}</p>
         <h2 id="access-title" className="display mt-3 text-6xl sm:text-7xl">{t.access}<span className="text-gold">.</span></h2>
         <p className="mt-6 max-w-3xl font-display text-xl leading-relaxed text-cream/90 sm:text-2xl">{access.line}</p>
@@ -114,7 +114,7 @@ export default function Opportunity() {
             <li key={n}>{n}{i < talent.proof.length - 1 && <span aria-hidden className="ml-3 text-gold-deep">·</span>}</li>
           ))}
         </ul>
-        <p className="mt-6 rounded-xl bg-wine-900 p-6 font-display text-xl italic text-cream">{talent.line}</p>
+        <p className="mt-6 quiet rounded-xl bg-wine-950 p-6 font-display text-xl italic text-cream">{talent.line}</p>
       </Block>
 
       <Block title={t.ecosystem}>
@@ -143,7 +143,7 @@ export default function Opportunity() {
       <Block title={t.signal}>
         <ul className="grid gap-4 md:grid-cols-2">
           {signals.map((s) => (
-            <li key={s.title} className={`rounded-xl p-7 ${s.highlight ? "bg-wine-800 text-cream" : "bg-wine-950 text-cream"}`}>
+            <li key={s.title} className={`rounded-xl p-7 ${s.highlight ? "quiet border-l-2 border-accent bg-wine-950 text-cream" : "quiet bg-wine-950 text-cream"}`}>
               <h3 className="font-display text-xl">{s.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-cream/80">{s.body}</p>
             </li>
@@ -155,8 +155,8 @@ export default function Opportunity() {
       <Block title={t.gapTitle}>
         <div className="grid gap-4 md:grid-cols-2">
           {([[t.israelMarket, gap.israel, true], [t.argentinaMarket, gap.argentina, false]] as const).map(([title, rows, dark]) => (
-            <section key={title} className={`rounded-xl p-7 ${dark ? "bg-wine-950 text-cream" : "border border-line bg-paper"}`}>
-              <h3 className={`eyebrow ${dark ? "!text-gold" : ""}`}>{title}</h3>
+            <section key={title} className={`rounded-xl p-7 ${dark ? "quiet border-t-2 border-data-1 bg-il-tint text-cream" : "border-t-2 border-data-2 bg-ar-tint"}`}>
+              <h3 className={`eyebrow ${dark ? "!text-gold" : "!text-ar-deep"}`}>{title}</h3>
               <dl className="mt-6 space-y-5">
                 {rows.map((r) => (
                   <div key={r.label} className="grid grid-cols-[7.5rem_1fr] items-baseline gap-4">
@@ -168,7 +168,7 @@ export default function Opportunity() {
             </section>
           ))}
         </div>
-        <div className="mt-4 rounded-xl bg-wine-800 p-7 text-cream">
+        <div className="quiet mt-4 rounded-xl bg-wine-950 p-7 text-cream">
           <p className="font-display text-2xl">{gap.line}</p>
           <p className="mt-2 leading-relaxed text-cream/85">{gap.body}</p>
         </div>

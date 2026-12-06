@@ -21,7 +21,7 @@ export default function Strategy() {
               </li>
             ))}
           </ul>
-          <aside className="rounded-xl bg-wine-950 p-7 text-cream">
+          <aside className="band rounded-xl bg-wine-950 p-7 text-cream">
             <h3 className="eyebrow !text-gold">{t.why}</h3>
             <dl className="mt-6 space-y-5">
               {whyThroughMalbec.map((w) => (
@@ -38,7 +38,7 @@ export default function Strategy() {
       <Block title={israeliValue.title} note={israeliValue.note}>
         <ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {israeliValue.items.map((v) => (
-            <li key={v.title} className="bg-paper p-6">
+            <li key={v.title} className="bg-paper p-6 odd:last:sm:col-span-2 lg:odd:last:col-span-1 lg:[&:nth-child(3n+2)]:last:col-span-2">
               <h3 className="font-display text-lg text-heading">{v.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{v.text}</p>
             </li>
@@ -49,7 +49,7 @@ export default function Strategy() {
       <Block title={communities.title} note={communities.note}>
         <ul className="grid gap-4 md:grid-cols-3">
           {communities.items.map((c) => (
-            <li key={c.title} className="rounded-xl bg-wine-900 p-6 text-cream">
+            <li key={c.title} className="quiet rounded-xl bg-wine-900 p-6 text-cream">
               <h3 className="font-display text-xl">{c.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-cream/80">{c.text}</p>
             </li>
@@ -58,7 +58,7 @@ export default function Strategy() {
       </Block>
 
       <Block title={t.returns} note={t.returnsNote}>
-        <ol className="grid gap-px overflow-hidden rounded-xl bg-wine-800/60 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="quiet grid gap-px overflow-hidden rounded-xl border border-wine-800 bg-wine-800/60 sm:grid-cols-2 lg:grid-cols-5">
           {alphaLevers.map((l) => (
             <li key={l.n} className="bg-wine-900 p-5 text-cream">
               <p className="text-xs text-gold">{l.n}</p>
@@ -81,7 +81,7 @@ export default function Strategy() {
           ))}
         </ul>
         <p className="mt-4 text-sm text-muted">{t.opportunistic} {sectors.opportunistic.join(` ${t.and} `)}.</p>
-        <section className="mt-8 rounded-xl bg-wine-950 p-7 text-cream sm:p-9">
+        <section className="quiet mt-8 rounded-xl bg-wine-950 p-7 text-cream sm:p-9">
           <h3 className="display text-2xl sm:text-3xl">{physicalAi.title}</h3>
           <p className="mt-4 max-w-3xl leading-relaxed text-cream/85">{physicalAi.text}</p>
           <ul className="mt-7 grid gap-px overflow-hidden rounded-lg bg-cream/10 sm:grid-cols-2">

@@ -164,14 +164,20 @@ export function Facts({ items, cols = 4 }: { items: readonly { label: string; va
   );
 }
 
+/** Country label with its colour: blue dot for Israel, gold for Argentina, slate for anywhere else. */
+export function Country({ name }: { name: string }) {
+  const tone = /^Isr/i.test(name) ? "bg-data-1" : /^Arg/i.test(name) ? "bg-data-2" : "bg-data-3";
+  return <span className="inline-flex items-center gap-1.5"><span aria-hidden className={`h-2 w-2 rounded-full ${tone}`} />{name}</span>;
+}
+
 /** Placeholder values (English or Spanish) are shown muted. */
 export const isTbc = (v: string) => v === "To be confirmed" || v === "A confirmar";
 
-/** Dark band of headline numbers. */
-export function StatBand({ items, cols = 3 }: { items: readonly { value: string; label: string; note?: string }[]; cols?: 2 | 3 | 4 }) {
+/** Headline numbers: quiet pale tiles by default; `band` makes it the page's one deep-blue band. */
+export function StatBand({ items, cols = 3, band = false }: { items: readonly { value: string; label: string; note?: string }[]; cols?: 2 | 3 | 4; band?: boolean }) {
   const grid = cols === 2 ? "sm:grid-cols-2" : cols === 4 ? "sm:grid-cols-2 xl:grid-cols-4" : "sm:grid-cols-2 lg:grid-cols-3";
   return (
-    <dl className={`grid gap-px overflow-hidden rounded-xl bg-wine-800/60 ${grid}`}>
+    <dl className={`${band ? "band" : "quiet border border-wine-800"} grid gap-px overflow-hidden rounded-xl bg-wine-800/60 ${grid}`}>
       {items.map((s) => (
         <div key={s.label + s.value} className="bg-wine-900 p-6 text-cream">
           <dd className={`font-display ${isTbc(s.value) ? "text-xl italic text-cream/50" : "text-4xl text-gold"}`}>{s.value}</dd>

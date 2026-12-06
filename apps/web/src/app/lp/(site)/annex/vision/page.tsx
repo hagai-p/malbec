@@ -15,7 +15,7 @@ export default function AnnexVision() {
         const a = c.annexVision;
         return (
           <>
-            <section className="-mx-6 bg-wine-950 px-6 py-10 text-cream sm:-mx-12 sm:rounded-xl sm:px-12 lg:mx-0">
+            <section className="band -mx-6 bg-wine-950 px-6 py-10 text-cream sm:-mx-12 sm:rounded-xl sm:px-12 lg:mx-0">
               <RouteMap cities={a.hero.cities} legs={a.hero.legs} alt={a.hero.mapAlt} localTime={a.hero.localTime} />
               <p className="mt-8 max-w-3xl font-display text-xl leading-relaxed text-cream/90">{a.hero.body}</p>
               <p className="mt-4 text-xs leading-relaxed text-cream/50">{a.hero.source}</p>
@@ -36,7 +36,7 @@ export default function AnnexVision() {
               <h2 className="display text-3xl text-heading">{a.cities.headline}</h2>
               <ul className="mt-7 grid gap-5 md:grid-cols-3">
                 {a.cities.items.map((ci) => (
-                  <li key={ci.key} className="flex flex-col overflow-hidden rounded-xl bg-wine-950 text-cream">
+                  <li key={ci.key} className="flex flex-col quiet overflow-hidden rounded-xl bg-wine-950 text-cream">
                     <div className="relative h-40 p-5" style={{ background: `linear-gradient(160deg, color-mix(in srgb, ${tint[ci.key as keyof typeof tint]} 40%, transparent), transparent 70%)` }}>
                       <Skyline city={ci.key as "tlv" | "eze" | "mia"} className="absolute inset-x-5 bottom-3 h-28 w-[calc(100%-2.5rem)] text-cream/80" />
                       <span className="relative inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-cream/80"><span className="h-2 w-2 rounded-full bg-highlight" />{ci.city}</span>
@@ -87,7 +87,7 @@ export default function AnnexVision() {
               </div>
             </section>
 
-            <section className="rounded-xl bg-wine-800 p-8 text-cream sm:p-10">
+            <section className="quiet rounded-xl bg-wine-950 p-8 text-cream sm:p-10">
               <h2 className="display text-3xl">{a.building.headline}</h2>
               <p className="mt-3 text-cream/85">{a.building.intro}</p>
               <ul className="mt-7 grid gap-6 md:grid-cols-3">
@@ -100,7 +100,7 @@ export default function AnnexVision() {
               </ul>
             </section>
 
-            <section className="-mx-6 bg-wine-950 px-6 py-10 text-center text-cream sm:-mx-12 sm:rounded-xl sm:px-12 lg:mx-0">
+            <section className="quiet -mx-6 bg-wine-950 px-6 py-10 text-center text-cream sm:-mx-12 sm:rounded-xl sm:px-12 lg:mx-0">
               <RouteMap cities={a.hero.cities} legs={[]} alt={a.hero.mapAlt} localTime={a.hero.localTime} animate={false} />
               <h2 className="display mt-8 text-3xl sm:text-4xl">{a.closing.headline}</h2>
               <p className="mt-3 text-lg text-cream/85">{a.closing.body}</p>

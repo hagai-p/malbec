@@ -39,7 +39,7 @@ export default function ForLps() {
             </Block>
 
             <Block title={t.already} note={investorBase.intro}>
-              <StatBand items={investorBase.stats} />
+              <StatBand band items={investorBase.stats} />
               <p className="mt-5 text-sm uppercase tracking-[0.18em] text-muted">{investorBase.countries.join(" · ")}</p>
               <p className="mt-3 text-xs text-muted">{investorBase.note}</p>
               {!quotes.lp.pending && <div className="mt-8"><Quote {...quotes.lp} /></div>}

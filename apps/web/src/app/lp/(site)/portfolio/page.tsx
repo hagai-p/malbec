@@ -1,5 +1,5 @@
 import { CaseCard } from "@/components/figures";
-import { Block, isTbc, LpPage, lpMetadata } from "@/components/lp/shell";
+import { Block, isTbc, LpPage, lpMetadata, Country } from "@/components/lp/shell";
 import type { Lp } from "@/content/lp";
 
 export const generateMetadata = lpMetadata("portfolio");
@@ -46,11 +46,11 @@ export default function LpPortfolio() {
                         <li key={co.name} className="rounded-xl border border-line bg-paper p-6 sm:p-7">
                           <div className="flex flex-wrap items-baseline justify-between gap-3">
                             <h3 className="font-display text-2xl text-heading">{co.name}</h3>
-                            <span className="rounded-full bg-sand px-3 py-1 text-xs text-muted">{co.country} · {co.sector}</span>
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-sand px-3 py-1 text-xs text-muted"><Country name={co.country} /> · {co.sector}</span>
                           </div>
                           <p className="mt-3 leading-relaxed text-ink/85">{co.note}</p>
                           {co.possibleBridge && (
-                            <p className="mt-4 rounded-lg bg-wine-900 px-4 py-3 text-sm leading-relaxed text-cream"><span className="eyebrow mr-2 !text-gold">{t.theBridge}</span>{co.possibleBridge}</p>
+                            <p className="quiet mt-4 rounded-lg bg-wine-900 px-4 py-3 text-sm leading-relaxed text-cream"><span className="eyebrow mr-2 !text-gold">{t.theBridge}</span>{co.possibleBridge}</p>
                           )}
                           <dl className={`mt-5 grid gap-4 border-t border-line pt-5 text-sm ${isTbc(co.coInvestors) ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
                             <div><dt className="eyebrow">{t.round}</dt><dd className="mt-1.5 text-ink">{co.round}</dd></div>
