@@ -37,7 +37,6 @@ export default function LpTeam() {
                 {c.founderStory.map((p) => <p key={p}>{p}</p>)}
                 <p className="font-display italic text-accent">Hagai Platin</p>
               </div>
-              <p className="mt-3 text-xs text-muted">{t.draft}</p>
             </Block>
 
             {c.team.map((g) =>
@@ -76,10 +75,6 @@ export default function LpTeam() {
                   </li>
                 ))}
               </ul>
-            </Block>
-
-            <Block title={t.committee}>
-              <p className="rounded-xl border border-dashed border-gold-deep/50 p-6 italic text-muted">{t.committeeText}</p>
             </Block>
 
             <Block title={t.structure} note={t.structureNote}>

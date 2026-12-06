@@ -7,10 +7,9 @@ export default function ImportantInformation() {
     <LpPage slug="important-information" number="13">
       {(_viewer, c) => (
         <>
-          <p className="rounded-md border border-gold-deep/40 bg-paper px-4 py-3 text-sm text-muted">
-            {c.ui.importantInformation.draft}
-            {c.ui.importantInformation.prevails && <> {c.ui.importantInformation.prevails}</>}
-          </p>
+          {c.ui.importantInformation.prevails && (
+            <p className="rounded-md border border-gold-deep/40 bg-paper px-4 py-3 text-sm text-muted">{c.ui.importantInformation.prevails}</p>
+          )}
           <div className="max-w-3xl space-y-10">
             {c.importantInformation.map((s) => (
               <section key={s.heading}>

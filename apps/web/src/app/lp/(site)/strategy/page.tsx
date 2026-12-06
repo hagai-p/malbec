@@ -1,4 +1,4 @@
-import { Bubbles, Contrast, StackedBars, Timeline } from "@/components/figures";
+import { Bubbles, Contrast, Timeline } from "@/components/figures";
 import { Block, Facts, LpPage, lpMetadata } from "@/components/lp/shell";
 
 export const generateMetadata = lpMetadata("strategy");
@@ -7,7 +7,7 @@ export default function Strategy() {
   return (
     <LpPage slug="strategy" number="03">
       {(_viewer, c) => {
-        const { afterTheCheque, alphaLevers, communities, construction, contrast, deployment, israeliValue, physicalAi, processTimeline, sourcingNetwork, vehiclePillars, whyThroughMalbec, sectors } = c;
+        const { afterTheCheque, alphaLevers, communities, construction, contrast, israeliValue, physicalAi, processTimeline, sourcingNetwork, vehiclePillars, whyThroughMalbec, sectors } = c;
         const t = c.ui.strategy;
         return (
           <>
@@ -106,10 +106,6 @@ export default function Strategy() {
 
       <Block title={t.construction}>
         <Facts items={construction} cols={3} />
-      </Block>
-
-      <Block title={t.deployment} note={deployment.note}>
-        <StackedBars years={deployment.years} labels={c.ui.figures} />
       </Block>
 
       <Block title={t.cheque}>

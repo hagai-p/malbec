@@ -9,7 +9,6 @@ import {
   annexVision as annexVisionEn,
   annexNav as annexNavEn,
 } from "./annex";
-import { TBC } from "./fund.es";
 
 export const annexDisclaimer: string =
   "Solo a título informativo. Esto no constituye una oferta de venta ni una solicitud de compra de ningún valor. Las inversiones de venture capital son ilíquidas, de alto riesgo y pueden implicar la pérdida de la totalidad del monto invertido. El rendimiento histórico de la clase de activo no es una guía del rendimiento futuro de ningún vehículo de Malbec Ventures. Los datos de mercado provienen de las fuentes de terceros citadas y no fueron verificados de forma independiente. Las valuaciones del portafolio, cuando se muestran, no están realizadas ni auditadas.";
@@ -96,7 +95,7 @@ export const annexVc: typeof annexVcEn = {
     rows: [
       ["Diversificación", "Suficientes compañías para darle margen a la ley de potencia, en distintos sectores, etapas y añadas", "15–25 compañías en el POC y 15–20 en Malbec 1, en dos ecosistemas y varios sectores"],
       ["Selectividad", "Ver muchas compañías e invertir en muy pocas", "Más de 250 startups analizadas para armar un portafolio de 7"],
-      ["Primeros tickets chicos, follow-ons reservados", "Empezar con poco y después poner más capital detrás de las compañías que demuestran su valor", "Alrededor del 55% del capital invertible de Malbec 1 reservado para inversiones de follow-on (propuesto)"],
+      ["Primeros tickets chicos, follow-ons reservados", "Empezar con poco y después poner más capital detrás de las compañías que demuestran su valor", "Alrededor del 55% del capital invertible de Malbec 1 reservado para inversiones de follow-on"],
       ["Precio de entrada", "Cuanto más baja la valuación de entrada, más margen para el múltiplo", "Entrada early-stage en Israel y en Argentina, donde las valuaciones seed están muy por debajo de los niveles de Estados Unidos"],
       ["Coinversores", "Invertir junto a fondos consolidados suma due diligence, capital y credibilidad", "Las compañías del portafolio tienen como coinversores a fondos reconocidos de Israel y América Latina"],
       ["Apoyo activo", "Contactos, contrataciones, rondas de follow-on, trabajo en directorios", "Socios en el terreno en los dos ecosistemas, con una red que abarca gobierno, academia, industria y egresados de la tecnología de defensa"],
@@ -163,22 +162,22 @@ export const annexEco: typeof annexEcoEn = {
     subhead: "Israel construyó uno de los mercados de venture capital más profundos del mundo. Argentina construyó compañías de nivel mundial casi sin uno.",
     body: [
       "En el mapa, Israel y Argentina no se parecen en nada. Uno tiene diez millones de habitantes en el Mediterráneo oriental; la otra, cuarenta y seis millones en el extremo de América del Sur. Pero comparten algo que a un inversor early-stage le importa más que la geografía: una concentración inusual de ingenieros y fundadores que construyen para mercados globales desde el primer día.",
-      "Lo que los separa es el capital. En 2025 las startups israelíes levantaron US$15.600 millones. Las argentinas, US$270 millones. Esa brecha es la oportunidad para la que se creó este fondo.",
+      "Lo que los separa es el capital. En 2025 las startups israelíes levantaron US$15.600 millones. Las argentinas, unos US$450 millones. Esa brecha es la oportunidad para la que se creó este fondo.",
     ],
     israel: { value: "US$15.600M", label: "levantados por startups israelíes en 2025" },
-    argentina: { value: "US$270M", label: "levantados por startups argentinas en 2025" },
+    argentina: { value: "~US$450M", label: "levantados por startups argentinas en 2025" },
   },
   scoreboard: {
     headline: "Los dos ecosistemas de un vistazo",
     head: ["Indicador", "Israel", "Argentina", "Fuente y período"],
     rows: [
       ["Población", "Unos 10 millones", "Unos 46 millones", "Estadísticas nacionales, redondeadas"],
-      ["Financiamiento privado a tecnología, 2025", "US$15.600 millones", "US$270 millones en 73 rondas", "Startup Nation Central; ARCAP y EY, Panorama 2026"],
-      ["Financiamiento por habitante, 2025", "Unos US$1.500", "Menos de US$10", "Cálculo de Malbec a partir de las dos filas anteriores"],
+      ["Financiamiento privado a tecnología, 2025", "US$15.600 millones", "Unos US$450 millones", "Startup Nation Central; estimación de Malbec"],
+      ["Financiamiento por habitante, 2025", "Unos US$1.540", "Unos US$10", "Cálculo de Malbec a partir de las dos filas anteriores"],
       ["Financiamiento en lo que va de 2026", "US$12.800 millones, de enero a noviembre", "Más de US$400 millones en los primeros cinco meses", "IVC-LeumiTech vía Globes, 1 dic 2026; ARCAP vía La Nación, junio 2026"],
-      ["Exits", "Unos US$74.000 millones en M&A (2025)", `99 operaciones de M&A por unos US$8.000 millones (año: ${TBC.toLowerCase()})`, "Startup Nation Central; informe Tech M&A de Valio Ventures"],
-      ["Unicornios", "Más de 100 de fundadores israelíes, acumulados", `11 a 12 de fundadores argentinos (${TBC.toLowerCase()})`, "Informe de ecosistemas de Malbec (feb 2026); listados de prensa"],
-      ["Fondos de venture capital activos", "Unos 840", `Unos 30 (${TBC.toLowerCase()})`, "Cifras maestras de Malbec"],
+      ["Exits, 2025", "Unos US$74.000 millones en M&A", "99 operaciones de M&A por unos US$8.000 millones (2025)", "Startup Nation Central; informe Tech M&A de Valio Ventures"],
+      ["Unicornios", "Más de 100 de fundadores israelíes, acumulados", "11 a 12 de fundadores argentinos", "Informe de ecosistemas de Malbec (feb 2026); listados de prensa"],
+      ["Fondos de venture capital activos", "Unos 800", "Unos 30", "Cifras maestras de Malbec"],
       ["Ranking global de ecosistemas", "Tel Aviv: puesto 4 en el mundo, valuado en US$250.000 millones", "Fuera del top 40 global", "Startup Genome, Global Startup Ecosystem Report 2026"],
       ["Nuevas startups por año", "Unas 775 (2025)", "Unas 160", "Israel Innovation Authority; presentación de Malbec para la Embajada, con datos de Dealroom"],
       ["Compañía emblemática", "Wiz, adquirida por Google por US$32.000 millones", "MercadoLibre, la compañía más valiosa de América Latina", "Información pública"],
@@ -188,17 +187,17 @@ export const annexEco: typeof annexEcoEn = {
   gap: {
     headline: "Más de cien a uno",
     body: [
-      "Por habitante, Israel invirtió unos US$1.500 en sus startups en 2025. Argentina invirtió menos de US$10. Ninguna diferencia de talento explica una brecha de ese tamaño. Es una diferencia en la oferta de venture capital.",
-      "También se ve en la forma del mercado. En Argentina, el 88% de todas las rondas de 2025 fueron de menos de US$5 millones, y más de la mitad fueron pre-seed. El país tiene unos 30 fondos de venture capital activos; Israel, unos 840. En Tel Aviv, una buena compañía seed elige entre muchos inversores. En Buenos Aires, quizás conozca solo a unos pocos.",
-      "Y la brecha empieza a cerrarse. Las startups argentinas levantaron más en los primeros cinco meses de 2026 que en todo 2025.",
+      "Por habitante, Israel invirtió unos US$1.540 en sus startups en 2025. Argentina invirtió unos US$10. Ninguna diferencia de talento explica una brecha de ese tamaño. Es una diferencia en la oferta de venture capital.",
+      "También se ve en la forma del mercado. En Argentina, el 88% de todas las rondas de 2025 fueron de menos de US$5 millones, y más de la mitad fueron pre-seed. El país tiene unos 30 fondos de venture capital activos; Israel, unos 800. En Tel Aviv, una buena compañía seed elige entre muchos inversores. En Buenos Aires, quizás conozca solo a unos pocos.",
+      "Y la brecha empieza a cerrarse. Las startups argentinas levantaron más de US$400 millones solo en los primeros cinco meses de 2026.",
     ],
     chartTitle: "Financiamiento de venture capital por habitante, 2025",
     bars: [
       { label: "Israel", value: 1540, text: "~US$1.540", detail: "US$15.600M ÷ unos 10,1 millones de habitantes" },
-      { label: "Argentina", value: 6, text: "~US$6", detail: "US$270M ÷ unos 46 millones de habitantes" },
+      { label: "Argentina", value: 10, text: "~US$10", detail: "unos US$450M ÷ unos 46 millones de habitantes" },
     ],
     ratio: "más de 100×",
-    source: "Startup Nation Central; ARCAP y EY, Panorama 2026; estadísticas nacionales de población. Cálculo de Malbec.",
+    source: "Startup Nation Central; estimación de Malbec para Argentina; estadísticas nacionales de población. Cálculo de Malbec.",
   },
   economy: {
     headline: "Lo que la tecnología ya significa para cada país",

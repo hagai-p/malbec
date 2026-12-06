@@ -13,7 +13,7 @@ export default function Opportunity() {
         const src = c.ui.shell.sources;
         return (
           <>
-      <section aria-labelledby="access-title" className="rounded-2xl bg-wine-950 p-8 text-cream sm:p-12">
+      <section aria-labelledby="access-title" className="rounded-xl bg-wine-950 p-8 text-cream sm:p-12">
         <p className="eyebrow !text-gold">{t.edge}</p>
         <h2 id="access-title" className="display mt-3 text-6xl sm:text-7xl">{t.access}<span className="text-gold">.</span></h2>
         <p className="mt-6 max-w-3xl font-display text-xl leading-relaxed text-cream/90 sm:text-2xl">{access.line}</p>

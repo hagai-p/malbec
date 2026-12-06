@@ -6,7 +6,7 @@ import { site } from "@/content/site";
 
 export const generateMetadata = lpMetadata("annex-vision");
 
-const tint = { tlv: "#4f78b5", eze: "#c0436a", mia: "#b8860b" } as const;
+const tint = { tlv: "var(--color-data-1)", eze: "var(--color-data-2)", mia: "var(--color-data-3)" } as const;
 
 export default function AnnexVision() {
   return (
@@ -15,7 +15,7 @@ export default function AnnexVision() {
         const a = c.annexVision;
         return (
           <>
-            <section className="-mx-6 bg-wine-950 px-6 py-10 text-cream sm:-mx-12 sm:rounded-2xl sm:px-12 lg:mx-0">
+            <section className="-mx-6 bg-wine-950 px-6 py-10 text-cream sm:-mx-12 sm:rounded-xl sm:px-12 lg:mx-0">
               <RouteMap cities={a.hero.cities} legs={a.hero.legs} alt={a.hero.mapAlt} localTime={a.hero.localTime} />
               <p className="mt-8 max-w-3xl font-display text-xl leading-relaxed text-cream/90">{a.hero.body}</p>
               <p className="mt-4 text-xs leading-relaxed text-cream/50">{a.hero.source}</p>
@@ -36,13 +36,13 @@ export default function AnnexVision() {
               <h2 className="display text-3xl text-heading">{a.cities.headline}</h2>
               <ul className="mt-7 grid gap-5 md:grid-cols-3">
                 {a.cities.items.map((ci) => (
-                  <li key={ci.key} className="flex flex-col overflow-hidden rounded-2xl bg-wine-950 text-cream">
-                    <div className="relative h-40 p-5" style={{ background: `linear-gradient(160deg, ${tint[ci.key as keyof typeof tint]}66, transparent 70%)` }}>
+                  <li key={ci.key} className="flex flex-col overflow-hidden rounded-xl bg-wine-950 text-cream">
+                    <div className="relative h-40 p-5" style={{ background: `linear-gradient(160deg, color-mix(in srgb, ${tint[ci.key as keyof typeof tint]} 40%, transparent), transparent 70%)` }}>
                       <Skyline city={ci.key as "tlv" | "eze" | "mia"} className="absolute inset-x-5 bottom-3 h-28 w-[calc(100%-2.5rem)] text-cream/80" />
-                      <span className="relative inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-cream/80"><span className="h-2 w-2 rounded-full bg-[#e0b44c]" />{ci.city}</span>
+                      <span className="relative inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-cream/80"><span className="h-2 w-2 rounded-full bg-highlight" />{ci.city}</span>
                     </div>
                     <div className="flex-1 p-6">
-                      <p className="font-display text-2xl text-[#e0b44c]">{ci.role}</p>
+                      <p className="font-display text-2xl text-highlight">{ci.role}</p>
                       <p className="mt-3 text-sm leading-relaxed text-cream/80">{ci.text}</p>
                     </div>
                   </li>
@@ -57,16 +57,16 @@ export default function AnnexVision() {
                 {a.cities.items.map((ci) => {
                   const k = ci.key as "tlv" | "eze" | "mia";
                   return (
-                    <li key={k} className="overflow-hidden rounded-2xl border border-line bg-[#f4efe8]">
+                    <li key={k} className="overflow-hidden rounded-xl border border-line bg-sand">
                       <div className="relative aspect-[4/3]">
                         {/* An illustrated meeting room: window onto the city, a long oak table, plum seats, a brass lamp. */}
-                        <div className="absolute inset-x-6 top-5 h-[58%] overflow-hidden rounded-md border-4 border-[#8a6a48]/70" style={{ background: `linear-gradient(180deg, ${tint[k]}33, #ffffff 80%)` }}>
-                          <Skyline city={k} className="absolute inset-x-2 bottom-0 h-[85%] w-[calc(100%-1rem)] text-[#1f3a5f]/70" />
-                          <span className="absolute inset-y-0 left-1/3 w-1 bg-[#8a6a48]/60" /><span className="absolute inset-y-0 left-2/3 w-1 bg-[#8a6a48]/60" />
+                        <div className="absolute inset-x-6 top-5 h-[58%] overflow-hidden rounded-md border-4 border-wine-900/60" style={{ background: `linear-gradient(180deg, color-mix(in srgb, ${tint[k]} 20%, white), white 80%)` }}>
+                          <Skyline city={k} className="absolute inset-x-2 bottom-0 h-[85%] w-[calc(100%-1rem)] text-wine-900/70" />
+                          <span className="absolute inset-y-0 left-1/3 w-1 bg-wine-900/50" /><span className="absolute inset-y-0 left-2/3 w-1 bg-wine-900/50" />
                         </div>
-                        <div className="absolute inset-x-4 bottom-6 h-4 rounded-full bg-[#9b7350]" />
-                        {[18, 38, 58, 78].map((l) => <span key={l} className="absolute bottom-3 h-6 w-6 rounded-t-lg bg-[#5b1d3a]" style={{ left: `${l}%` }} />)}
-                        <span className="absolute right-5 top-[66%] h-8 w-1 bg-[#b89458]" /><span className="absolute right-3 top-[62%] h-3 w-5 rounded-t-full bg-[#d6b46e]" />
+                        <div className="absolute inset-x-4 bottom-6 h-4 rounded-full bg-wine-900" />
+                        {[18, 38, 58, 78].map((l) => <span key={l} className="absolute bottom-3 h-6 w-6 rounded-t-lg bg-wine-800" style={{ left: `${l}%` }} />)}
+                        <span className="absolute right-5 top-[66%] h-8 w-1 bg-highlight" /><span className="absolute right-3 top-[62%] h-3 w-5 rounded-t-full bg-highlight" />
                         <span className="absolute left-3 top-3 rounded-full bg-white/80 px-2 py-0.5 text-[0.65rem] uppercase tracking-[0.14em] text-muted">{a.offices.illustrative}</span>
                       </div>
                       <div className="border-t border-line bg-paper p-4">
@@ -82,17 +82,17 @@ export default function AnnexVision() {
             <section>
               <h2 className="display text-3xl text-heading">{a.founders.headline}</h2>
               <div className="mt-4 max-w-3xl space-y-4 leading-relaxed text-ink/85">{a.founders.body.map((p) => <p key={p}>{p}</p>)}</div>
-              <div className="mt-8 rounded-2xl border border-line bg-paper p-6 sm:p-8">
+              <div className="mt-8 rounded-xl border border-line bg-paper p-6 sm:p-8">
                 <FoundersTable seats={a.founders.seats} links={a.founders.links} />
               </div>
             </section>
 
-            <section className="rounded-2xl bg-wine-800 p-8 text-cream sm:p-10">
+            <section className="rounded-xl bg-wine-800 p-8 text-cream sm:p-10">
               <h2 className="display text-3xl">{a.building.headline}</h2>
               <p className="mt-3 text-cream/85">{a.building.intro}</p>
               <ul className="mt-7 grid gap-6 md:grid-cols-3">
                 {a.building.items.map((b) => (
-                  <li key={b.who} className="border-t-2 border-[#e0b44c] pt-4">
+                  <li key={b.who} className="border-t-2 border-highlight pt-4">
                     <p className="font-display text-xl">{b.who}</p>
                     <p className="mt-2 text-sm leading-relaxed text-cream/80">{b.text}</p>
                   </li>
@@ -100,7 +100,7 @@ export default function AnnexVision() {
               </ul>
             </section>
 
-            <section className="-mx-6 bg-wine-950 px-6 py-10 text-center text-cream sm:-mx-12 sm:rounded-2xl sm:px-12 lg:mx-0">
+            <section className="-mx-6 bg-wine-950 px-6 py-10 text-center text-cream sm:-mx-12 sm:rounded-xl sm:px-12 lg:mx-0">
               <RouteMap cities={a.hero.cities} legs={[]} alt={a.hero.mapAlt} localTime={a.hero.localTime} animate={false} />
               <h2 className="display mt-8 text-3xl sm:text-4xl">{a.closing.headline}</h2>
               <p className="mt-3 text-lg text-cream/85">{a.closing.body}</p>

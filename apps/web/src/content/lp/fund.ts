@@ -23,7 +23,7 @@ export const lpNav = [
 ] as const;
 
 export const snapshot = [
-  { label: "Strategy", value: "Early-stage, cross-border", note: "Israel 75% · Argentina 25%" },
+  { label: "Strategy", value: "Early-stage, cross-border", note: "Israel 75% · Latin America 25%" },
   { label: "Stage", value: "Pre-seed to Series A", note: "Data-driven B2B" },
   { label: "First ticket", value: "$25K–$100K · $100K–$300K", note: "POC · Malbec 1 (follow-on up to $1M)" },
   { label: "Portfolio", value: "15–25 companies", note: "Per fund" },
@@ -54,14 +54,15 @@ export const vehicles: {
       { label: "Size", value: "$2M" },
       { label: "Structure", value: "Trust; IBI Capital as trustee" },
       { label: "Tickets", value: "$25K–$100K per company" },
-      { label: "Management fee", value: "Up to a one-time 12.5% + VAT for the trust period" },
       { label: "Portfolio", value: "15–25 companies, Israel and Latin America" },
       { label: "Stage", value: "Pre-seed to Series A" },
-      { label: "Carried interest", value: TBC },
-      { label: "Minimum commitment", value: TBC },
-      { label: "Investment period", value: TBC },
-      { label: "Drawdowns", value: TBC },
-      { label: "Closing timeline", value: TBC },
+      { label: "Fee", value: "Up to a one-time 12.5% + VAT" },
+      { label: "What the fee covers", value: "Legal structuring, diligence, transactions, trustee and management expenses" },
+      { label: "Carried interest", value: "20%, after an 8% a year preferred return" },
+      { label: "Minimum commitment", value: "$50K" },
+      { label: "Payment", value: "Paid in full on subscription" },
+      { label: "Roll-over", value: "Rolls into Malbec 1 at no additional cost to investors" },
+      { label: "Status", value: "Open now" },
     ],
   },
   {
@@ -81,14 +82,14 @@ export const vehicles: {
       { label: "First ticket", value: "$100K–$300K" },
       { label: "Follow-on", value: "Up to $1M per company (max 10% of the fund)" },
       { label: "Reserves", value: "About 55% of investable capital" },
-      { label: "First closing", value: TBC },
-      { label: "Management fee", value: TBC },
-      { label: "Carried interest", value: TBC },
-      { label: "Minimum commitment", value: TBC },
-      { label: "Investment period", value: TBC },
-      { label: "Fund term", value: TBC },
-      { label: "Drawdowns", value: TBC },
-      { label: "Set-up costs", value: TBC },
+      { label: "Management fee", value: "2% a year" },
+      { label: "Carried interest", value: "20%, after an 8% a year preferred return" },
+      { label: "GP commitment", value: "2% or more of commitments" },
+      { label: "Minimum commitment", value: "$200K" },
+      { label: "Fund term", value: "6 years, plus two one-year extensions" },
+      { label: "Investment period", value: "3 years" },
+      { label: "Drawdowns", value: "Called as needed" },
+      { label: "First closing", value: "2027" },
     ],
   },
   {
@@ -116,6 +117,12 @@ export const vehicles: {
   },
 ];
 
+/** Terms page, under the two vehicles. */
+export const termsNotes = {
+  founding: "Preferred terms are available to founding investors in the first $2M. Ask us.",
+  documents: "A summary only. The full terms are set out in the fund documents, which prevail.",
+};
+
 export const structure = [
   { name: "Limited partners", note: "Global and Israeli investors" },
   { name: "Malbec Ventures LP", note: "The fund (Cayman)" },
@@ -126,19 +133,19 @@ export const structure = [
 
 export const whyNow = [
   { title: "Argentina is opening", body: "Monthly inflation down from 25.5% to about 2.9%. Fiscal balance from a 4.6% deficit to a 0.2% surplus, the first since 2010. Country risk compressed by 77%." },
-  { title: "Israel is rebuilding", body: "Seed valuations are attractive after the war, while exits keep coming: 118 deals worth $17B in 2024." },
-  { title: "Exits are real on both sides", body: "Argentina recorded 99 deals worth $8B in 2024, a seven-year high. Auth0 sold to Okta for $6.5B; Technisys to SoFi for about $1B; Ualá is valued at $3.2B." },
-  { title: "Nobody else is here", body: "More than 800 funds and investment entities operate in Israel; Argentina has about 20 active venture funds. In Israel you outbid hundreds of funds for a seed allocation. In Argentina it is different." },
+  { title: "Israel is rebuilding", body: "Seed valuations are attractive after the war, while exits keep coming: about $74B of M&A in 2025." },
+  { title: "Exits are real on both sides", body: "Argentina recorded 99 deals worth $8B in 2025, a seven-year high. Auth0 sold to Okta for $6.5B; Technisys to SoFi for about $1B; Ualá is valued at $3.2B." },
+  { title: "Little competing capital", body: "About 800 funds and investment entities operate in Israel; Argentina has about 30 active venture funds. In Israel you outbid hundreds of funds for a seed allocation. In Argentina it is different." },
 ];
 
 /** Paired comparisons; `scale` is each side's share of the larger value, for bar length. */
 export const comparisons = [
-  { metric: "Venture capital invested, 2024", israel: { text: "$12B", scale: 1 }, argentina: { text: "$420M", scale: 0.035 } },
-  { metric: "Invested per capita", israel: { text: "$1,245", scale: 1 }, argentina: { text: "< $9", scale: 0.007 } },
+  { metric: "Venture capital invested, 2025", israel: { text: "$15.6B", scale: 1 }, argentina: { text: "~$450M", scale: 0.029 } },
+  { metric: "Invested per capita, 2025", israel: { text: "~$1,540", scale: 1 }, argentina: { text: "~$10", scale: 0.0065 } },
   { metric: "Unicorns per million residents", israel: { text: "13.76", scale: 1 }, argentina: { text: "0.28", scale: 0.02 } },
   { metric: "Average seed round", israel: { text: "~$8M", scale: 1 }, argentina: { text: "~$3M", scale: 0.375 } },
-  { metric: "Exit value, 2024", israel: { text: "$17B", scale: 1 }, argentina: { text: "$8B", scale: 0.47 } },
-  { metric: "Funds and active investment entities", israel: { text: "800+", scale: 1 }, argentina: { text: "~20", scale: 0.025 } },
+  { metric: "M&A value, 2025", israel: { text: "~$74B", scale: 1 }, argentina: { text: "~$8B", scale: 0.11 } },
+  { metric: "Funds and active investment entities", israel: { text: "~800", scale: 1 }, argentina: { text: "~30", scale: 0.0375 } },
 ];
 
 export const edge = [
@@ -159,7 +166,7 @@ export const process = [
 
 export const construction = [
   { label: "Companies per fund", value: "POC 15–25 · Malbec 1 15–20" },
-  { label: "Geographic split", value: "75% Israel · 25% Argentina" },
+  { label: "Geographic split", value: "75% Israel · 25% Latin America", note: "Israel: higher valuations and tax incentives. Latin America: scarce local capital, so our cheque matters more" },
   { label: "First ticket", value: "POC $25K–$100K · Malbec 1 $100K–$300K" },
   { label: "Follow-on", value: "Malbec 1: up to $1M per company (max 10% of the fund)" },
   { label: "Reserves", value: "Malbec 1: about 55% of investable capital" },
@@ -257,19 +264,19 @@ export const lpValue = [
 export const investorBase = {
   intro: "Malbec is backed by industry veterans, private investors and family offices who share the conviction that exceptional talent on both sides of the ocean belongs together.",
   stats: [
+    { value: "23", label: "investors" },
     { value: "6", label: "countries" },
-    { value: "12+", label: "investors" },
-    { value: "> $1M", label: "committed" },
+    { value: "~$1.1M", label: "committed, including soft commitments" },
   ],
-  countries: ["Israel", "Argentina", "Uruguay", "Mexico", "United States", "United Kingdom"],
-  note: "Figures as last published; to be updated.",
+  countries: ["Israel", "United States", "Argentina", "Panama", "United Kingdom", "Portugal"],
+  note: "From fund records, 4 December 2026.",
 };
 
 export const faq = [
   { q: "What exactly can I commit to today?", a: "Two vehicles are open: the $2M Malbec POC and the $10M Malbec 1 fund. Malbec 2 ($25M) and Malbec 3 ($50M) follow. You can indicate interest in either or both open vehicles below; an indication is not binding." },
-  { q: "How is the POC held?", a: "The POC is a trust. IBI Capital, as trustee, holds the investments on behalf of the investors." },
+  { q: "How is the POC held, and what happens to it?", a: "The POC is a trust. IBI Capital, as trustee, holds the investments on behalf of the investors. The one-time fee of up to 12.5% + VAT covers legal structuring, diligence, transactions, trustee and management expenses. The POC rolls into Malbec 1 at no additional cost to its investors." },
   { q: "Why invest with a first-time, emerging manager?", a: "An emerging manager is small enough to write early tickets that matter, to own a meaningful stake at entry, and to give every limited partner direct access to the partners. The usual concern is the lack of a fund-level track record. Ours is addressed head-on: the POC already holds seven companies, five of them marked up and none written off; the partners bring thirty-five years of collective experience in venture deals; investments sit with an independent trustee, IBI Capital; we invest alongside established funds such as Techstars, Gravity Climate, Alaya Capital and Elah Fund; and you see everything we see on this site. Like any early-stage fund, it remains a high-risk investment." },
-  { q: "How do you split capital between the two countries?", a: "Around 75% in Israeli companies and 25% in Argentine companies. Many sit on both sides: Israeli companies with Argentine teams or markets, and the reverse." },
+  { q: "How do you split capital between the two regions?", a: "Around 75% in Israeli companies, where valuations are higher and tax incentives apply, and 25% in Latin American startups. There, capital from a foreign, Israeli venture fund moves the needle, because local venture capital is scarce. Many companies sit on both sides: Israeli companies with Latin American teams or markets, and the reverse." },
   { q: "Do you lead rounds?", a: "We co-invest with reputable funds and lead when our involvement makes the difference, as we did with Dtect Vision's bridge round." },
   { q: "What reporting will I receive?", a: "Regular written updates on this site, and direct access to the partners. The reporting calendar will be set out in the fund documents." },
   { q: "Can I co-invest directly in portfolio companies?", a: "Yes. Co-investment alongside the fund is offered to limited partners when allocation allows." },
@@ -307,10 +314,10 @@ export const welcomeStats = [
 ];
 
 export const execSummary = [
-  { lead: "A >100× gap.", text: "Israel invests $1,245 per person in venture each year. Argentina invests less than $9, with talent of the same calibre." },
+  { lead: "A >100× gap.", text: "Israel invests about $1,540 per person in venture a year. Argentina invests about $10, with talent of the same calibre." },
   { lead: "The same trade, one generation later.", text: "Venture capital turned Israel from an orange exporter into an $85B high-tech exporter. Argentina stands where Israel once stood." },
   { lead: "The entry price.", text: "Seed rounds price at about $3M in Argentina against about $8M in Israel, with almost no competing term sheets." },
-  { lead: "Smart money is already moving.", text: "RIGI, Stargate Argentina, a seven-year high in exits, and Israel's first export-credit line to Argentina in twenty years." },
+  { lead: "Institutional capital is already moving.", text: "RIGI, Stargate Argentina, a seven-year high in exits, and Israel's first export-credit line to Argentina in twenty years." },
   { lead: "Seven companies, one bridge.", text: "250+ startups evaluated, seven investments made, alongside funds such as Techstars, Gravity Climate and Alaya Capital. Five are already marked up." },
 ];
 
@@ -318,7 +325,7 @@ export const glance = [
   { value: "$2M", label: "Malbec POC", note: "Open" },
   { value: "$10M", label: "Malbec 1", note: "Target · open · then Malbec 2 ($25M) and 3 ($50M)" },
   { value: "Pre-seed → A", label: "Stage", note: "Data-driven B2B" },
-  { value: "15–25", label: "Companies per fund", note: "75% Israel · 25% Argentina" },
+  { value: "15–25", label: "Companies per fund", note: "75% Israel · 25% Latin America" },
   { value: "$25K–$300K", label: "First tickets", note: "POC $25K–$100K · Malbec 1 $100K–$300K" },
   { value: "7", label: "Investments so far", note: "250+ startups evaluated" },
 ];
@@ -334,7 +341,7 @@ export const chainSource = "Israel Innovation Authority, State of High-Tech 2026
 
 export const ecosystem = {
   stats: [
-    { value: "12", label: "unicorns, the strongest per-capita record in Latin America" },
+    { value: "11–12", label: "unicorns, the strongest per-capita record in Latin America" },
     { value: "$141B", label: "combined startup-ecosystem value, #19 in the world" },
     { value: "470+", label: "funded startups, 90% still pre-seed to Series A; ~160 founded each year" },
     { value: "7.1×", label: "ecosystem value growth over the last five years" },
@@ -344,26 +351,26 @@ export const ecosystem = {
 };
 
 export const signals = [
-  { title: "Peter Thiel moved in, literally", body: "Bought a $12M Buenos Aires residence and relocated his family (May 2026); his fund took a $76M stake in an Argentine energy company.", highlight: true },
+  { title: "Peter Thiel's bet on Buenos Aires", body: "He bought a $12M Buenos Aires residence and relocated his family (May 2026); his fund took a $76M stake in an Argentine energy company.", highlight: true },
   { title: "RIGI and Stargate Argentina", body: "A new legal framework protecting foreign investment in energy, mining and infrastructure, and OpenAI's $25B, 500MW AI data-center project in Patagonia with Sur Energy." },
-  { title: "Exits at a seven-year high", body: "99 M&A deals worth $8B in 2024, led by tech. The marquee precedent: Auth0, Argentine-founded, acquired by Okta for $6.5B." },
+  { title: "Exits at a seven-year high", body: "99 M&A deals worth $8B in 2025, led by tech. The marquee precedent: Auth0, Argentine-founded, acquired by Okta for $6.5B." },
   { title: "Israel is opening the lane", body: "ASHRA's new $150M state-backed credit-insurance line to Argentina, the first in twenty years, reopens trade and de-risks the corridor." },
 ];
-export const signalsSource = "As presented in “The Argentine Tech Opportunity”, August 2026. Press sources to be listed.";
+export const signalsSource = "As presented in “The Argentine Tech Opportunity”, August 2026.";
 
 export const gap = {
   israel: [
     { value: "$12B+", label: "invested in startups every year; $15.6B in 2025" },
-    { value: "800+", label: "funds and active investment entities" },
-    { value: "$1,245", label: "of venture investment per capita (2024)" },
+    { value: "~800", label: "funds and active investment entities" },
+    { value: "~$1,540", label: "of venture investment per capita (2025)" },
   ],
   argentina: [
-    { value: "~$400M", label: "invested in startups per year" },
-    { value: "~20", label: "active venture funds" },
-    { value: "<$9", label: "of venture investment per capita (2024)" },
+    { value: "~$450M", label: "invested in startups in 2025 (Malbec estimate)" },
+    { value: "~30", label: "active venture funds" },
+    { value: "~$10", label: "of venture investment per capita (2025)" },
   ],
   line: "A >100× per-capita financing gap is the opportunity.",
-  body: "World-class founders, $9.6B of knowledge exports already flowing, twelve unicorns, and almost no competing capital at the early stage.",
+  body: "World-class founders, $9.6B of knowledge exports already flowing, 11–12 unicorns, and almost no competing capital at the early stage.",
   source: "Israel Innovation Authority; Argencon; Malbec Ventures analysis.",
 };
 
@@ -380,7 +387,7 @@ export const alphaLevers = [
   { n: "02", title: "Build for less", number: "50–55%", text: "below US engineering cost, so milestones arrive on less capital and with less dilution." },
   { n: "03", title: "Two markets from day one", number: "2", text: "ecosystems behind every company: Israeli technology and playbook, Argentine talent and customers." },
   { n: "04", title: "Pick the few", number: "7 of 250+", text: "startups evaluated received our cheque." },
-  { n: "05", title: "Exit where multiples are highest", number: "$8B", text: "of Argentine M&A in 2024, a seven-year high." },
+  { n: "05", title: "Exit where multiples are highest", number: "$8B", text: "of Argentine M&A in 2025, a seven-year high." },
 ];
 
 /** Opportunity page, first block: the access argument. Drafted Dec 2026; to approve (docs/open-items.md). */
@@ -389,7 +396,7 @@ export const access = {
   advantages: [
     { title: "First call in two ecosystems", text: "Partners rooted in Tel Aviv and Buenos Aires, so founders on both sides meet us before they meet the market." },
     { title: "Inside Israel's founder networks", text: "IDF alumni networks (Navy, Air Force, 8200, 81, Talpiot), universities and tech-transfer offices, government innovation agencies and Israel's angel community." },
-    { title: "Latin America's best, before the crowd", text: "ARCAP and local funds, INTA and CONICET research hubs, embassies and chambers. With about 20 active venture funds in Argentina against 800+ in Israel, the best founders are not yet fought over." },
+    { title: "Latin America's best, before the crowd", text: "ARCAP and local funds, INTA and CONICET research hubs, embassies and chambers. With about 30 active venture funds in Argentina against about 800 in Israel, the best founders are not yet fought over." },
     { title: "Founders choose us for the other side", text: "Israeli startups want Latin American customers and engineers; Latin American startups want the Israeli playbook and investors. We are the bridge they need, so we see the deal early and win the allocation." },
     { title: "A seat in the rounds that matter", text: "We co-invest with funds such as Techstars, Gravity Climate, Alaya Capital and Elah Fund, and lead when it makes the difference, as in Dtect Vision's bridge round." },
   ],
@@ -397,7 +404,7 @@ export const access = {
     { value: "250+", label: "startups evaluated" },
     { value: "7", label: "investments made" },
     { value: "11", label: "co-investing funds" },
-    { value: "800+ · ~20", label: "competing funds, Israel · Argentina" },
+    { value: "~800 · ~30", label: "competing funds, Israel · Argentina" },
   ],
 };
 
@@ -407,21 +414,21 @@ export const israelEngine = {
   intro: "Israel is one of the densest technology ecosystems in the world, and strongest in exactly the technologies physical AI runs on: computer vision, sensing, robotics, autonomy and cyber.",
   stats: [
     { value: "$15.6B", label: "invested in Israeli startups in 2025" },
-    { value: "800+", label: "funds and active investment entities" },
+    { value: "~800", label: "funds and active investment entities" },
     { value: "13.76", label: "unicorns per million residents" },
     { value: "$85B", label: "of high-tech exports a year, 58% of all exports" },
   ],
   points: [
     { title: "Trained in defence R&D", text: "Elite technology units such as 8200, 81 and Talpiot, and the defence industry, train engineers in sensing, vision, autonomy and secure systems, then send them into startups." },
     { title: "Proven in physical AI", text: "Mobileye, the Jerusalem-built driver-assistance company, was acquired by Intel for $15.3B in 2017. Israeli teams now build drones, robotics, precision agriculture and water technology." },
-    { title: "Built to turn research into companies", text: "Universities and their tech-transfer offices, the Israel Innovation Authority and 800+ funds, with global corporations running R&D centres in the country." },
+    { title: "Built to turn research into companies", text: "Universities and their tech-transfer offices, the Israel Innovation Authority and about 800 funds, with global corporations running R&D centres in the country." },
   ],
   source: "Israel Innovation Authority; Malbec Ventures analysis.",
 };
 
 export const physicalAiTheme = {
-  title: "One theme across every sector: physical AI",
-  text: "We do not pick sectors and then look for technology. We back one shift that runs through all of them: AI leaving the screen and going to work in the physical economy. Israel builds the perception and autonomy; Latin America's farms, energy, mines, fleets and hospitals are where it proves itself and finds its customers.",
+  title: "Our lead theme: physical AI",
+  text: "One shift runs through most of what we back: AI leaving the screen and going to work in the physical economy. Israel builds the perception and autonomy; Latin America's farms, energy, mines, fleets and hospitals are where it proves itself and finds its customers.",
   rows: [
     { sector: "Agriculture & food", how: "Robots, sensors and vision in fields, orchards and herds", companies: "BloomX · Nandi" },
     { sector: "Energy & climate", how: "AI that sites, monitors and runs physical infrastructure", companies: "REplace" },
@@ -535,7 +542,6 @@ export const scoreboard = [
   { value: money(fairValue), label: "fair value of holdings", note: `as of ${recordsAsOf}` },
   { value: `${(fairValue / invested).toFixed(2)}x`, label: "gross MOIC", note: "fair value ÷ capital invested in companies" },
   { value: `${(fairValue / paidIn).toFixed(2)}x`, label: "TVPI", note: "fair value ÷ capital paid in by investors; preliminary" },
-  { value: `${(grossIrr() * 100).toFixed(1)}%`, label: "gross IRR since inception", note: "short period: see the notes below" },
   { value: `${portfolioTotals.upRounds} of 7`, label: "marked up since entry", note: `the other ${portfolioTotals.atEntry} invested in Oct 2026, held at cost` },
   { value: "0", label: "write-offs" },
 ];
@@ -547,8 +553,8 @@ export const performanceNotes = {
     { lead: "Marks, not sales.", text: "Latest valuations are those recorded for each company in the fund's records, generally the price of its most recent financing round. Companies without a new round since our investment are held at cost. These are not independent appraisals." },
     { lead: "Unrealised.", text: "No investment has been sold and no proceeds have been distributed (DPI 0.00x). Values may never be realised, and any company can lose all of its value." },
     { lead: "Unaudited and gross.", text: "The figures have not been audited or reviewed by an independent party, and are before management fees, carried interest, taxes and expenses, all of which reduce what investors receive." },
-    { lead: "TVPI is preliminary.", text: `Fair value of holdings divided by the ${money(paidIn)} paid in by investors, excluding any cash held and fees accrued. To be confirmed against the trust's accounts.` },
-    { lead: "IRR over a short period.", text: `Most capital has been invested for less than a year (about ${Math.round(avgMonths)} months on average). Annualised returns over short periods are not meaningful and can change sharply with a single new round.` },
+    { lead: "TVPI is preliminary.", text: `Fair value of holdings divided by the ${money(paidIn)} paid in by investors, excluding any cash held and fees accrued. The trust's accounts prevail.` },
+    { lead: "IRR.", text: `Gross IRR since inception is ${(grossIrr() * 100).toFixed(1)}%. We do not present it as a headline: most capital has been invested for less than a year (about ${Math.round(avgMonths)} months on average), and annualised returns over so short a period are not meaningful and can change sharply with a single new round.` },
     { lead: "Small and early.", text: "Seven companies is a small, concentrated portfolio. Past performance is not a guide to future results." },
   ],
 };

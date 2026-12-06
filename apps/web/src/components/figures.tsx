@@ -13,15 +13,15 @@ export function ExportMixChart({ bars, tone = "light", labels = mixEn }: { bars:
     <figure>
       <div className={`rounded-xl border p-5 sm:p-7 ${dark ? "border-cream/15 bg-wine-950/40" : "border-line bg-paper"}`}>
         <div className={`flex flex-wrap gap-x-6 gap-y-1 text-xs uppercase tracking-[0.16em] ${dark ? "text-cream/70" : "text-muted"}`}>
-          <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-gold-deep" />{labels.agriculture}</span>
-          <span className="flex items-center gap-2"><span className={`h-2.5 w-2.5 rounded-sm ${dark ? "bg-cream" : "bg-chart"}`} />{labels.tech}</span>
+          <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-data-3" />{labels.agriculture}</span>
+          <span className="flex items-center gap-2"><span className={`h-2.5 w-2.5 rounded-sm ${dark ? "bg-cream" : "bg-data-2"}`} />{labels.tech}</span>
           <span className="ml-auto normal-case tracking-normal">{labels.share}</span>
         </div>
         <div aria-hidden className="mt-6 grid grid-cols-3 gap-3 sm:gap-8">
           {bars.map((b) => (
             <div key={b.label}>
               <div className={`flex items-end justify-center gap-2 border-b sm:gap-4 ${dark ? "border-cream/25" : "border-line"}`} style={{ height: H + 28 }}>
-                {[{ v: b.agriculture, c: "bg-gold-deep" }, { v: b.tech, c: dark ? "bg-cream" : "bg-chart" }].map((x, i) => (
+                {[{ v: b.agriculture, c: "bg-data-3" }, { v: b.tech, c: dark ? "bg-cream" : "bg-data-2" }].map((x, i) => (
                   <div key={i} className="flex w-9 flex-col items-center justify-end sm:w-14">
                     {i === 1 && b.question && (
                       <span className={`mb-1 font-display text-3xl italic ${dark ? "text-gold" : "text-danger"}`}>?</span>
@@ -49,7 +49,7 @@ export function ExportMixChart({ bars, tone = "light", labels = mixEn }: { bars:
 
 /** Horizontal bars for a handful of labelled values. */
 export function PriceBars({ items }: { items: readonly { label: string; text: string; scale: number; tone?: "wine" | "gold" | "muted" }[] }) {
-  const tones = { wine: "bg-chart", gold: "bg-gold-deep", muted: "bg-muted/45" };
+  const tones = { wine: "bg-data-2", gold: "bg-data-1", muted: "bg-data-0" };
   return (
     <dl className="space-y-4">
       {items.map((i) => (
@@ -227,7 +227,7 @@ export function TwoBrands({ brands, line, tone = "light" }: { brands: readonly {
  * Identity is never colour alone: a legend, and the multiple written at the end of each row.
  * Hover any dot for its value; the investment table beneath is the table view.
  */
-const DUMBBELL = { entry: "#4f78b5", latest: "#c0436a" };
+const DUMBBELL = { entry: "var(--color-data-1)", latest: "var(--color-data-2)" };
 
 export function ValuationDumbbell({
   rows, max, ticks, labels,

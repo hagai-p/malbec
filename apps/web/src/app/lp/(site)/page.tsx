@@ -15,7 +15,7 @@ export default function LpHome() {
         return (
           <>
             {/* The letter */}
-            <section className="grid overflow-hidden rounded-2xl border border-accent/15 bg-[#fbf4f6] lg:grid-cols-[1.6fr_1fr]">
+            <section className="grid overflow-hidden rounded-xl border border-accent/15 bg-tint lg:grid-cols-[1.6fr_1fr]">
               <div className="space-y-5 p-8 text-lg leading-relaxed sm:p-10">
                 <p className="font-display text-2xl text-heading">{viewer.fullName ? `${viewer.fullName.split(" ")[0]},` : t.hello}</p>
                 <p className="text-ink/85">{t.letter}</p>

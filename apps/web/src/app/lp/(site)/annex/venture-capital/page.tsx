@@ -14,11 +14,11 @@ export default function AnnexVentureCapital() {
         const [before, after] = a.quote.short.split(a.quote.highlight);
         return (
           <>
-            <figure className="rounded-2xl bg-wine-950 p-8 text-cream sm:p-12">
+            <figure className="rounded-xl bg-wine-950 p-8 text-cream sm:p-12">
               <blockquote lang="en" className="font-display text-2xl leading-snug sm:text-4xl">
-                “{before}<span className="text-[#e0b44c]">{a.quote.highlight}</span>{after}”
+                “{before}<span className="text-highlight">{a.quote.highlight}</span>{after}”
               </blockquote>
-              <span aria-hidden className="mt-8 block h-px w-24 bg-[#e0b44c]" />
+              <span aria-hidden className="mt-8 block h-px w-24 bg-highlight" />
               <figcaption className="mt-4 text-xs uppercase tracking-[0.2em] text-cream/70">
                 {a.quote.who} · <cite className="not-italic"><a href={a.quote.href} className="underline decoration-cream/30 hover:text-cream" rel="noopener noreferrer" target="_blank">{a.quote.where}</a></cite>
               </figcaption>
@@ -32,8 +32,7 @@ export default function AnnexVentureCapital() {
               {a.opening.body.map((p) => <p key={p}>{p}</p>)}
             </section>
 
-            <Block title={a.heads.what}>
-              <h3 className="display max-w-3xl text-3xl text-heading">{a.what.headline}</h3>
+            <Block title={a.heads.what} headline={a.what.headline}>
               <div className="mt-5 max-w-3xl space-y-4 leading-relaxed text-ink/85">{a.what.body.map((p) => <p key={p}>{p}</p>)}</div>
               <h4 className="eyebrow mt-10">{a.what.stepsTitle}</h4>
               <div className="mt-4"><Timeline steps={a.what.steps} /></div>
@@ -42,16 +41,14 @@ export default function AnnexVentureCapital() {
               <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">{a.what.malbecStages}</p>
             </Block>
 
-            <Block title={a.heads.powerLaw}>
-              <h3 className="display max-w-3xl text-3xl text-heading">{a.powerLaw.headline}</h3>
+            <Block title={a.heads.powerLaw} headline={a.powerLaw.headline}>
               <div className="mt-5 max-w-3xl space-y-4 leading-relaxed text-ink/85">{a.powerLaw.body.map((p) => <p key={p}>{p}</p>)}</div>
               <div className="mt-8"><DotGrid groups={a.powerLaw.groups} annotation={a.powerLaw.annotation} title={a.powerLaw.chartTitle} /></div>
               <p className="mt-3 text-xs text-muted">{a.powerLaw.caption}</p>
               <Sources label={src}>{a.powerLaw.source}</Sources>
             </Block>
 
-            <Block title={a.heads.risks}>
-              <h3 className="display max-w-3xl text-3xl text-heading">{a.risks.headline}</h3>
+            <Block title={a.heads.risks} headline={a.risks.headline}>
               <p className="mt-4 max-w-3xl leading-relaxed text-ink/85">{a.risks.intro}</p>
               <ul className="mt-7 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
                 {a.risks.items.map((r) => (
@@ -64,8 +61,7 @@ export default function AnnexVentureCapital() {
               <p className="mt-6 max-w-3xl leading-relaxed text-ink/85">{a.risks.closing}</p>
             </Block>
 
-            <Block title={a.heads.mitigation}>
-              <h3 className="display max-w-3xl text-3xl text-heading">{a.mitigation.headline}</h3>
+            <Block title={a.heads.mitigation} headline={a.mitigation.headline}>
               <p className="mt-4 max-w-3xl leading-relaxed text-ink/85">{a.mitigation.intro}</p>
               <div className="mt-7 overflow-x-auto rounded-xl border border-line bg-paper">
                 <table className="w-full min-w-[44rem] text-left text-sm">
@@ -85,8 +81,7 @@ export default function AnnexVentureCapital() {
               </div>
             </Block>
 
-            <Block title={a.heads.delivered}>
-              <h3 className="display max-w-3xl text-3xl text-heading">{a.delivered.headline}</h3>
+            <Block title={a.heads.delivered} headline={a.delivered.headline}>
               <div className="mt-5 max-w-3xl space-y-4 leading-relaxed text-ink/85">{a.delivered.body.map((p) => <p key={p}>{p}</p>)}</div>
               <div className="mt-8">
                 <GroupedBars title={a.delivered.chartTitle} horizons={a.delivered.horizons} series={a.delivered.series} pick={a.delivered.chartHorizons} tableLabel={a.delivered.tableLabel} decimal={c.locale === "es" ? "," : "."} />
@@ -96,8 +91,7 @@ export default function AnnexVentureCapital() {
               <div className="mt-8"><StatBand items={a.delivered.tiles} /></div>
             </Block>
 
-            <Block title={a.heads.economy}>
-              <h3 className="display max-w-3xl text-3xl text-heading">{a.economy.headline}</h3>
+            <Block title={a.heads.economy} headline={a.economy.headline}>
               <div className="mt-5 max-w-3xl space-y-4 leading-relaxed text-ink/85">{a.economy.body.map((p) => <p key={p}>{p}</p>)}</div>
               <div className="mt-8"><StatBand cols={4} items={a.economy.tiles.map((t) => ({ value: t.value, label: t.label, note: t.note }))} /></div>
               <ol className="mt-8 grid gap-4 sm:grid-cols-[auto_1fr_auto] sm:items-center">
@@ -107,7 +101,7 @@ export default function AnnexVentureCapital() {
               </ol>
             </Block>
 
-            <section className="rounded-2xl bg-wine-800 p-8 text-cream sm:p-10">
+            <section className="rounded-xl bg-wine-800 p-8 text-cream sm:p-10">
               <h2 className="display text-3xl">{a.bridge.headline}</h2>
               <p className="mt-4 max-w-2xl leading-relaxed text-cream/85">{a.bridge.body}</p>
             </section>

@@ -76,6 +76,11 @@ async function Verified({ slug, number, children }: PageProps) {
   const t = c.ui.shell;
   const head = c.ui.pages[slug] as { eyebrow: string; title: string; em?: string; lede?: string };
   const guest = t.guestBanner(viewer.fullName);
+  // Next section, in menu order; the annexes carry their own closing link.
+  const order = [...c.lpNav, ...c.annexNav.items];
+  const here = slug === "welcome" ? "/lp" : `/lp/${slug}`;
+  const at = order.findIndex((n) => n.href === here);
+  const nextPage = !slug.startsWith("annex-") && at >= 0 ? order[at + 1] : undefined;
   return (
     <div lang={c.locale}>
       {viewer.guest ? (
@@ -102,6 +107,15 @@ async function Verified({ slug, number, children }: PageProps) {
         {t.translationNote && <p className="mt-4 text-xs text-muted">{t.translationNote}</p>}
         <div className="mt-12 space-y-16">{await children(viewer, c)}</div>
       </main>
+      {nextPage && (
+        <p className="mx-auto max-w-5xl px-6 pb-12 sm:px-12">
+          <a href={nextPage.href} className="group inline-flex items-baseline gap-3 rounded-xl border border-line bg-paper px-5 py-4 hover:border-accent">
+            <span className="eyebrow">{t.nextLabel}</span>
+            <span className="font-display text-lg text-heading">{nextPage.label}</span>
+            <span aria-hidden className="text-muted group-hover:text-accent">→</span>
+          </a>
+        </p>
+      )}
       <footer className="border-t border-line px-6 py-6 text-xs leading-relaxed text-muted sm:px-12">
         <p>
           {t.preparedFor} <strong className="font-medium text-ink">{viewer.fullName || viewer.email}</strong>
@@ -118,10 +132,17 @@ async function Verified({ slug, number, children }: PageProps) {
   );
 }
 
-export function Block({ title, children, note }: { title: string; children: React.ReactNode; note?: string }) {
+export function Block({ title, headline, children, note }: { title: string; headline?: string; children: React.ReactNode; note?: string }) {
   return (
     <section>
-      <h2 className="display text-2xl text-heading sm:text-3xl">{title}</h2>
+      {headline ? (
+        <>
+          <p className="eyebrow">{title}</p>
+          <h2 className="display mt-3 max-w-3xl text-2xl text-heading sm:text-3xl">{headline}</h2>
+        </>
+      ) : (
+        <h2 className="display text-2xl text-heading sm:text-3xl">{title}</h2>
+      )}
       {note && <p className="mt-3 max-w-2xl leading-relaxed text-muted">{note}</p>}
       <div className="mt-7">{children}</div>
     </section>

@@ -28,6 +28,13 @@
   --color-grape-edge: #7d2241;
   /* First series in charts */
   --color-chart: #4e0e25;
+  /* LP site data colours (validated for colour-blind separation on white) and accents. */
+  --color-data-1: #4f78b5;
+  --color-data-2: #c0436a;
+  --color-data-3: #b8860b;
+  --color-data-0: #c9ced8;
+  --color-highlight: #e0b44c;
+  --color-tint: #fbf4f6;
 
   --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
   --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
@@ -43,6 +50,13 @@
 
 /* Gallery — white, modern, precise */
 [data-theme="gallery"] {
+  /* Data colours and accents, set here as well so they exist even where no utility class uses them. */
+  --color-data-0: #c9ced8;
+  --color-data-1: #4f78b5;
+  --color-data-2: #c0436a;
+  --color-data-3: #b8860b;
+  --color-highlight: #e0b44c;
+  --color-tint: #fbf4f6;
   --color-wine-950: #0e1b30;
   --color-wine-900: #1f3a5f;
   --color-wine-800: #7b1e3b;

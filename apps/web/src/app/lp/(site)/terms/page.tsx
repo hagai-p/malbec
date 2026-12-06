@@ -29,6 +29,8 @@ export default function Terms() {
                   </section>
                 ))}
               </div>
+              <p className="mt-5 rounded-xl border border-accent/25 bg-paper px-5 py-4 font-display text-lg text-heading">{c.termsNotes.founding}</p>
+              <p className="mt-3 text-xs text-muted">{c.termsNotes.documents}</p>
             </Block>
 
             <Block title={t.common}>

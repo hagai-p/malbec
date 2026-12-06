@@ -12,12 +12,11 @@ export default function TrackRecord() {
         const num = (n: number, d = 2) => (es ? n.toFixed(d).replace(".", ",") : n.toFixed(d));
         const x = (n: number) => `${num(n)}x`;
         const m = (n: number) => `${es ? "US$" : "$"}${num(n / 1e6, n % 1e6 ? 1 : 0)}M`;
-        const pct = (n: number) => `${num(n * 100, 1)}%`;
         const { holdings, portfolioTotals: tot } = c;
         return (
           <>
             <Block title={t.scoreboard}>
-              <StatBand cols={4} items={c.scoreboard} />
+              <StatBand items={c.scoreboard} />
             </Block>
 
             <Block title={t.chart}>
@@ -46,16 +45,12 @@ export default function TrackRecord() {
                         <td className={`px-4 py-3 tabular-nums ${h.current > h.entry ? "text-accent" : "text-muted"}`}>{x(h.current / h.entry)}</td>
                       </tr>
                     ))}
-                    <tr className="border-b border-line/70 font-medium">
+                    <tr className="font-medium">
                       <th scope="row" className="px-4 py-3 text-heading">{t.total}</th>
                       <td className="px-4 py-3" />
                       <td className="px-4 py-3 tabular-nums">{c.money(tot.invested)}</td>
                       <td className="px-4 py-3 text-muted" colSpan={2}>{t.fairValue} {c.money(tot.fairValue)}</td>
                       <td className="px-4 py-3 tabular-nums text-accent">{x(tot.moic)}</td>
-                    </tr>
-                    <tr className="font-medium">
-                      <th scope="row" className="px-4 py-3 text-heading" colSpan={5}>{t.irr} <span className="font-normal text-muted">*</span></th>
-                      <td className="px-4 py-3 tabular-nums text-accent">{pct(tot.irr)}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -64,7 +59,7 @@ export default function TrackRecord() {
             </Block>
 
             <section aria-labelledby="perf-notes" className="rounded-xl border-2 border-gold-deep/30 bg-paper p-6 sm:p-8">
-              <h2 id="perf-notes" className="display text-2xl text-heading">* {c.performanceNotes.title}</h2>
+              <h2 id="perf-notes" className="display text-2xl text-heading">{c.performanceNotes.title}</h2>
               <ul className="mt-5 space-y-3 text-sm leading-relaxed text-ink/85">
                 {c.performanceNotes.items.map((n) => (
                   <li key={n.lead}><strong className="font-medium text-heading">{n.lead}</strong> {n.text}</li>
@@ -72,9 +67,11 @@ export default function TrackRecord() {
               </ul>
             </section>
 
-            <Block title={t.founderWords}>
-              <Quote {...c.quotes.founder} pendingText={c.ui.figures.quotePending(c.quotes.founder.who)} />
-            </Block>
+            {!c.quotes.founder.pending && (
+              <Block title={t.founderWords}>
+                <Quote {...c.quotes.founder} />
+              </Block>
+            )}
           </>
         );
       }}

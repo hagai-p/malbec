@@ -23,9 +23,7 @@ export default function ForLps() {
               </ol>
             </Block>
 
-            <Block title={t.coinvest} note={t.coinvestNote}>
-              <p className="rounded-xl border border-dashed border-gold-deep/50 p-6 italic text-muted">{t.coinvestPending}</p>
-            </Block>
+            <Block title={t.coinvest} note={t.coinvestNote}>{null}</Block>
 
             <Block title={t.reporting} note={t.reportingNote}>
               <ul className="grid gap-4 sm:grid-cols-3">
@@ -44,7 +42,7 @@ export default function ForLps() {
               <StatBand items={investorBase.stats} />
               <p className="mt-5 text-sm uppercase tracking-[0.18em] text-muted">{investorBase.countries.join(" · ")}</p>
               <p className="mt-3 text-xs text-muted">{investorBase.note}</p>
-              <div className="mt-8"><Quote {...quotes.lp} pendingText={c.ui.figures.quotePending(quotes.lp.who)} /></div>
+              {!quotes.lp.pending && <div className="mt-8"><Quote {...quotes.lp} /></div>}
             </Block>
           </>
         );

@@ -5,7 +5,6 @@
  * (fund.ts), not the older ones in the pack. Items the pack marks CONFIRM are left out or shown as
  * "to be confirmed"; see docs/open-items.md.
  */
-import { TBC } from "./fund";
 
 export const annexDisclaimer =
   "For information only. This is not an offer to sell or a solicitation to buy any security. Venture capital investments are illiquid, high-risk and may result in the loss of the entire amount invested. Historical asset-class performance is not a guide to the future performance of any Malbec Ventures vehicle. Market data comes from the third-party sources cited and has not been independently verified. Portfolio marks, where shown, are unrealized and unaudited.";
@@ -92,7 +91,7 @@ export const annexVc = {
     rows: [
       ["Diversification", "Enough companies to give the power law room to work, across sectors, stages and vintages", "15–25 companies in the POC and 15–20 in Malbec 1, across two ecosystems and several sectors"],
       ["Selectivity", "Seeing many companies and investing in very few", "250+ startups reviewed to build a portfolio of 7"],
-      ["Small first cheques, reserved follow-ons", "Start small, then put more capital behind the companies that prove themselves", "About 55% of Malbec 1's investable capital reserved for follow-on investments (proposed)"],
+      ["Small first cheques, reserved follow-ons", "Start small, then put more capital behind the companies that prove themselves", "About 55% of Malbec 1's investable capital reserved for follow-on investments"],
       ["Entry price", "The lower the valuation at entry, the more room for the multiple", "Early-stage entry in Israel and in Argentina, where seed valuations are well below US levels"],
       ["Co-investors", "Investing alongside established funds adds diligence, capital and credibility", "Portfolio companies are co-invested with recognised Israeli and Latin American funds"],
       ["Hands-on support", "Introductions, hiring, follow-on fundraising, board work", "Partners on the ground in both ecosystems, with a network across government, academia, industry and defence-technology alumni"],
@@ -159,22 +158,22 @@ export const annexEco = {
     subhead: "Israel built one of the world's deepest venture markets. Argentina built world-class companies almost without one.",
     body: [
       "Israel and Argentina look nothing alike on a map. One has ten million people on the eastern Mediterranean, the other forty-six million at the far end of South America. But they share something that matters more to an early-stage investor than geography: an unusual concentration of engineers and founders who build for global markets from day one.",
-      "What separates them is capital. In 2025 Israeli startups raised $15.6 billion. Argentine startups raised $270 million. That gap is the opportunity this fund was built for.",
+      "What separates them is capital. In 2025 Israeli startups raised $15.6 billion. Argentine startups raised about $450 million. That gap is the opportunity this fund was built for.",
     ],
     israel: { value: "$15.6B", label: "raised by Israeli startups in 2025" },
-    argentina: { value: "$270M", label: "raised by Argentine startups in 2025" },
+    argentina: { value: "~$450M", label: "raised by Argentine startups in 2025" },
   },
   scoreboard: {
     headline: "Two ecosystems at a glance",
     head: ["Measure", "Israel", "Argentina", "Source and period"],
     rows: [
       ["Population", "About 10 million", "About 46 million", "National statistics, rounded"],
-      ["Private tech funding, 2025", "$15.6 billion", "$270 million across 73 rounds", "Startup Nation Central; ARCAP and EY, Panorama 2026"],
-      ["Funding per person, 2025", "About $1,500", "Under $10", "Malbec calculation from the two rows above"],
+      ["Private tech funding, 2025", "$15.6 billion", "About $450 million", "Startup Nation Central; Malbec estimate"],
+      ["Funding per person, 2025", "About $1,540", "About $10", "Malbec calculation from the two rows above"],
       ["Funding in 2026 so far", "$12.8 billion, January to November", "More than $400 million in the first five months", "IVC-LeumiTech via Globes, 1 Dec 2026; ARCAP via La Nación, June 2026"],
-      ["Exits", "About $74 billion in M&A (2025)", `99 M&A deals worth about $8 billion (year: ${TBC.toLowerCase()})`, "Startup Nation Central; Valio Ventures Tech M&A report"],
-      ["Unicorns", "More than 100 Israeli-founded, cumulatively", `11 to 12 Argentine-founded (${TBC.toLowerCase()})`, "Malbec ecosystem report (Feb 2026); press lists"],
-      ["Active venture funds", "About 840", `About 30 (${TBC.toLowerCase()})`, "Malbec master figures"],
+      ["Exits, 2025", "About $74 billion in M&A", "99 M&A deals worth about $8 billion (2025)", "Startup Nation Central; Valio Ventures Tech M&A report"],
+      ["Unicorns", "More than 100 Israeli-founded, cumulatively", "11 to 12 Argentine-founded", "Malbec ecosystem report (Feb 2026); press lists"],
+      ["Active venture funds", "About 800", "About 30", "Malbec master figures"],
       ["Global ecosystem rank", "Tel Aviv: #4 in the world, valued at $250 billion", "Not in the global top 40", "Startup Genome, Global Startup Ecosystem Report 2026"],
       ["New startups per year", "About 775 (2025)", "About 160", "Israel Innovation Authority; Malbec Embassy deck citing Dealroom"],
       ["Landmark company", "Wiz, acquired by Google for $32 billion", "MercadoLibre, Latin America's most valuable company", "Public reports"],
@@ -184,17 +183,17 @@ export const annexEco = {
   gap: {
     headline: "More than a hundred to one",
     body: [
-      "Per person, Israel invested about $1,500 in its startups in 2025. Argentina invested less than $10. No difference in talent explains a gap that size. It is a difference in the supply of venture capital.",
-      "It shows in the shape of the market too. In Argentina, 88% of all funding rounds in 2025 were under $5 million, and more than half were pre-seed. The country has about 30 active venture funds; Israel has about 840. In Tel Aviv a good seed company chooses among many investors. In Buenos Aires it may meet only a few.",
-      "And the gap is starting to close. Argentine startups raised more in the first five months of 2026 than in all of 2025.",
+      "Per person, Israel invested about $1,540 in its startups in 2025. Argentina invested about $10. No difference in talent explains a gap that size. It is a difference in the supply of venture capital.",
+      "It shows in the shape of the market too. In Argentina, 88% of all funding rounds in 2025 were under $5 million, and more than half were pre-seed. The country has about 30 active venture funds; Israel has about 800. In Tel Aviv a good seed company chooses among many investors. In Buenos Aires it may meet only a few.",
+      "And the gap is starting to close. Argentine startups raised more than $400 million in the first five months of 2026 alone.",
     ],
     chartTitle: "Venture funding per person, 2025",
     bars: [
       { label: "Israel", value: 1540, text: "~$1,540", detail: "$15.6B ÷ about 10.1M people" },
-      { label: "Argentina", value: 6, text: "~$6", detail: "$270M ÷ about 46M people" },
+      { label: "Argentina", value: 10, text: "~$10", detail: "about $450M ÷ about 46M people" },
     ],
     ratio: "more than 100×",
-    source: "Startup Nation Central; ARCAP and EY, Panorama 2026; national population statistics. Malbec calculation.",
+    source: "Startup Nation Central; Malbec estimate for Argentina; national population statistics. Malbec calculation.",
   },
   economy: {
     headline: "What technology already means to each country",

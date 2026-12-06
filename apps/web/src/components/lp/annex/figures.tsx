@@ -7,7 +7,7 @@ import { CityClock } from "./city-clock";
  *   blue #4f78b5 · rose #c0436a · gold #b8860b (Israel · Argentina · United States where regions are shown).
  * Every chart has a legend or direct labels, and a table view (visible or visually hidden).
  */
-export const C = { blue: "#4f78b5", rose: "#c0436a", gold: "#b8860b", neutral: "#c9ced8" };
+export const C = { blue: "var(--color-data-1)", rose: "var(--color-data-2)", gold: "var(--color-data-3)", neutral: "var(--color-data-0)" };
 
 /* ------------------------------------------------------------ power law */
 export function DotGrid({ groups, annotation, title }: { groups: readonly { label: string; n: number }[]; annotation: string; title: string }) {
@@ -178,7 +178,7 @@ export function RouteMap({ cities, legs, alt, localTime, animate = true }: {
   const arcs = order.map(([a, b]) => arc(a, b));
   const loop = `M${arcs[0].start[0].toFixed(1)} ${arcs[0].start[1].toFixed(1)} ${arcs.map((a) => a.q).join(" ")}`;
   const label: Record<CityKey, { dx: number; dy: number; anchor: "start" | "end" }> = {
-    tlv: { dx: -22, dy: -26, anchor: "end" }, eze: { dx: 24, dy: 10, anchor: "start" }, mia: { dx: -6, dy: -30, anchor: "start" },
+    tlv: { dx: -8, dy: 52, anchor: "end" }, eze: { dx: 24, dy: 10, anchor: "start" }, mia: { dx: -6, dy: -30, anchor: "start" },
   };
   return (
     <figure className="relative">
@@ -198,14 +198,14 @@ export function RouteMap({ cities, legs, alt, localTime, animate = true }: {
             return <circle key={i} cx={x} cy={y} r={3.4} />;
           })}
         </g>
-        <g fill="none" stroke="#e0b44c" strokeWidth={4} strokeLinecap="round">
+        <g fill="none" strokeWidth={4} strokeLinecap="round" style={{ stroke: "var(--color-highlight)" }}>
           {arcs.map((a, i) => <path key={i} d={a.d} pathLength={1} className={animate ? "rm-arc" : undefined} />)}
         </g>
         {animate && (
           <g className="rm-plane">
             <path id="rm-loop" d={loop} fill="none" stroke="none" />
             <g>
-              <path d="M-16 0 L10 -3 L18 0 L10 3 Z M-2 -1 L-8 -14 L-3 -14 L6 -1 Z M-2 1 L-8 14 L-3 14 L6 1 Z M-14 -1 L-17 -7 L-14 -7 L-10 -1 Z M-14 1 L-17 7 L-14 7 L-10 1 Z" fill="#fff4dc" transform="scale(1.6)" />
+              <path d="M-16 0 L10 -3 L18 0 L10 3 Z M-2 -1 L-8 -14 L-3 -14 L6 -1 Z M-2 1 L-8 14 L-3 14 L6 1 Z M-14 -1 L-17 -7 L-14 -7 L-10 -1 Z M-14 1 L-17 7 L-14 7 L-10 1 Z" style={{ fill: "var(--color-cream)" }} transform="scale(1.6)" />
               <animateMotion dur="24s" begin="7.5s" repeatCount="indefinite" rotate="auto"><mpath href="#rm-loop" /></animateMotion>
             </g>
           </g>
@@ -215,8 +215,8 @@ export function RouteMap({ cities, legs, alt, localTime, animate = true }: {
           const c = cities.find((ci) => ci.key === k);
           return (
             <g key={k}>
-              <circle cx={x} cy={y} r={22} fill="#e0b44c" opacity={0.18} />
-              <circle cx={x} cy={y} r={9} fill="#e0b44c" />
+              <circle cx={x} cy={y} r={22} opacity={0.18} style={{ fill: "var(--color-highlight)" }} />
+              <circle cx={x} cy={y} r={9} style={{ fill: "var(--color-highlight)" }} />
               <text x={x + label[k].dx} y={y + label[k].dy} textAnchor={label[k].anchor} className="fill-cream font-sans" style={{ fontSize: 34, letterSpacing: "0.18em", textTransform: "uppercase" }}>{c?.name}</text>
             </g>
           );
@@ -305,12 +305,12 @@ export function FoundersTable({ seats, links }: { seats: { il: string; ar: strin
         <ellipse cx="200" cy="160" rx="118" ry="86" fill="none" stroke="currentColor" className="text-line" strokeWidth="2" />
         <g strokeWidth="2" fill="none" strokeLinecap="round">
           {pairs.map(([a, b], i) => (
-            <line key={i} x1={pos[a].x} y1={pos[a].y} x2={pos[b].x} y2={pos[b].y} stroke={col[pos[a].r]} opacity="0.45" />
+            <line key={i} x1={pos[a].x} y1={pos[a].y} x2={pos[b].x} y2={pos[b].y} opacity="0.45" style={{ stroke: col[pos[a].r] }} />
           ))}
         </g>
         {pos.map((p, i) => (
           <g key={i}>
-            <circle cx={p.x} cy={p.y} r="18" fill={col[p.r]} />
+            <circle cx={p.x} cy={p.y} r="18" style={{ fill: col[p.r] }} />
             <circle cx={p.x} cy={p.y - 4} r="6" fill="#fff" opacity="0.9" />
             <path d={`M${p.x - 9} ${p.y + 10}a9 7 0 0 1 18 0`} fill="#fff" opacity="0.9" />
           </g>

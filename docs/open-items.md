@@ -44,6 +44,25 @@ Sources for content: "ARG VC Ecosystem as an Export Story" (ASHRA, 18.8.26) and 
 - Portfolio (LP): WATCHIT shown as a "possible bridge" (sells in the EU and US; Malbec helping it into Latin America). Approve the wording; the public site still lists it under "Israeli deep tech, for Latin American customers" (public-site session). AgriPass added to Next investments without sector or stage: add it to Malbec Manager or send the details.
 - For LPs page still says 12+ investors, > $1M committed, and countries incl. Uruguay and Mexico. Malbec Manager shows 23 investors, $541.6K committed ($471.6K paid in, $560K soft), in Israel, US, Argentina, Panama, UK and Portugal. Not changed: confirm which to show.
 
+## LP review: credibility pass and design alignment (Dec 2026)
+
+Done, from Hagai's questionnaire answers:
+- Terms filled: carry 20% after an 8% preferred return; Malbec 1 fee 2% a year; minimums $50K (POC) and $200K (Malbec 1); Malbec 1 term 6+2 years with a 3-year investment period; POC paid upfront, Malbec 1 called as needed; first close 2027; GP commitment 2% or more; POC fee covers legal structuring, diligence, transactions, trustee and management expenses; POC rolls into Malbec 1 at no additional cost; a hint of preferred terms for founding investors (first $2M).
+- One set of market figures (2025): Israel $15.6B, Argentina ~$450M (labelled "Malbec estimate"), ~800 and ~30 funds, 11–12 unicorns, ~$1,540 vs ~$10 per person, M&A ~$74B vs ~$8B.
+- Framing: 75% Israeli companies (higher valuations, tax incentives), 25% Latin American startups (scarce local capital).
+- Investor base from fund records: 23 investors, ~$1.1M committed including soft commitments, six countries.
+- IRR moved to the notes; internal notes and placeholders removed; empty blocks hidden (deployment plan, quotes, investment committee, co-investment figures).
+- Design: one data palette as tokens in `globals.css` (`--color-data-0..3`, `--color-highlight`, `--color-tint`), one card radius, label + headline blocks, "Next" link on every core page.
+
+Still open:
+- Source for Argentina's $450M (2025); the annex pack cited ARCAP-EY at $270M.
+- Investment committee members and team time commitment; auditor, counsel, administrator.
+- Mark basis (round, date, lead) and ownership per company; named LP and founder references; co-investment figures.
+- Real photographs and company logos (portfolio, co-investors).
+- Not done from the design list: reducing dark bands to one per page and merging the three stat-tile styles (would change many pages; do with the page restructure if approved).
+- Page restructure (16 pages into 9) was not approved; revisit.
+- With counsel: email-only guest entry and "Skip" on the attestation.
+
 ## Welcome, Opportunity and attestation (7 Dec 2026)
 
 - Welcome page redesigned (letter with Hagai's photo and call/email buttons, key numbers, five points as cards, the four stages, the story, section cards including the annexes). Content unchanged except the four key numbers (7 investments; 5 of 7 marked up; $2M POC and $10M Malbec 1 open; 75/25 Israel/Latin America).

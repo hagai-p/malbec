@@ -52,10 +52,10 @@ export default function LpPortfolio() {
                           {co.possibleBridge && (
                             <p className="mt-4 rounded-lg bg-wine-900 px-4 py-3 text-sm leading-relaxed text-cream"><span className="eyebrow mr-2 !text-gold">{t.theBridge}</span>{co.possibleBridge}</p>
                           )}
-                          <dl className="mt-5 grid gap-4 border-t border-line pt-5 text-sm sm:grid-cols-3">
+                          <dl className={`mt-5 grid gap-4 border-t border-line pt-5 text-sm ${isTbc(co.coInvestors) ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
                             <div><dt className="eyebrow">{t.round}</dt><dd className="mt-1.5 text-ink">{co.round}</dd></div>
                             <div><dt className="eyebrow">{t.role}</dt><dd className="mt-1.5 text-ink">{co.role}</dd></div>
-                            <div><dt className="eyebrow">{t.alongside}</dt><dd className={`mt-1.5 ${isTbc(co.coInvestors) ? "italic text-muted" : "text-ink"}`}>{co.coInvestors}</dd></div>
+                            {!isTbc(co.coInvestors) && <div><dt className="eyebrow">{t.alongside}</dt><dd className="mt-1.5 text-ink">{co.coInvestors}</dd></div>}
                           </dl>
                           {h && <Figures h={h} c={c} />}
                         </li>
@@ -73,8 +73,8 @@ export default function LpPortfolio() {
                 {c.nextInvestments.map((n) => (
                   <li key={n.name} className="bg-paper px-5 py-4">
                     <p className="font-display text-lg text-heading">{n.name}</p>
-                    <p className="mt-1 text-sm text-muted">{n.sector ? `${n.sector} · ${n.stage}` : t.detailsToFollow}</p>
-                    <p className="mt-2 text-sm"><span className="eyebrow mr-2">{t.entryValuation}</span><span className={isTbc(n.entry) ? "italic text-muted" : "text-ink"}>{n.entry}</span></p>
+                    {n.sector && <p className="mt-1 text-sm text-muted">{n.sector} · {n.stage}</p>}
+                    {!isTbc(n.entry) && <p className="mt-2 text-sm"><span className="eyebrow mr-2">{t.entryValuation}</span><span className="text-ink">{n.entry}</span></p>}
                   </li>
                 ))}
               </ul>
