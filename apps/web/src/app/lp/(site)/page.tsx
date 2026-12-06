@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Avatar } from "@/components/avatar";
 import { TwoBrands } from "@/components/figures";
 import { Block, LpPage, lpMetadata } from "@/components/lp/shell";
 import { site } from "@/content/site";
@@ -11,30 +10,26 @@ export default function LpHome() {
     <LpPage slug="welcome" number="01">
       {(viewer, c) => {
         const t = c.ui.welcome;
-        const hagai = c.team.flatMap((g) => g.people).find((p) => p.name.includes("Hagai"));
         const [name, ...role] = t.signature.split(", ");
         const sections = c.lpNav.slice(1).map((n, i) => ({ ...n, tag: String(i + 2).padStart(2, "0") }));
         const annexes = c.annexNav.items.map((n, i) => ({ ...n, tag: `A${i + 1}` }));
         return (
           <>
             {/* The letter */}
-            <section className="grid overflow-hidden rounded-2xl bg-wine-950 text-cream lg:grid-cols-[1.6fr_1fr]">
+            <section className="grid overflow-hidden rounded-2xl border border-accent/15 bg-[#fbf4f6] lg:grid-cols-[1.6fr_1fr]">
               <div className="space-y-5 p-8 text-lg leading-relaxed sm:p-10">
-                <p className="font-display text-2xl">{viewer.fullName ? `${viewer.fullName.split(" ")[0]},` : t.hello}</p>
-                <p className="text-cream/85">{t.letter}</p>
-                <p className="text-cream/85">{t.callPrefix} <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} className="whitespace-nowrap text-cream underline decoration-cream/40">{site.phone}</a>.</p>
+                <p className="font-display text-2xl text-heading">{viewer.fullName ? `${viewer.fullName.split(" ")[0]},` : t.hello}</p>
+                <p className="text-ink/85">{t.letter}</p>
+                <p className="text-ink/85">{t.callPrefix} <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} className="whitespace-nowrap text-accent underline">{site.phone}</a>.</p>
               </div>
-              <aside className="flex flex-col justify-between gap-6 border-t border-cream/10 bg-wine-900 p-8 sm:p-10 lg:border-l lg:border-t-0">
-                <div className="flex items-center gap-4">
-                  {hagai && <Avatar person={hagai} size="lg" />}
-                  <div>
-                    <p className="font-display text-2xl">{name}</p>
-                    <p className="mt-1 text-sm text-cream/70">{role.join(", ")}</p>
-                  </div>
+              <aside className="flex flex-col justify-between gap-6 border-t border-accent/15 bg-white/70 p-8 sm:p-10 lg:border-l lg:border-t-0">
+                <div className="border-l-2 border-accent pl-4">
+                  <p className="font-display text-2xl italic text-accent">{name}</p>
+                  <p className="mt-1 text-sm text-muted">{role.join(", ")}</p>
                 </div>
                 <div className="flex flex-wrap gap-3">
-                  <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} className="rounded-full bg-cream px-5 py-2.5 text-sm font-medium text-wine-950 hover:bg-cream/90">{t.call}</a>
-                  <a href={`mailto:${site.email}`} className="rounded-full border border-cream/40 px-5 py-2.5 text-sm font-medium text-cream hover:bg-cream/10">{t.email}</a>
+                  <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} className="btn-wine">{t.call}</a>
+                  <a href={`mailto:${site.email}`} className="btn-ghost">{t.email}</a>
                 </div>
               </aside>
             </section>
