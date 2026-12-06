@@ -25,29 +25,42 @@ export const lpNav = [
 export const snapshot = [
   { label: "Strategy", value: "Early-stage, cross-border", note: "Israel 75% · Argentina 25%" },
   { label: "Stage", value: "Pre-seed to Series A", note: "Data-driven B2B" },
-  { label: "First cheque", value: "Up to $250K · $500K", note: "POC · Malbec 1 (follow-on up to $3M)" },
-  { label: "Portfolio", value: "20–30 companies", note: "Per fund" },
+  { label: "First ticket", value: "$25K–$100K · $100K–$300K", note: "POC · Malbec 1 (follow-on up to $1M)" },
+  { label: "Portfolio", value: "15–25 companies", note: "Per fund" },
 ];
 
-export const vehicles = [
+/**
+ * The path. Fund sizes set by Hagai (Dec 2026); portfolio construction for Malbec 1 and 2 PROPOSED on
+ * 6 Dec 2026 so the follow-on math adds up (see docs/open-items.md).
+ */
+export const vehicles: {
+  key: string; name: string; subtitle?: string; size: string; status: string; open: boolean;
+  summary: string; proves: string; structure?: string; cheque?: string; followOn?: string; companies?: string;
+  terms: { label: string; value: string }[];
+}[] = [
   {
     key: "poc",
     name: "Malbec POC",
+    subtitle: "Proof of concept",
     size: "$2M",
     status: "Open",
     open: true,
     summary: "The proof of concept. A concentrated first portfolio that shows the cross-border thesis working with real companies and real co-investors.",
     proves: "Proprietary deal flow in both countries, the ability to lead and co-invest, and early mark-ups.",
+    structure: "A trust, with IBI Capital as trustee holding the investments on behalf of the investors",
+    cheque: "$25K–$100K",
+    companies: "15–25 companies",
     terms: [
       { label: "Size", value: "$2M" },
-      { label: "First cheque", value: "Up to $250K" },
-      { label: "Management fee", value: TBC },
+      { label: "Structure", value: "Trust; IBI Capital as trustee" },
+      { label: "Tickets", value: "$25K–$100K per company" },
+      { label: "Management fee", value: "Up to a one-time 12.5% + VAT for the trust period" },
+      { label: "Portfolio", value: "15–25 companies, Israel and Latin America" },
+      { label: "Stage", value: "Pre-seed to Series A" },
       { label: "Carried interest", value: TBC },
       { label: "Minimum commitment", value: TBC },
       { label: "Investment period", value: TBC },
-      { label: "Fund term", value: TBC },
       { label: "Drawdowns", value: TBC },
-      { label: "Set-up costs", value: TBC },
       { label: "Closing timeline", value: TBC },
     ],
   },
@@ -57,13 +70,18 @@ export const vehicles = [
     size: "$10M",
     status: "Open",
     open: true,
-    summary: "The first institutional fund: 20–30 companies from pre-seed to Series A, with reserves to follow the winners.",
+    summary: "The first institutional fund: 15–20 companies from pre-seed to Series A, with about half of the investable capital reserved to follow the winners.",
     proves: "The model at fund scale, with a full reserve strategy and institutional reporting.",
+    cheque: "$100K–$300K",
+    followOn: "Up to $1M per company, no more than 10% of the fund in any one company",
+    companies: "15–20 companies",
     terms: [
       { label: "Target size", value: "$10M" },
+      { label: "Portfolio", value: "15–20 companies" },
+      { label: "First ticket", value: "$100K–$300K" },
+      { label: "Follow-on", value: "Up to $1M per company (max 10% of the fund)" },
+      { label: "Reserves", value: "About 55% of investable capital" },
       { label: "First closing", value: TBC },
-      { label: "First cheque", value: "Up to $500K" },
-      { label: "Follow-on", value: "Up to $3M per company" },
       { label: "Management fee", value: TBC },
       { label: "Carried interest", value: TBC },
       { label: "Minimum commitment", value: TBC },
@@ -71,18 +89,30 @@ export const vehicles = [
       { label: "Fund term", value: TBC },
       { label: "Drawdowns", value: TBC },
       { label: "Set-up costs", value: TBC },
-      { label: "Closing timeline", value: TBC },
     ],
   },
   {
     key: "malbec-2",
     name: "Malbec 2",
     size: "$25M",
+    status: "Next",
+    open: false,
+    summary: "The successor fund: larger first tickets and deeper reserves to lead follow-on rounds in the best of the portfolio.",
+    proves: "Malbec as the standing bridge between Israel and Latin America.",
+    cheque: "Up to $500K",
+    followOn: "Up to $2.5M per company (max 10% of the fund)",
+    companies: "20–25 companies",
+    terms: [{ label: "Target size", value: "$25M" }],
+  },
+  {
+    key: "malbec-3",
+    name: "Malbec 3",
+    size: "$50M",
     status: "Future",
     open: false,
-    summary: "The successor fund, extending the corridor across Latin America with a larger cheque and deeper reserves.",
-    proves: "Malbec as the standing bridge between Israel and Latin America.",
-    terms: [{ label: "Target size", value: "$25M" }],
+    summary: "The flagship fund at institutional scale, extending the corridor across Latin America.",
+    proves: "A repeatable cross-border franchise, ready for institutional limited partners.",
+    terms: [{ label: "Target size", value: "$50M" }],
   },
 ];
 
@@ -128,11 +158,11 @@ export const process = [
 ];
 
 export const construction = [
-  { label: "Companies per fund", value: "20–30" },
+  { label: "Companies per fund", value: "POC 15–25 · Malbec 1 15–20" },
   { label: "Geographic split", value: "75% Israel · 25% Argentina" },
-  { label: "First cheque", value: "POC up to $250K · Malbec 1 up to $500K" },
-  { label: "Follow-on", value: "Up to $3M per company (Malbec 1)" },
-  { label: "Reserves", value: TBC },
+  { label: "First ticket", value: "POC $25K–$100K · Malbec 1 $100K–$300K" },
+  { label: "Follow-on", value: "Malbec 1: up to $1M per company (max 10% of the fund)" },
+  { label: "Reserves", value: "Malbec 1: about 55% of investable capital" },
   { label: "Approach", value: "Co-invest with reputable funds; lead when it matters" },
 ];
 
@@ -150,16 +180,16 @@ export const lpPortfolio: {
 ];
 
 /** Next investments, from the Malbec Manager app (status "pipeline"), 4 Dec 2026. */
-export const nextInvestments = [
-  { name: "Propin", sector: "Geo-tech", stage: "Pre-seed" },
-  { name: "BiggerPicture.AI", sector: "SaaS", stage: "Seed" },
-  { name: "Sigma", sector: "Fintech", stage: "Pre-seed" },
-  { name: "AgriPass", sector: "", stage: "" },
+export const nextInvestments: { name: string; sector: string; stage: string; entry: string }[] = [
+  { name: "Propin", sector: "Geo-tech", stage: "Pre-seed", entry: "$6M" },
+  { name: "BiggerPicture.AI", sector: "SaaS", stage: "Seed", entry: "$4M" },
+  { name: "Sigma", sector: "Fintech", stage: "Pre-seed", entry: TBC },
+  { name: "AgriPass", sector: "", stage: "", entry: TBC },
 ];
 
 export const pipeline = [
-  "Satellites on Fire", "Drift Sense", "Biomakers", "Propello", "Better.Charge",
-  "Chatty", "Teamcubation", "Kabuta", "Cydome Security", "ProScout",
+  "Satellites on Fire", "Biomakers", "Propello",
+  "Teamcubation", "Cydome Security", "ProScout",
 ];
 
 /**
@@ -169,21 +199,37 @@ export const pipeline = [
  */
 export const recordsAsOf = "4 December 2026";
 export const holdings = [
-  { name: "REplace", date: "Mar 2025", sector: "Energy-tech", stage: "Seed", cheque: 23_560, entry: 5_900_000, current: 15_000_000 },
-  { name: "Dtect Vision", date: "Jan 2026", sector: "Cyber", stage: "Seed bridge", cheque: 145_000, entry: 12_000_000, current: 15_000_000 },
-  { name: "Nandi", date: "Mar 2026", sector: "Agri-tech", stage: "Seed", cheque: 50_000, entry: 6_300_000, current: 10_000_000 },
-  { name: "Motivia", date: "Apr 2026", sector: "Digital health", stage: "Pre-seed", cheque: 50_000, entry: 6_000_000, current: 15_000_000 },
-  { name: "WATCHIT", date: "May 2026", sector: "Marine-tech", stage: "Seed", cheque: 100_000, entry: 10_000_000, current: 18_000_000 },
-  { name: "ZULA Cybersecurity", date: "Oct 2026", sector: "Cyber", stage: "Pre-seed", cheque: 50_000, entry: 4_000_000, current: 4_000_000 },
-  { name: "BloomX", date: "Oct 2026", sector: "Agri-tech", stage: "Series A", cheque: 40_000, entry: 17_500_000, current: 17_500_000 },
+  { name: "REplace", invested: "2025-03-31", date: "Mar 2025", sector: "Energy-tech", stage: "Seed", cheque: 23_560, entry: 5_900_000, current: 15_000_000 },
+  { name: "Dtect Vision", invested: "2026-01-31", date: "Jan 2026", sector: "Cyber", stage: "Seed bridge", cheque: 145_000, entry: 12_000_000, current: 15_000_000 },
+  { name: "Nandi", invested: "2026-03-31", date: "Mar 2026", sector: "Agri-tech", stage: "Seed", cheque: 50_000, entry: 6_300_000, current: 10_000_000 },
+  { name: "Motivia", invested: "2026-04-30", date: "Apr 2026", sector: "Digital health", stage: "Pre-seed", cheque: 50_000, entry: 6_000_000, current: 15_000_000 },
+  { name: "WATCHIT", invested: "2026-05-15", date: "May 2026", sector: "Marine-tech", stage: "Seed", cheque: 100_000, entry: 10_000_000, current: 18_000_000 },
+  { name: "ZULA Cybersecurity", invested: "2026-10-08", date: "Oct 2026", sector: "Cyber", stage: "Pre-seed", cheque: 50_000, entry: 4_000_000, current: 4_000_000 },
+  { name: "BloomX", invested: "2026-10-08", date: "Oct 2026", sector: "Agri-tech", stage: "Series A", cheque: 40_000, entry: 17_500_000, current: 17_500_000 },
 ];
 
 const invested = holdings.reduce((a, h) => a + h.cheque, 0);
 const fairValue = holdings.reduce((a, h) => a + (h.cheque * h.current) / h.entry, 0);
+/** Capital paid in by the POC's investors, from the fund records (Malbec Manager), 4 Dec 2026. */
+export const paidIn = 471_600;
+const RECORDS_DATE = "2026-12-04";
+
+/** Gross IRR: each cheque out on its date, today's fair value back on the records date (annualised). */
+function grossIrr() {
+  const t0 = new Date(holdings[0].invested).getTime();
+  const years = (iso: string) => (new Date(iso).getTime() - t0) / (365 * 86_400_000);
+  const flows = [...holdings.map((h) => ({ y: years(h.invested), v: -h.cheque })), { y: years(RECORDS_DATE), v: fairValue }];
+  const npv = (r: number) => flows.reduce((a, f) => a + f.v / (1 + r) ** f.y, 0);
+  let lo = -0.99, hi = 50;
+  for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; if (npv(m) > 0) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+/** Capital-weighted average holding period, in months, for the IRR caveat. */
+const avgMonths = holdings.reduce((a, h) => a + h.cheque * (new Date(RECORDS_DATE).getTime() - new Date(h.invested).getTime()), 0) / invested / (30.44 * 86_400_000);
 export const money = (n: number) =>
   n >= 1_000_000 ? `$${(n / 1_000_000).toFixed(n % 1_000_000 ? 1 : 0)}M` : `$${Math.round(n / 1000)}K`;
 export const portfolioTotals = {
-  invested, fairValue, moic: fairValue / invested,
+  invested, fairValue, moic: fairValue / invested, tvpi: fairValue / paidIn, irr: grossIrr(), avgMonths: Math.round(avgMonths),
   upRounds: holdings.filter((h) => h.current > h.entry).length,
   atEntry: holdings.filter((h) => h.current === h.entry).length,
 };
@@ -220,8 +266,9 @@ export const investorBase = {
 };
 
 export const faq = [
-  { q: "What exactly can I commit to today?", a: "Two vehicles are open: the $2M Malbec POC and the $10M Malbec 1 fund. Malbec 2, a $25M fund, follows. You can indicate interest in either or both below; an indication is not binding." },
-  { q: "How are investments held before the fund's closing?", a: "Investments made during the warehousing period are held by a trustee, IBI Capital, on behalf of the investors." },
+  { q: "What exactly can I commit to today?", a: "Two vehicles are open: the $2M Malbec POC and the $10M Malbec 1 fund. Malbec 2 ($25M) and Malbec 3 ($50M) follow. You can indicate interest in either or both open vehicles below; an indication is not binding." },
+  { q: "How is the POC held?", a: "The POC is a trust. IBI Capital, as trustee, holds the investments on behalf of the investors." },
+  { q: "Why invest with a first-time, emerging manager?", a: "An emerging manager is small enough to write early tickets that matter, to own a meaningful stake at entry, and to give every limited partner direct access to the partners. The usual concern is the lack of a fund-level track record. Ours is addressed head-on: the POC already holds seven companies, five of them marked up and none written off; the partners bring thirty-five years of collective experience in venture deals; investments sit with an independent trustee, IBI Capital; we invest alongside established funds such as Techstars, Gravity Climate, Alaya Capital and Elah Fund; and you see everything we see on this site. Like any early-stage fund, it remains a high-risk investment." },
   { q: "How do you split capital between the two countries?", a: "Around 75% in Israeli companies and 25% in Argentine companies. Many sit on both sides: Israeli companies with Argentine teams or markets, and the reverse." },
   { q: "Do you lead rounds?", a: "We co-invest with reputable funds and lead when our involvement makes the difference, as we did with Dtect Vision's bridge round." },
   { q: "What reporting will I receive?", a: "Regular written updates on this site, and direct access to the partners. The reporting calendar will be set out in the fund documents." },
@@ -260,10 +307,10 @@ export const execSummary = [
 
 export const glance = [
   { value: "$2M", label: "Malbec POC", note: "Open" },
-  { value: "$10M", label: "Malbec 1", note: "Target · open · then Malbec 2, $25M" },
+  { value: "$10M", label: "Malbec 1", note: "Target · open · then Malbec 2 ($25M) and 3 ($50M)" },
   { value: "Pre-seed → A", label: "Stage", note: "Data-driven B2B" },
-  { value: "20–30", label: "Companies per fund", note: "75% Israel · 25% Argentina" },
-  { value: "$250K · $500K", label: "First cheque, up to", note: "POC · Malbec 1" },
+  { value: "15–25", label: "Companies per fund", note: "75% Israel · 25% Argentina" },
+  { value: "$25K–$300K", label: "First tickets", note: "POC $25K–$100K · Malbec 1 $100K–$300K" },
   { value: "7", label: "Investments so far", note: "250+ startups evaluated" },
 ];
 
@@ -342,6 +389,37 @@ export const access = {
     { value: "11", label: "co-investing funds" },
     { value: "800+ · ~20", label: "competing funds, Israel · Argentina" },
   ],
+};
+
+/** Opportunity page: Israel's deep-tech engine, and physical AI as the theme across sectors. Drafted 6 Dec 2026; to approve. */
+export const israelEngine = {
+  title: "Israel: the deep-tech engine",
+  intro: "Israel is one of the densest technology ecosystems in the world, and strongest in exactly the technologies physical AI runs on: computer vision, sensing, robotics, autonomy and cyber.",
+  stats: [
+    { value: "$15.6B", label: "invested in Israeli startups in 2025" },
+    { value: "800+", label: "funds and active investment entities" },
+    { value: "13.76", label: "unicorns per million residents" },
+    { value: "$85B", label: "of high-tech exports a year, 58% of all exports" },
+  ],
+  points: [
+    { title: "Trained in defence R&D", text: "Elite technology units such as 8200, 81 and Talpiot, and the defence industry, train engineers in sensing, vision, autonomy and secure systems, then send them into startups." },
+    { title: "Proven in physical AI", text: "Mobileye, the Jerusalem-built driver-assistance company, was acquired by Intel for $15.3B in 2017. Israeli teams now build drones, robotics, precision agriculture and water technology." },
+    { title: "Built to turn research into companies", text: "Universities and their tech-transfer offices, the Israel Innovation Authority and 800+ funds, with global corporations running R&D centres in the country." },
+  ],
+  source: "Israel Innovation Authority; Malbec Ventures analysis.",
+};
+
+export const physicalAiTheme = {
+  title: "One theme across every sector: physical AI",
+  text: "We do not pick sectors and then look for technology. We back one shift that runs through all of them: AI leaving the screen and going to work in the physical economy. Israel builds the perception and autonomy; Latin America's farms, energy, mines, fleets and hospitals are where it proves itself and finds its customers.",
+  rows: [
+    { sector: "Agriculture & food", how: "Robots, sensors and vision in fields, orchards and herds", companies: "BloomX · Nandi" },
+    { sector: "Energy & climate", how: "AI that sites, monitors and runs physical infrastructure", companies: "REplace" },
+    { sector: "Mobility & marine", how: "Vision and radar that let vessels and machines see and avoid", companies: "WATCHIT" },
+    { sector: "Security & trust", how: "The layer physical AI needs: protecting people and systems from machine-made deception and attack", companies: "Dtect Vision · ZULA" },
+    { sector: "Health", how: "Connected care that follows patients beyond the hospital walls", companies: "Motivia" },
+  ],
+  head: ["Sector", "Where physical AI shows up", "Our companies"],
 };
 
 export const contrast = {
@@ -445,10 +523,26 @@ export const scoreboard = [
   { value: "7", label: "investments", note: "from 250+ startups evaluated" },
   { value: money(invested), label: "capital deployed" },
   { value: money(fairValue), label: "fair value of holdings", note: `as of ${recordsAsOf}` },
-  { value: `${(fairValue / invested).toFixed(2)}x`, label: "gross multiple on invested capital", note: "unrealised, unaudited" },
+  { value: `${(fairValue / invested).toFixed(2)}x`, label: "gross MOIC", note: "fair value ÷ capital invested in companies" },
+  { value: `${(fairValue / paidIn).toFixed(2)}x`, label: "TVPI", note: "fair value ÷ capital paid in by investors; preliminary" },
+  { value: `${(grossIrr() * 100).toFixed(1)}%`, label: "gross IRR since inception", note: "short period: see the notes below" },
   { value: `${portfolioTotals.upRounds} of 7`, label: "marked up since entry", note: `the other ${portfolioTotals.atEntry} invested in Oct 2026, held at cost` },
   { value: "0", label: "write-offs" },
 ];
+
+/** Shown under the track record. Drafted 6 Dec 2026; to approve. */
+export const performanceNotes = {
+  title: "About these figures",
+  items: [
+    { lead: "Marks, not sales.", text: "Latest valuations are those recorded for each company in the fund's records, generally the price of its most recent financing round. Companies without a new round since our investment are held at cost. These are not independent appraisals." },
+    { lead: "Unrealised.", text: "No investment has been sold and no proceeds have been distributed (DPI 0.00x). Values may never be realised, and any company can lose all of its value." },
+    { lead: "Unaudited and gross.", text: "The figures have not been audited or reviewed by an independent party, and are before management fees, carried interest, taxes and expenses, all of which reduce what investors receive." },
+    { lead: "TVPI is preliminary.", text: `Fair value of holdings divided by the ${money(paidIn)} paid in by investors, excluding any cash held and fees accrued. To be confirmed against the trust's accounts.` },
+    { lead: "IRR over a short period.", text: `Most capital has been invested for less than a year (about ${Math.round(avgMonths)} months on average). Annualised returns over short periods are not meaningful and can change sharply with a single new round.` },
+    { lead: "Small and early.", text: "Seven companies is a small, concentrated portfolio. Past performance is not a guide to future results." },
+  ],
+};
+
 
 export const quotes = {
   lp: { text: TBC, who: "An existing limited partner", pending: true },

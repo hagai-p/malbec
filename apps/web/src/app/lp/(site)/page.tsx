@@ -55,7 +55,7 @@ export default function LpHome() {
             </Block>
 
             <Block title={t.open}>
-              <ul className="grid gap-5 md:grid-cols-3">
+              <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
                 {c.vehicles.map((v) => (
                   <li key={v.key} className={`rounded-xl border p-6 ${v.open ? "border-accent/30 bg-paper" : "border-dashed border-line"}`}>
                     <p className={`eyebrow ${v.open ? "" : "!text-muted"}`}>{v.status}</p>

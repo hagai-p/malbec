@@ -220,3 +220,54 @@ export function TwoBrands({ brands, line, tone = "light" }: { brands: readonly {
     </div>
   );
 }
+
+/**
+ * Entry vs latest valuation per company, on one shared linear scale from zero (a dumbbell chart).
+ * Colours validated with the dataviz palette checks (light surface): entry #4f78b5, latest #c0436a.
+ * Identity is never colour alone: a legend, and the multiple written at the end of each row.
+ * Hover any dot for its value; the investment table beneath is the table view.
+ */
+const DUMBBELL = { entry: "#4f78b5", latest: "#c0436a" };
+
+export function ValuationDumbbell({
+  rows, max, ticks, labels,
+}: {
+  rows: readonly { name: string; entry: number; latest: number; entryText: string; latestText: string; multiple: string }[];
+  max: number;
+  ticks: readonly { value: number; text: string }[];
+  labels: { entry: string; latest: string; caption: string };
+}) {
+  const x = (v: number) => `${(v / max) * 100}%`;
+  return (
+    <figure className="rounded-xl border border-line bg-paper p-5 sm:p-7">
+      <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs uppercase tracking-[0.16em] text-muted">
+        <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: DUMBBELL.entry }} />{labels.entry}</span>
+        <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: DUMBBELL.latest }} />{labels.latest}</span>
+      </div>
+      <ul className="mt-6 space-y-1">
+        {rows.map((r) => {
+          const lo = Math.min(r.entry, r.latest);
+          const hi = Math.max(r.entry, r.latest);
+          return (
+            <li key={r.name} className="grid grid-cols-[7.5rem_1fr_3.5rem] items-center gap-3 py-2 text-sm sm:grid-cols-[10rem_1fr_4rem]">
+              <span className="truncate text-ink">{r.name}</span>
+              <span className="relative h-6" role="img" aria-label={`${r.name}: ${labels.entry} ${r.entryText}, ${labels.latest} ${r.latestText}`}>
+                <span aria-hidden className="absolute inset-y-1/2 h-px w-full bg-line" />
+                <span aria-hidden className="absolute top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-muted/40" style={{ left: x(lo), width: `calc(${x(hi)} - ${x(lo)})` }} />
+                <span title={`${labels.entry}: ${r.entryText}`} className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-paper" style={{ left: x(r.entry), background: DUMBBELL.entry }} />
+                <span title={`${labels.latest}: ${r.latestText}`} className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-paper" style={{ left: x(r.latest), background: DUMBBELL.latest }} />
+              </span>
+              <span className="text-right tabular-nums text-ink">{r.multiple}</span>
+            </li>
+          );
+        })}
+      </ul>
+      <div aria-hidden className="relative ml-[8.25rem] mr-[4.25rem] mt-2 h-5 border-t border-line text-[0.7rem] text-muted sm:ml-[10.75rem] sm:mr-[4.75rem]">
+        {ticks.map((t) => (
+          <span key={t.value} className="absolute top-1 -translate-x-1/2 tabular-nums" style={{ left: x(t.value) }}>{t.text}</span>
+        ))}
+      </div>
+      <figcaption className="mt-4 text-xs leading-relaxed text-muted">{labels.caption}</figcaption>
+    </figure>
+  );
+}

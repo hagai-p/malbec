@@ -67,6 +67,17 @@ export default function LpTeam() {
               ),
             )}
 
+            <Block title={t.partners}>
+              <ul className="divide-y divide-line border-y border-line">
+                {c.partnerRecords.map((p) => (
+                  <li key={p.name} className="grid gap-2 py-5 md:grid-cols-[14rem_1fr]">
+                    <span className="font-display text-lg text-heading">{p.name}</span>
+                    <span className="leading-relaxed text-muted">{p.record}</span>
+                  </li>
+                ))}
+              </ul>
+            </Block>
+
             <Block title={t.committee}>
               <p className="rounded-xl border border-dashed border-gold-deep/50 p-6 italic text-muted">{t.committeeText}</p>
             </Block>

@@ -1,5 +1,6 @@
 import { Chain, ExportMixChart, PriceBars } from "@/components/figures";
 import { Block, LpPage, lpMetadata, Sources, StatBand } from "@/components/lp/shell";
+import { coInvestors } from "@/content/portfolio";
 
 export const generateMetadata = lpMetadata("opportunity");
 
@@ -7,7 +8,7 @@ export default function Opportunity() {
   return (
     <LpPage slug="opportunity" number="02">
       {(_viewer, c) => {
-        const { access, acquirers, chain, chainSource, ecosystem, gap, signals, signalsSource, mirror, talent } = c;
+        const { access, acquirers, chain, chainSource, ecosystem, gap, signals, signalsSource, mirror, talent, israelEngine, physicalAiTheme } = c;
         const t = c.ui.opportunity;
         const src = c.ui.shell.sources;
         return (
@@ -34,6 +35,46 @@ export default function Opportunity() {
           ))}
         </dl>
       </section>
+
+      <Block title={t.alongside} note={t.alongsideNote}>
+        <p className="font-display text-xl leading-relaxed text-heading">
+          {coInvestors.map((n, i) => (
+            <span key={n}>{n}{i < coInvestors.length - 1 && <span className="mx-2 text-gold-deep">·</span>}</span>
+          ))}
+        </p>
+      </Block>
+
+      <Block title={israelEngine.title} note={israelEngine.intro}>
+        <StatBand cols={4} items={israelEngine.stats} />
+        <ul className="mt-6 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-3">
+          {israelEngine.points.map((p) => (
+            <li key={p.title} className="bg-paper p-6">
+              <h3 className="font-display text-lg text-heading">{p.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
+            </li>
+          ))}
+        </ul>
+        <Sources label={src}>{israelEngine.source}</Sources>
+      </Block>
+
+      <Block title={physicalAiTheme.title} note={physicalAiTheme.text}>
+        <div className="overflow-x-auto rounded-xl border border-line bg-paper">
+          <table className="w-full min-w-[40rem] text-left text-sm">
+            <thead className="border-b border-line text-xs uppercase tracking-[0.15em] text-gold-deep">
+              <tr>{physicalAiTheme.head.map((h) => <th key={h} scope="col" className="px-5 py-3 font-medium">{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {physicalAiTheme.rows.map((r) => (
+                <tr key={r.sector} className="border-b border-line/70 last:border-0">
+                  <th scope="row" className="px-5 py-4 font-display text-base font-normal text-heading">{r.sector}</th>
+                  <td className="px-5 py-4 text-muted">{r.how}</td>
+                  <td className="px-5 py-4 font-medium text-accent">{r.companies}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Block>
 
       <Block title={t.argument}>
         <Chain steps={chain} />

@@ -10,6 +10,10 @@ import {
   investorStatuses as investorStatusesEn,
   partnerRecords as partnerRecordsEn,
   portfolioTotals as portfolioTotalsEn,
+  vehicles as vehiclesEn,
+  performanceNotes as performanceNotesEn,
+  paidIn as paidInEn,
+  nextInvestments as nextInvestmentsEn,
 } from "./fund";
 
 export const TBC = "A confirmar";
@@ -33,30 +37,35 @@ export const lpNav = [
 export const snapshot = [
   { label: "Estrategia", value: "Early-stage, transfronteriza", note: "Israel 75% · Argentina 25%" },
   { label: "Etapa", value: "Pre-seed a Serie A", note: "B2B basado en datos" },
-  { label: "Primer ticket", value: "Hasta US$250 mil · US$500 mil", note: "POC · Malbec 1 (follow-on de hasta US$3M)" },
-  { label: "Portafolio", value: "20–30 compañías", note: "Por fondo" },
+  { label: "Primer ticket", value: "US$25–100 mil · US$100–300 mil", note: "POC · Malbec 1 (follow-on de hasta US$1M)" },
+  { label: "Portafolio", value: "15–25 compañías", note: "Por fondo" },
 ];
 
-export const vehicles = [
+export const vehicles: typeof vehiclesEn = [
   {
     key: "poc",
     name: "Malbec POC",
+    subtitle: "Prueba de concepto",
     size: "US$2M",
     status: "Abierto",
     open: true,
     summary: "La prueba de concepto. Un primer portafolio concentrado que muestra la tesis transfronteriza funcionando con compañías reales y coinversores reales.",
-    proves: "Deal flow propio en los dos países, la capacidad de liderar y de coinvertir, y las primeras revalorizaciones.",
+    proves: "Deal flow propio en los dos países, la capacidad de liderar y coinvertir, y las primeras revalorizaciones.",
+    structure: "Un fideicomiso, con IBI Capital como fiduciario, que tiene las inversiones en nombre de los inversores",
+    cheque: "US$25 mil – US$100 mil",
+    companies: "15–25 compañías",
     terms: [
       { label: "Tamaño", value: "US$2M" },
-      { label: "Primer ticket", value: "Hasta US$250 mil" },
-      { label: "Management fee", value: TBC },
+      { label: "Estructura", value: "Fideicomiso; IBI Capital como fiduciario" },
+      { label: "Tickets", value: "US$25 mil – US$100 mil por compañía" },
+      { label: "Comisión de administración", value: "Hasta un 12,5% + IVA, por única vez, por el período del fideicomiso" },
+      { label: "Portafolio", value: "15–25 compañías, Israel y América Latina" },
+      { label: "Etapa", value: "De pre-seed a Serie A" },
       { label: "Carried interest", value: TBC },
       { label: "Compromiso mínimo", value: TBC },
       { label: "Período de inversión", value: TBC },
-      { label: "Plazo del fondo", value: TBC },
       { label: "Llamados de capital", value: TBC },
-      { label: "Costos de constitución", value: TBC },
-      { label: "Calendario de cierre", value: TBC },
+      { label: "Cronograma de cierre", value: TBC },
     ],
   },
   {
@@ -65,21 +74,25 @@ export const vehicles = [
     size: "US$10M",
     status: "Abierto",
     open: true,
-    summary: "El primer fondo institucional: 20–30 compañías desde pre-seed hasta Serie A, con reservas para acompañar a las ganadoras.",
-    proves: "El modelo a escala de fondo, con una estrategia completa de reservas y reportes de nivel institucional.",
+    summary: "El primer fondo institucional: 15–20 compañías desde pre-seed hasta Serie A, con alrededor de la mitad del capital invertible reservado para acompañar a las ganadoras.",
+    proves: "El modelo a escala de fondo, con una estrategia completa de reservas y reportes institucionales.",
+    cheque: "US$100 mil – US$300 mil",
+    followOn: "Hasta US$1M por compañía, nunca más del 10% del fondo en una sola compañía",
+    companies: "15–20 compañías",
     terms: [
       { label: "Tamaño objetivo", value: "US$10M" },
+      { label: "Portafolio", value: "15–20 compañías" },
+      { label: "Primer ticket", value: "US$100 mil – US$300 mil" },
+      { label: "Follow-on", value: "Hasta US$1M por compañía (máx. 10% del fondo)" },
+      { label: "Reservas", value: "Alrededor del 55% del capital invertible" },
       { label: "Primer cierre", value: TBC },
-      { label: "Primer ticket", value: "Hasta US$500 mil" },
-      { label: "Follow-on", value: "Hasta US$3M por compañía" },
-      { label: "Management fee", value: TBC },
+      { label: "Comisión de administración", value: TBC },
       { label: "Carried interest", value: TBC },
       { label: "Compromiso mínimo", value: TBC },
       { label: "Período de inversión", value: TBC },
       { label: "Plazo del fondo", value: TBC },
       { label: "Llamados de capital", value: TBC },
       { label: "Costos de constitución", value: TBC },
-      { label: "Calendario de cierre", value: TBC },
     ],
   },
   {
@@ -88,9 +101,22 @@ export const vehicles = [
     size: "US$25M",
     status: "Próximo",
     open: false,
-    summary: "El fondo sucesor, que extiende el corredor a toda América Latina con tickets más grandes y reservas más profundas.",
+    summary: "El fondo sucesor: primeros tickets más grandes y reservas más profundas para liderar las rondas de follow-on de las mejores compañías del portafolio.",
     proves: "Malbec como el puente permanente entre Israel y América Latina.",
+    cheque: "Hasta US$500 mil",
+    followOn: "Hasta US$2,5M por compañía (máx. 10% del fondo)",
+    companies: "20–25 compañías",
     terms: [{ label: "Tamaño objetivo", value: "US$25M" }],
+  },
+  {
+    key: "malbec-3",
+    name: "Malbec 3",
+    size: "US$50M",
+    status: "Futuro",
+    open: false,
+    summary: "El fondo insignia a escala institucional, que extiende el corredor a toda América Latina.",
+    proves: "Una franquicia transfronteriza replicable, lista para limited partners institucionales.",
+    terms: [{ label: "Tamaño objetivo", value: "US$50M" }],
   },
 ];
 
@@ -136,11 +162,11 @@ export const process = [
 ];
 
 export const construction = [
-  { label: "Compañías por fondo", value: "20–30" },
+  { label: "Compañías por fondo", value: "POC 15–25 · Malbec 1 15–20" },
   { label: "Distribución geográfica", value: "75% Israel · 25% Argentina" },
-  { label: "Primer ticket", value: "POC hasta US$250 mil · Malbec 1 hasta US$500 mil" },
-  { label: "Follow-on", value: "Hasta US$3M por compañía (Malbec 1)" },
-  { label: "Reservas", value: TBC },
+  { label: "Primer ticket", value: "POC US$25–100 mil · Malbec 1 US$100–300 mil" },
+  { label: "Follow-on", value: "Malbec 1: hasta US$1M por compañía (máx. 10% del fondo)" },
+  { label: "Reservas", value: "Malbec 1: alrededor del 55% del capital invertible" },
   { label: "Enfoque", value: "Coinvertir con fondos reconocidos; liderar cuando importa" },
 ];
 
@@ -158,16 +184,16 @@ export const lpPortfolio: {
 ];
 
 /** Next investments, from the Malbec Manager app (status "pipeline"), 4 Dec 2026. */
-export const nextInvestments = [
-  { name: "Propin", sector: "Geotecnología", stage: "Pre-seed" },
-  { name: "BiggerPicture.AI", sector: "SaaS", stage: "Seed" },
-  { name: "Sigma", sector: "Fintech", stage: "Pre-seed" },
-  { name: "AgriPass", sector: "", stage: "" },
+export const nextInvestments: typeof nextInvestmentsEn = [
+  { name: "Propin", sector: "Geo-tech", stage: "Pre-seed", entry: "US$6M" },
+  { name: "BiggerPicture.AI", sector: "SaaS", stage: "Seed", entry: "US$4M" },
+  { name: "Sigma", sector: "Fintech", stage: "Pre-seed", entry: TBC },
+  { name: "AgriPass", sector: "", stage: "", entry: TBC },
 ];
 
 export const pipeline = [
-  "Satellites on Fire", "Drift Sense", "Biomakers", "Propello", "Better.Charge",
-  "Chatty", "Teamcubation", "Kabuta", "Cydome Security", "ProScout",
+  "Satellites on Fire", "Biomakers", "Propello",
+  "Teamcubation", "Cydome Security", "ProScout",
 ];
 
 /* ---------- Fund records: same numbers as ./fund.ts, Spanish labels. ---------- */
@@ -248,8 +274,9 @@ export const investorBase = {
 };
 
 export const faq = [
-  { q: "¿A qué me puedo comprometer hoy?", a: "Hay dos vehículos abiertos: Malbec POC, de US$2M, y el fondo Malbec 1, de US$10M. Después viene Malbec 2, un fondo de US$25M. Podés indicar tu interés en uno o en los dos más abajo; la indicación no es vinculante." },
-  { q: "¿Cómo se mantienen las inversiones antes del cierre del fondo?", a: "Las inversiones realizadas durante el período de warehousing las mantiene un fiduciario, IBI Capital, en nombre de los inversores." },
+  { q: "¿A qué me puedo comprometer hoy?", a: "Hay dos vehículos abiertos: Malbec POC, de US$2M, y el fondo Malbec 1, de US$10M. Después vienen Malbec 2 (US$25M) y Malbec 3 (US$50M). Podés indicar tu interés en uno o en los dos vehículos abiertos más abajo; la indicación no es vinculante." },
+  { q: "¿Cómo está estructurado el POC?", a: "El POC es un fideicomiso. IBI Capital, como fiduciario, tiene las inversiones en nombre de los inversores." },
+  { q: "¿Por qué invertir con un administrador nuevo, emergente?", a: "Un administrador emergente es lo bastante chico para entrar temprano con tickets que importan, tener una participación relevante desde la entrada y darle a cada limited partner acceso directo a los socios. La preocupación habitual es la falta de un track record a nivel de fondo. La nuestra la encaramos de frente: el POC ya tiene siete compañías, cinco revalorizadas y ninguna dada de baja; los socios suman treinta y cinco años de experiencia en operaciones de venture capital; las inversiones están en manos de un fiduciario independiente, IBI Capital; coinvertimos junto a fondos establecidos como Techstars, Gravity Climate, Alaya Capital y Elah Fund; y en este sitio ves todo lo que vemos nosotros. Como todo fondo early-stage, sigue siendo una inversión de alto riesgo." },
   { q: "¿Cómo distribuyen el capital entre los dos países?", a: "Alrededor del 75% en compañías israelíes y el 25% en compañías argentinas. Muchas están en los dos lados: compañías israelíes con equipos o mercados argentinos, y al revés." },
   { q: "¿Lideran rondas?", a: "Coinvertimos con fondos reconocidos y lideramos cuando nuestra participación marca la diferencia, como hicimos en la ronda puente de Dtect Vision." },
   { q: "¿Qué reportes voy a recibir?", a: "Actualizaciones escritas periódicas en este sitio y acceso directo a los socios. El calendario de reportes se va a fijar en los documentos del fondo." },
@@ -289,10 +316,10 @@ export const execSummary = [
 
 export const glance = [
   { value: "US$2M", label: "Malbec POC", note: "Abierto" },
-  { value: "US$10M", label: "Malbec 1", note: "Objetivo · abierto · después Malbec 2, US$25M" },
+  { value: "US$10M", label: "Malbec 1", note: "Objetivo · abierto · después Malbec 2 (US$25M) y 3 (US$50M)" },
   { value: "Pre-seed → A", label: "Etapa", note: "B2B basado en datos" },
-  { value: "20–30", label: "Compañías por fondo", note: "75% Israel · 25% Argentina" },
-  { value: "US$250 mil · US$500 mil", label: "Primer ticket, hasta", note: "POC · Malbec 1" },
+  { value: "15–25", label: "Compañías por fondo", note: "75% Israel · 25% Argentina" },
+  { value: "US$25–300 mil", label: "Primeros tickets", note: "POC US$25–100 mil · Malbec 1 US$100–300 mil" },
   { value: "7", label: "Inversiones hasta hoy", note: "Más de 250 startups evaluadas" },
 ];
 
@@ -371,6 +398,36 @@ export const access = {
     { value: "11", label: "fondos coinversores" },
     { value: "800+ · ~20", label: "fondos que compiten, Israel · Argentina" },
   ],
+};
+
+export const israelEngine = {
+  title: "Israel: el motor del deep tech",
+  intro: "Israel es uno de los ecosistemas tecnológicos más densos del mundo, y el más fuerte justo en las tecnologías sobre las que funciona la IA física: visión por computadora, sensores, robótica, autonomía y ciberseguridad.",
+  stats: [
+    { value: "US$15.600M", label: "invertidos en startups israelíes en 2025" },
+    { value: "800+", label: "fondos y entidades de inversión activas" },
+    { value: "13,76", label: "unicornios por millón de habitantes" },
+    { value: "US$85.000M", label: "de exportaciones de alta tecnología por año, el 58% del total" },
+  ],
+  points: [
+    { title: "Formados en I+D de defensa", text: "Unidades tecnológicas de élite como 8200, 81 y Talpiot, y la industria de defensa, forman ingenieros en sensores, visión, autonomía y sistemas seguros, que después pasan a las startups." },
+    { title: "Probado en IA física", text: "Mobileye, la compañía de asistencia a la conducción creada en Jerusalén, fue adquirida por Intel en 2017 por US$15.300 millones. Hoy los equipos israelíes construyen drones, robótica, agricultura de precisión y tecnología del agua." },
+    { title: "Hecho para convertir investigación en compañías", text: "Universidades y sus oficinas de transferencia tecnológica, la Autoridad de Innovación de Israel y más de 800 fondos, con corporaciones globales que tienen centros de I+D en el país." },
+  ],
+  source: "Autoridad de Innovación de Israel; análisis de Malbec Ventures.",
+};
+
+export const physicalAiTheme = {
+  title: "Un tema que atraviesa todos los sectores: la IA física",
+  text: "No elegimos sectores para después buscar tecnología. Apostamos a un cambio que los atraviesa a todos: la IA que sale de la pantalla y se pone a trabajar en la economía física. Israel construye la percepción y la autonomía; los campos, la energía, la minería, las flotas y los hospitales de América Latina son donde se pone a prueba y encuentra a sus clientes.",
+  rows: [
+    { sector: "Agro y alimentos", how: "Robots, sensores y visión en campos, frutales y rodeos", companies: "BloomX · Nandi" },
+    { sector: "Energía y clima", how: "IA que ubica, monitorea y opera infraestructura física", companies: "REplace" },
+    { sector: "Movilidad y náutica", how: "Visión y radar para que embarcaciones y máquinas vean y esquiven", companies: "WATCHIT" },
+    { sector: "Seguridad y confianza", how: "La capa que necesita la IA física: proteger a personas y sistemas del engaño y los ataques hechos por máquinas", companies: "Dtect Vision · ZULA" },
+    { sector: "Salud", how: "Atención conectada que acompaña al paciente más allá del hospital", companies: "Motivia" },
+  ],
+  head: ["Sector", "Dónde aparece la IA física", "Nuestras compañías"],
 };
 
 export const contrast = {
@@ -474,10 +531,25 @@ export const scoreboard = [
   { value: "7", label: "inversiones", note: "de más de 250 startups evaluadas" },
   { value: money(invested), label: "capital invertido" },
   { value: money(fairValue), label: "valor razonable de las participaciones", note: `al ${recordsAsOf}` },
-  { value: `${dec(moic, 2)}x`, label: "múltiplo bruto sobre el capital invertido", note: "no realizado, no auditado" },
+  { value: `${dec(moic, 2)}x`, label: "MOIC bruto", note: "valor razonable ÷ capital invertido en compañías" },
+  { value: `${dec(portfolioTotals.tvpi, 2)}x`, label: "TVPI", note: "valor razonable ÷ capital aportado por los inversores; preliminar" },
+  { value: `${dec(portfolioTotals.irr * 100, 1)}%`, label: "TIR bruta desde el inicio", note: "período corto: ver las notas más abajo" },
   { value: `${portfolioTotals.upRounds} de 7`, label: "revalorizadas desde la entrada", note: `las otras ${portfolioTotals.atEntry}, invertidas en oct 2026, se mantienen al costo` },
   { value: "0", label: "write-offs" },
 ];
+
+export const performanceNotes: typeof performanceNotesEn = {
+  title: "Sobre estas cifras",
+  items: [
+    { lead: "Valuaciones, no ventas.", text: "Las últimas valuaciones son las registradas para cada compañía en los registros del fondo, en general el precio de su ronda de financiamiento más reciente. Las compañías sin una ronda nueva desde nuestra inversión se mantienen al costo. No son tasaciones independientes." },
+    { lead: "No realizadas.", text: "No se vendió ninguna inversión ni se distribuyó ningún resultado (DPI 0,00x). Los valores podrían no realizarse nunca, y cualquier compañía puede perder todo su valor." },
+    { lead: "No auditadas y brutas.", text: "Las cifras no fueron auditadas ni revisadas por un tercero independiente, y son antes de comisiones de administración, carried interest, impuestos y gastos, que reducen lo que reciben los inversores." },
+    { lead: "El TVPI es preliminar.", text: `Valor razonable de las participaciones dividido por los ${money(paidInEn)} aportados por los inversores, sin incluir el efectivo disponible ni las comisiones devengadas. A confirmar con los estados contables del fideicomiso.` },
+    { lead: "TIR en un período corto.", text: `La mayor parte del capital lleva invertido menos de un año (alrededor de ${portfolioTotals.avgMonths} meses en promedio). Las rentabilidades anualizadas en períodos cortos no son significativas y pueden cambiar mucho con una sola ronda nueva.` },
+    { lead: "Chico y temprano.", text: "Siete compañías son un portafolio chico y concentrado. Los resultados pasados no garantizan resultados futuros." },
+  ],
+};
+
 
 export const quotes = {
   lp: { text: TBC, who: "Un limited partner actual", pending: true },

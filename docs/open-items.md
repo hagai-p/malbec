@@ -44,6 +44,18 @@ Sources for content: "ARG VC Ecosystem as an Export Story" (ASHRA, 18.8.26) and 
 - Portfolio (LP): WATCHIT shown as a "possible bridge" (sells in the EU and US; Malbec helping it into Latin America). Approve the wording; the public site still lists it under "Israeli deep tech, for Latin American customers" (public-site session). AgriPass added to Next investments without sector or stage: add it to Malbec Manager or send the details.
 - For LPs page still says 12+ investors, > $1M committed, and countries incl. Uruguay and Mexico. Malbec Manager shows 23 investors, $541.6K committed ($471.6K paid in, $560K soft), in Israel, US, Argentina, Panama, UK and Portugal. Not changed: confirm which to show.
 
+## LP content revision (6 Dec 2026)
+
+- Path: four stages, POC $2M → Malbec 1 $10M → Malbec 2 $25M → Malbec 3 $50M (Malbec 3 added as "Future"; confirm). POC marked as a trust with IBI Capital as trustee.
+- PROPOSED portfolio construction, to confirm (the old "follow-on up to $3M" did not fit a $10M fund):
+  - POC: tickets $25K–$100K, 15–25 companies; management fee up to a one-time 12.5% + VAT for the trust period.
+  - Malbec 1: 15–20 companies, first ticket $100K–$300K, about 55% of investable capital in reserve, follow-on up to $1M per company, max 10% of the fund in one company (assumes ~80% of the fund investable after fees and expenses).
+  - Malbec 2: 20–25 companies, first ticket up to $500K, follow-on up to $2.5M (max 10%).
+- Track record now shows gross MOIC 1.56x, TVPI 1.52x (fair value ÷ $471.6K paid in; preliminary, excludes cash and accrued fees) and gross IRR 91.6% since inception, with a notes box. Most capital has been invested for under a year (about 8 months on average): consider whether to keep the IRR before 12 months, and add net figures once fees are known. Approve the notes wording.
+- Opportunity: new "Israel: the deep-tech engine" and "One theme across every sector: physical AI" (Dtect Vision/ZULA framed as "security & trust", Motivia as "health"; confirm). "Who we invest alongside" moved here; partners' records moved to Team.
+- Portfolio: WATCHIT back with Dtect Vision and BloomX (bridge note kept on its card). Next investments show entry valuations: Propin $6M, BiggerPicture.AI $4M (Malbec Manager); Sigma and AgriPass to confirm. Removed from pipeline: Drift Sense, Better.Charge, Chatty, Kabuta.
+- FAQ: new "How is the POC held?" and "Why invest with a first-time, emerging manager?" (approve wording).
+
 ## LP site in Spanish (4 Dec 2026)
 
 - Review the Argentine Spanish of the fund materials (`content/lp/fund.es.ts`, `content/lp/ui.ts`), in particular:
