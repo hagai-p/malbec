@@ -10,6 +10,7 @@ import {
   investorStatuses as investorStatusesEn,
   partnerRecords as partnerRecordsEn,
   portfolioTotals as portfolioTotalsEn,
+  termsTable as termsTableEn,
   vehicles as vehiclesEn,
   welcomeStats as welcomeStatsEn,
   performanceNotes as performanceNotesEn,
@@ -38,8 +39,8 @@ export const lpNav = [
 export const snapshot = [
   { label: "Estrategia", value: "Early-stage, transfronteriza", note: "Israel 75% · América Latina 25%" },
   { label: "Etapa", value: "Pre-seed a Serie A", note: "B2B basado en datos" },
-  { label: "Primer ticket", value: "US$25–100 mil · US$100–300 mil", note: "POC · Malbec 1 (follow-on de hasta US$1M)" },
-  { label: "Portafolio", value: "15–25 compañías", note: "Por fondo" },
+  { label: "Primer ticket", value: "US$50–150 mil · US$100–350 mil", note: "POC · Malbec 1 (follow-on de hasta US$1M)" },
+  { label: "Portafolio", value: "10–15 · 20–25 compañías", note: "POC · Malbec 1" },
 ];
 
 export const vehicles: typeof vehiclesEn = [
@@ -53,22 +54,9 @@ export const vehicles: typeof vehiclesEn = [
     summary: "La prueba de concepto. Un primer portafolio concentrado que muestra la tesis transfronteriza funcionando con compañías reales y coinversores reales.",
     proves: "Deal flow propio en los dos países, la capacidad de liderar y coinvertir, y las primeras revalorizaciones.",
     structure: "Un fideicomiso, con IBI Capital como fiduciario, que tiene las inversiones en nombre de los inversores",
-    cheque: "US$25 mil – US$100 mil",
-    companies: "15–25 compañías",
-    terms: [
-      { label: "Tamaño", value: "US$2M" },
-      { label: "Estructura", value: "Fideicomiso; IBI Capital como fiduciario" },
-      { label: "Tickets", value: "US$25 mil – US$100 mil por compañía" },
-      { label: "Portafolio", value: "15–25 compañías, Israel y América Latina" },
-      { label: "Etapa", value: "De pre-seed a Serie A" },
-      { label: "Comisión", value: "Hasta un 12,5% + IVA, por única vez" },
-      { label: "Qué cubre la comisión", value: "Estructuración legal, due diligence, transacciones, gastos del fiduciario y de administración" },
-      { label: "Carried interest", value: "20%, después de un retorno preferido del 8% anual" },
-      { label: "Compromiso mínimo", value: "US$50 mil" },
-      { label: "Pago", value: "Se integra en su totalidad al suscribir" },
-      { label: "Traspaso", value: "Pasa a Malbec 1 sin costo adicional para los inversores" },
-      { label: "Estado", value: "Abierto hoy" },
-    ],
+    cheque: "US$50 mil – US$150 mil",
+    followOn: "Sin reserva para follow-on; depende de los fondos disponibles",
+    companies: "10–15 compañías",
   },
   {
     key: "malbec-1",
@@ -76,26 +64,12 @@ export const vehicles: typeof vehiclesEn = [
     size: "US$10M",
     status: "Abierto",
     open: true,
-    summary: "El primer fondo institucional: 15–20 compañías desde pre-seed hasta Serie A, con alrededor de la mitad del capital invertible reservado para acompañar a las ganadoras.",
+    summary: "El primer fondo institucional: 20–25 compañías desde pre-seed hasta Serie A, con alrededor de un tercio del capital invertible reservado para acompañar a las ganadoras.",
     proves: "El modelo a escala de fondo, con una estrategia completa de reservas y reportes institucionales.",
-    cheque: "US$100 mil – US$300 mil",
+    structure: "Una limited partnership, con general partner y sociedad administradora israelíes",
+    cheque: "US$100 mil – US$350 mil",
     followOn: "Hasta US$1M por compañía, nunca más del 10% del fondo en una sola compañía",
-    companies: "15–20 compañías",
-    terms: [
-      { label: "Tamaño objetivo", value: "US$10M" },
-      { label: "Portafolio", value: "15–20 compañías" },
-      { label: "Primer ticket", value: "US$100 mil – US$300 mil" },
-      { label: "Follow-on", value: "Hasta US$1M por compañía (máx. 10% del fondo)" },
-      { label: "Reservas", value: "Alrededor del 55% del capital invertible" },
-      { label: "Comisión de administración", value: "2% anual" },
-      { label: "Carried interest", value: "20%, después de un retorno preferido del 8% anual" },
-      { label: "Compromiso del GP", value: "2% o más de los compromisos" },
-      { label: "Compromiso mínimo", value: "US$200 mil" },
-      { label: "Plazo del fondo", value: "6 años, más dos prórrogas de un año" },
-      { label: "Período de inversión", value: "3 años" },
-      { label: "Llamados de capital", value: "Según se necesite" },
-      { label: "Primer cierre", value: "2027" },
-    ],
+    companies: "20–25 compañías",
   },
   {
     key: "malbec-2",
@@ -108,7 +82,6 @@ export const vehicles: typeof vehiclesEn = [
     cheque: "Hasta US$500 mil",
     followOn: "Hasta US$2,5M por compañía (máx. 10% del fondo)",
     companies: "20–25 compañías",
-    terms: [{ label: "Tamaño objetivo", value: "US$25M" }],
   },
   {
     key: "malbec-3",
@@ -118,8 +91,27 @@ export const vehicles: typeof vehiclesEn = [
     open: false,
     summary: "El fondo insignia a escala institucional, que extiende el corredor a toda América Latina.",
     proves: "Una franquicia transfronteriza replicable, lista para limited partners institucionales.",
-    terms: [{ label: "Tamaño objetivo", value: "US$50M" }],
   },
+];
+
+/** Página de Términos: una fila por criterio, igual que `termsTable` en fund.ts. */
+export const termsTable: typeof termsTableEn = [
+  { label: "Tamaño", poc: "US$2M", m1: "US$10M objetivo" },
+  { label: "Estructura", poc: "Fideicomiso; IBI Capital como fiduciario", m1: "Limited partnership; GP y sociedad administradora israelíes" },
+  { label: "Estado", poc: "Abierto hoy", m1: "Primer cierre en 2027" },
+  { label: "Etapa", poc: "De pre-seed a Serie A", m1: "De pre-seed a Serie A" },
+  { label: "Portafolio", poc: "10–15 compañías", m1: "20–25 compañías" },
+  { label: "Primer ticket", poc: "US$50 mil – US$150 mil por compañía", m1: "US$100 mil – US$350 mil por compañía" },
+  { label: "Follow-on", poc: "Sin reserva para follow-on", pocNote: "Depende de los fondos disponibles", m1: "Hasta US$1M por compañía", m1Note: "Como máximo el 10% del fondo en una compañía" },
+  { label: "Reservas", poc: "Ninguna", m1: "Alrededor del 35% del capital invertible" },
+  { label: "Comisiones", poc: "Hasta un 12,5% + IVA, por única vez", pocNote: "Cubre estructuración legal, due diligence, transacciones, gastos del fiduciario y de administración", m1: "2% anual" },
+  { label: "Carried interest", poc: "20%, después de un retorno preferido del 8% anual", m1: "20%, después de un retorno preferido del 8% anual" },
+  { label: "Compromiso del GP", poc: "1% o más", m1: "1% o más" },
+  { label: "Compromiso mínimo", poc: "US$50 mil", m1: "US$200 mil" },
+  { label: "Pago", poc: "En su totalidad al suscribir", m1: "Llamados de capital según se necesite" },
+  { label: "Plazo", poc: "Hasta el traspaso a Malbec 1", m1: "6 años, más dos prórrogas de un año" },
+  { label: "Período de inversión", poc: "1 año", m1: "2 años" },
+  { label: "Traspaso", poc: "Pasa a Malbec 1 sin costo adicional para los inversores", m1: "Recibe el portafolio del POC" },
 ];
 
 export const termsNotes = {
@@ -169,11 +161,11 @@ export const process = [
 ];
 
 export const construction = [
-  { label: "Compañías por fondo", value: "POC 15–25 · Malbec 1 15–20" },
+  { label: "Compañías por fondo", value: "POC 10–15 · Malbec 1 20–25" },
   { label: "Distribución geográfica", value: "75% Israel · 25% América Latina", note: "Israel: valuaciones más altas e incentivos fiscales. América Latina: capital local escaso, así que nuestro ticket pesa más" },
-  { label: "Primer ticket", value: "POC US$25–100 mil · Malbec 1 US$100–300 mil" },
-  { label: "Follow-on", value: "Malbec 1: hasta US$1M por compañía (máx. 10% del fondo)" },
-  { label: "Reservas", value: "Malbec 1: alrededor del 55% del capital invertible" },
+  { label: "Primer ticket", value: "POC US$50–150 mil · Malbec 1 US$100–350 mil" },
+  { label: "Follow-on", value: "Malbec 1: hasta US$1M por compañía (máx. 10% del fondo) · POC: sin reserva" },
+  { label: "Reservas", value: "Malbec 1: alrededor del 35% del capital invertible" },
   { label: "Enfoque", value: "Coinvertir con fondos reconocidos; liderar cuando importa" },
 ];
 
@@ -333,8 +325,8 @@ export const glance = [
   { value: "US$2M", label: "Malbec POC", note: "Abierto" },
   { value: "US$10M", label: "Malbec 1", note: "Objetivo · abierto · después Malbec 2 (US$25M) y 3 (US$50M)" },
   { value: "Pre-seed → A", label: "Etapa", note: "B2B basado en datos" },
-  { value: "15–25", label: "Compañías por fondo", note: "75% Israel · 25% América Latina" },
-  { value: "US$25–300 mil", label: "Primeros tickets", note: "POC US$25–100 mil · Malbec 1 US$100–300 mil" },
+  { value: "10–25", label: "Compañías por fondo", note: "POC 10–15 · Malbec 1 20–25" },
+  { value: "US$50–350 mil", label: "Primeros tickets", note: "POC US$50–150 mil · Malbec 1 US$100–350 mil" },
   { value: "7", label: "Inversiones hasta hoy", note: "Más de 250 startups evaluadas" },
 ];
 

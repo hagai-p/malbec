@@ -89,9 +89,9 @@ export const annexVc = {
     intro: "Experienced venture investors do not try to avoid failure. They build a structure in which failures are affordable and winners are owned in size. These are the tools, and how Malbec Ventures applies them.",
     head: ["Tool", "How it works", "At Malbec Ventures"],
     rows: [
-      ["Diversification", "Enough companies to give the power law room to work, across sectors, stages and vintages", "15–25 companies in the POC and 15–20 in Malbec 1, across two ecosystems and several sectors"],
+      ["Diversification", "Enough companies to give the power law room to work, across sectors, stages and vintages", "10–15 companies in the POC and 20–25 in Malbec 1, across two ecosystems and several sectors"],
       ["Selectivity", "Seeing many companies and investing in very few", "250+ startups reviewed to build a portfolio of 7"],
-      ["Small first cheques, reserved follow-ons", "Start small, then put more capital behind the companies that prove themselves", "About 55% of Malbec 1's investable capital reserved for follow-on investments"],
+      ["Small first cheques, reserved follow-ons", "Start small, then put more capital behind the companies that prove themselves", "About 35% of Malbec 1's investable capital reserved for follow-on investments"],
       ["Entry price", "The lower the valuation at entry, the more room for the multiple", "Early-stage entry in Israel and in Argentina, where seed valuations are well below US levels"],
       ["Co-investors", "Investing alongside established funds adds diligence, capital and credibility", "Portfolio companies are co-invested with recognised Israeli and Latin American funds"],
       ["Hands-on support", "Introductions, hiring, follow-on fundraising, board work", "Partners on the ground in both ecosystems, with a network across government, academia, industry and defence-technology alumni"],

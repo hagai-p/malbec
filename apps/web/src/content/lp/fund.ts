@@ -25,18 +25,17 @@ export const lpNav = [
 export const snapshot = [
   { label: "Strategy", value: "Early-stage, cross-border", note: "Israel 75% · Latin America 25%" },
   { label: "Stage", value: "Pre-seed to Series A", note: "Data-driven B2B" },
-  { label: "First ticket", value: "$25K–$100K · $100K–$300K", note: "POC · Malbec 1 (follow-on up to $1M)" },
-  { label: "Portfolio", value: "15–25 companies", note: "Per fund" },
+  { label: "First ticket", value: "$50K–$150K · $100K–$350K", note: "POC · Malbec 1 (follow-on up to $1M)" },
+  { label: "Portfolio", value: "10–15 · 20–25 companies", note: "POC · Malbec 1" },
 ];
 
 /**
- * The path. Fund sizes set by Hagai (Dec 2026); portfolio construction for Malbec 1 and 2 PROPOSED on
- * 6 Dec 2026 so the follow-on math adds up (see docs/open-items.md).
+ * The path. Fund sizes set by Hagai (Dec 2026); POC and Malbec 1 construction confirmed by Hagai on
+ * 6 Dec 2026 (see `termsTable`). Malbec 2 figures are still a proposal (see docs/open-items.md).
  */
 export const vehicles: {
   key: string; name: string; subtitle?: string; size: string; status: string; open: boolean;
   summary: string; proves: string; structure?: string; cheque?: string; followOn?: string; companies?: string;
-  terms: { label: string; value: string }[];
 }[] = [
   {
     key: "poc",
@@ -48,22 +47,9 @@ export const vehicles: {
     summary: "The proof of concept. A concentrated first portfolio that shows the cross-border thesis working with real companies and real co-investors.",
     proves: "Proprietary deal flow in both countries, the ability to lead and co-invest, and early mark-ups.",
     structure: "A trust, with IBI Capital as trustee holding the investments on behalf of the investors",
-    cheque: "$25K–$100K",
-    companies: "15–25 companies",
-    terms: [
-      { label: "Size", value: "$2M" },
-      { label: "Structure", value: "Trust; IBI Capital as trustee" },
-      { label: "Tickets", value: "$25K–$100K per company" },
-      { label: "Portfolio", value: "15–25 companies, Israel and Latin America" },
-      { label: "Stage", value: "Pre-seed to Series A" },
-      { label: "Fee", value: "Up to a one-time 12.5% + VAT" },
-      { label: "What the fee covers", value: "Legal structuring, diligence, transactions, trustee and management expenses" },
-      { label: "Carried interest", value: "20%, after an 8% a year preferred return" },
-      { label: "Minimum commitment", value: "$50K" },
-      { label: "Payment", value: "Paid in full on subscription" },
-      { label: "Roll-over", value: "Rolls into Malbec 1 at no additional cost to investors" },
-      { label: "Status", value: "Open now" },
-    ],
+    cheque: "$50K–$150K",
+    followOn: "No follow-on reserve; depends on available funds",
+    companies: "10–15 companies",
   },
   {
     key: "malbec-1",
@@ -71,26 +57,12 @@ export const vehicles: {
     size: "$10M",
     status: "Open",
     open: true,
-    summary: "The first institutional fund: 15–20 companies from pre-seed to Series A, with about half of the investable capital reserved to follow the winners.",
+    summary: "The first institutional fund: 20–25 companies from pre-seed to Series A, with about a third of the investable capital reserved to follow the winners.",
     proves: "The model at fund scale, with a full reserve strategy and institutional reporting.",
-    cheque: "$100K–$300K",
+    structure: "A limited partnership, with an Israeli general partner and management company",
+    cheque: "$100K–$350K",
     followOn: "Up to $1M per company, no more than 10% of the fund in any one company",
-    companies: "15–20 companies",
-    terms: [
-      { label: "Target size", value: "$10M" },
-      { label: "Portfolio", value: "15–20 companies" },
-      { label: "First ticket", value: "$100K–$300K" },
-      { label: "Follow-on", value: "Up to $1M per company (max 10% of the fund)" },
-      { label: "Reserves", value: "About 55% of investable capital" },
-      { label: "Management fee", value: "2% a year" },
-      { label: "Carried interest", value: "20%, after an 8% a year preferred return" },
-      { label: "GP commitment", value: "2% or more of commitments" },
-      { label: "Minimum commitment", value: "$200K" },
-      { label: "Fund term", value: "6 years, plus two one-year extensions" },
-      { label: "Investment period", value: "3 years" },
-      { label: "Drawdowns", value: "Called as needed" },
-      { label: "First closing", value: "2027" },
-    ],
+    companies: "20–25 companies",
   },
   {
     key: "malbec-2",
@@ -103,7 +75,6 @@ export const vehicles: {
     cheque: "Up to $500K",
     followOn: "Up to $2.5M per company (max 10% of the fund)",
     companies: "20–25 companies",
-    terms: [{ label: "Target size", value: "$25M" }],
   },
   {
     key: "malbec-3",
@@ -113,8 +84,30 @@ export const vehicles: {
     open: false,
     summary: "The flagship fund at institutional scale, extending the corridor across Latin America.",
     proves: "A repeatable cross-border franchise, ready for institutional limited partners.",
-    terms: [{ label: "Target size", value: "$50M" }],
   },
+];
+
+/**
+ * Terms page: one row per criterion, Malbec POC and Malbec 1 side by side.
+ * Values confirmed by Hagai, 6 Dec 2026. Keep the Spanish table (fund.es.ts) row for row.
+ */
+export const termsTable: { label: string; poc: string; m1: string; pocNote?: string; m1Note?: string }[] = [
+  { label: "Size", poc: "$2M", m1: "$10M target" },
+  { label: "Structure", poc: "Trust; IBI Capital as trustee", m1: "Limited partnership; Israeli GP and management company" },
+  { label: "Status", poc: "Open now", m1: "First closing in 2027" },
+  { label: "Stage", poc: "Pre-seed to Series A", m1: "Pre-seed to Series A" },
+  { label: "Portfolio", poc: "10–15 companies", m1: "20–25 companies" },
+  { label: "First ticket", poc: "$50K–$150K per company", m1: "$100K–$350K per company" },
+  { label: "Follow-on", poc: "No follow-on reserve", pocNote: "Depends on available funds", m1: "Up to $1M per company", m1Note: "At most 10% of the fund in one company" },
+  { label: "Reserves", poc: "None", m1: "About 35% of investable capital" },
+  { label: "Fees", poc: "Up to a one-time 12.5% + VAT", pocNote: "Covers legal structuring, diligence, transactions, trustee and management expenses", m1: "2% a year" },
+  { label: "Carried interest", poc: "20%, after an 8% a year preferred return", m1: "20%, after an 8% a year preferred return" },
+  { label: "GP commitment", poc: "1% or more", m1: "1% or more" },
+  { label: "Minimum commitment", poc: "$50K", m1: "$200K" },
+  { label: "Payment", poc: "In full on subscription", m1: "Called as needed" },
+  { label: "Term", poc: "Until the roll-over into Malbec 1", m1: "6 years, plus two one-year extensions" },
+  { label: "Investment period", poc: "1 year", m1: "2 years" },
+  { label: "Roll-over", poc: "Rolls into Malbec 1 at no additional cost to investors", m1: "Receives the POC portfolio" },
 ];
 
 /** Terms page, under the two vehicles. */
@@ -165,11 +158,11 @@ export const process = [
 ];
 
 export const construction = [
-  { label: "Companies per fund", value: "POC 15–25 · Malbec 1 15–20" },
+  { label: "Companies per fund", value: "POC 10–15 · Malbec 1 20–25" },
   { label: "Geographic split", value: "75% Israel · 25% Latin America", note: "Israel: higher valuations and tax incentives. Latin America: scarce local capital, so our cheque matters more" },
-  { label: "First ticket", value: "POC $25K–$100K · Malbec 1 $100K–$300K" },
-  { label: "Follow-on", value: "Malbec 1: up to $1M per company (max 10% of the fund)" },
-  { label: "Reserves", value: "Malbec 1: about 55% of investable capital" },
+  { label: "First ticket", value: "POC $50K–$150K · Malbec 1 $100K–$350K" },
+  { label: "Follow-on", value: "Malbec 1: up to $1M per company (max 10% of the fund) · POC: no reserve" },
+  { label: "Reserves", value: "Malbec 1: about 35% of investable capital" },
   { label: "Approach", value: "Co-invest with reputable funds; lead when it matters" },
 ];
 
@@ -325,8 +318,8 @@ export const glance = [
   { value: "$2M", label: "Malbec POC", note: "Open" },
   { value: "$10M", label: "Malbec 1", note: "Target · open · then Malbec 2 ($25M) and 3 ($50M)" },
   { value: "Pre-seed → A", label: "Stage", note: "Data-driven B2B" },
-  { value: "15–25", label: "Companies per fund", note: "75% Israel · 25% Latin America" },
-  { value: "$25K–$300K", label: "First tickets", note: "POC $25K–$100K · Malbec 1 $100K–$300K" },
+  { value: "10–25", label: "Companies per fund", note: "POC 10–15 · Malbec 1 20–25" },
+  { value: "$50K–$350K", label: "First tickets", note: "POC $50K–$150K · Malbec 1 $100K–$350K" },
   { value: "7", label: "Investments so far", note: "250+ startups evaluated" },
 ];
 

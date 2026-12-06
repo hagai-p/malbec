@@ -83,9 +83,11 @@ Built from "Malbec Ventures - LP Website Annex Content Pack - DEC 2026" (`conten
 ## LP content revision (6 Dec 2026)
 
 - Path: four stages, POC $2M → Malbec 1 $10M → Malbec 2 $25M → Malbec 3 $50M (Malbec 3 added as "Future"; confirm). POC marked as a trust with IBI Capital as trustee.
-- PROPOSED portfolio construction, to confirm (the old "follow-on up to $3M" did not fit a $10M fund):
-  - POC: tickets $25K–$100K, 15–25 companies; management fee up to a one-time 12.5% + VAT for the trust period.
-  - Malbec 1: 15–20 companies, first ticket $100K–$300K, about 55% of investable capital in reserve, follow-on up to $1M per company, max 10% of the fund in one company (assumes ~80% of the fund investable after fees and expenses).
+- Terms CONFIRMED by Hagai, 6 Dec 2026 (questionnaire, 16 criteria; one table `termsTable` in `content/lp/fund.ts` and `fund.es.ts`, shown side by side on the Terms page):
+  - POC: $2M; trust with IBI Capital as trustee; 10–15 companies; first ticket $50K–$150K; no follow-on reserve (depends on available funds); fee up to a one-time 12.5% + VAT; carry 20% after 8%; GP commitment 1% or more; minimum $50K; paid in full; 1-year investment period; rolls into Malbec 1 at no extra cost.
+  - Malbec 1: $10M target; limited partnership with Israeli GP and management company; 20–25 companies; first ticket $100K–$350K; follow-on up to $1M per company (max 10% of the fund: kept from the earlier proposal, confirm); reserves about 35% of investable capital; fee 2% a year; carry 20% after 8%; GP commitment 1% or more; minimum $200K; called as needed; 6+2 years; 2-year investment period; first closing 2027.
+  - Still open: counsel review of the Malbec 1 structure wording (the `structure` chart on the site still says the fund is a Cayman LP: confirm) and of the Spanish legal terms; the Path note assumes about 80% of Malbec 1 is investable after fees and expenses.
+- Still a proposal, to confirm:
   - Malbec 2: 20–25 companies, first ticket up to $500K, follow-on up to $2.5M (max 10%).
 - Track record now shows gross MOIC 1.56x, TVPI 1.52x (fair value ÷ $471.6K paid in; preliminary, excludes cash and accrued fees) and gross IRR 91.6% since inception, with a notes box. Most capital has been invested for under a year (about 8 months on average): consider whether to keep the IRR before 12 months, and add net figures once fees are known. Approve the notes wording.
 - Opportunity: new "Israel: the deep-tech engine" and "One theme across every sector: physical AI" (Dtect Vision/ZULA framed as "security & trust", Motivia as "health"; confirm). "Who we invest alongside" moved here; partners' records moved to Team.

@@ -94,7 +94,7 @@ const en = {
     construction: "Portfolio construction", deployment: "Deployment plan",
     cheque: "The cheque is just the beginning",
   },
-  path: { stages: "Four stages", stage: "Stage", proves: "What it proves", structure: "Structure", firstCheque: "First ticket", followOn: "Follow-on", portfolio: "Portfolio", math: "How the money adds up (Malbec 1): about 80% of the fund is invested after fees and expenses; about 45% of that goes into first tickets across 15–20 companies, and about 55% is kept for follow-on rounds in the 5–7 that pull ahead. No single company receives more than 10% of the fund." },
+  path: { stages: "Four stages", stage: "Stage", proves: "What it proves", structure: "Structure", firstCheque: "First ticket", followOn: "Follow-on", portfolio: "Portfolio", math: "How the money adds up (Malbec 1): about 80% of the fund is invested after fees and expenses; about 65% of that goes into first tickets of $100K–$350K across 20–25 companies, and about 35% is kept for follow-on rounds, up to $1M each, in the few that pull ahead. No single company receives more than 10% of the fund. The POC keeps no follow-on reserve." },
   portfolio: {
     inAction: "The bridge in action",
     round: "Round", role: "Malbec's role", alongside: "Alongside",
@@ -126,7 +126,7 @@ const en = {
   },
   terms: {
     open: "Open vehicles", common: "Common to both",
-    commonRows: [["Stage", "Pre-seed to Series A"], ["Geography", "Around 75% Israeli companies (higher valuations, tax incentives) and 25% Latin American startups (scarce local capital, so a foreign fund's cheque matters more)"], ["Company domicile", "Portfolio companies registered in Delaware or Israel"]],
+    criterion: "Term", commonRows: [["Geography", "Around 75% Israeli companies (higher valuations, tax incentives) and 25% Latin American startups (scarce local capital, so a foreign fund's cheque matters more)"], ["Company domicile", "Portfolio companies registered in Delaware or Israel"]],
   },
   forLps: {
     get: "What you get", coinvest: "Co-investment",
@@ -255,7 +255,7 @@ const es: LpUi = {
     construction: "Construcción del portafolio", deployment: "Plan de inversión",
     cheque: "El ticket es solo el comienzo",
   },
-  path: { stages: "Cuatro etapas", stage: "Etapa", proves: "Qué demuestra", structure: "Estructura", firstCheque: "Primer ticket", followOn: "Follow-on", portfolio: "Portafolio", math: "Cómo cierran los números (Malbec 1): alrededor del 80% del fondo se invierte después de comisiones y gastos; cerca del 45% de eso va a primeros tickets en 15–20 compañías, y alrededor del 55% se reserva para las rondas de follow-on de las 5–7 que se destaquen. Ninguna compañía recibe más del 10% del fondo." },
+  path: { stages: "Cuatro etapas", stage: "Etapa", proves: "Qué demuestra", structure: "Estructura", firstCheque: "Primer ticket", followOn: "Follow-on", portfolio: "Portafolio", math: "Cómo cierran los números (Malbec 1): alrededor del 80% del fondo se invierte después de comisiones y gastos; cerca del 65% de eso va a primeros tickets de US$100–350 mil en 20–25 compañías, y alrededor del 35% se reserva para rondas de follow-on, de hasta US$1M cada una, en las pocas que se destaquen. Ninguna compañía recibe más del 10% del fondo. El POC no tiene reserva para follow-on." },
   portfolio: {
     inAction: "El puente en acción",
     round: "Ronda", role: "Rol de Malbec", alongside: "Junto a",
@@ -287,7 +287,7 @@ const es: LpUi = {
   },
   terms: {
     open: "Vehículos abiertos", common: "Común a ambos",
-    commonRows: [["Etapa", "De pre-seed a Serie A"], ["Geografía", "Alrededor de 75% en compañías israelíes (valuaciones más altas, incentivos fiscales) y 25% en startups de América Latina (capital local escaso: el ticket de un fondo extranjero pesa más)"], ["Domicilio de las empresas", "Empresas del portafolio registradas en Delaware o en Israel"]],
+    criterion: "Término", commonRows: [["Geografía", "Alrededor de 75% en compañías israelíes (valuaciones más altas, incentivos fiscales) y 25% en startups de América Latina (capital local escaso: el ticket de un fondo extranjero pesa más)"], ["Domicilio de las empresas", "Empresas del portafolio registradas en Delaware o en Israel"]],
   },
   forLps: {
     get: "Qué obtenés", coinvest: "Coinversión",

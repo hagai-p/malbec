@@ -93,9 +93,9 @@ export const annexVc: typeof annexVcEn = {
     intro: "Los inversores de venture capital con experiencia no intentan evitar el fracaso. Arman una estructura en la que los fracasos son tolerables y las ganadoras se tienen en tamaño. Estas son las herramientas, y cómo las aplica Malbec Ventures.",
     head: ["Herramienta", "Cómo funciona", "En Malbec Ventures"],
     rows: [
-      ["Diversificación", "Suficientes compañías para darle margen a la ley de potencia, en distintos sectores, etapas y añadas", "15–25 compañías en el POC y 15–20 en Malbec 1, en dos ecosistemas y varios sectores"],
+      ["Diversificación", "Suficientes compañías para darle margen a la ley de potencia, en distintos sectores, etapas y añadas", "10–15 compañías en el POC y 20–25 en Malbec 1, en dos ecosistemas y varios sectores"],
       ["Selectividad", "Ver muchas compañías e invertir en muy pocas", "Más de 250 startups analizadas para armar un portafolio de 7"],
-      ["Primeros tickets chicos, follow-ons reservados", "Empezar con poco y después poner más capital detrás de las compañías que demuestran su valor", "Alrededor del 55% del capital invertible de Malbec 1 reservado para inversiones de follow-on"],
+      ["Primeros tickets chicos, follow-ons reservados", "Empezar con poco y después poner más capital detrás de las compañías que demuestran su valor", "Alrededor del 35% del capital invertible de Malbec 1 reservado para inversiones de follow-on"],
       ["Precio de entrada", "Cuanto más baja la valuación de entrada, más margen para el múltiplo", "Entrada early-stage en Israel y en Argentina, donde las valuaciones seed están muy por debajo de los niveles de Estados Unidos"],
       ["Coinversores", "Invertir junto a fondos consolidados suma due diligence, capital y credibilidad", "Las compañías del portafolio tienen como coinversores a fondos reconocidos de Israel y América Latina"],
       ["Apoyo activo", "Contactos, contrataciones, rondas de follow-on, trabajo en directorios", "Socios en el terreno en los dos ecosistemas, con una red que abarca gobierno, academia, industria y egresados de la tecnología de defensa"],
