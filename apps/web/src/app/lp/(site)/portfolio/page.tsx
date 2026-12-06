@@ -11,10 +11,10 @@ function Figures({ h, c }: { h: Holding; c: Lp }) {
   const x = (h.current / h.entry).toFixed(2);
   return (
     <dl className="mt-4 grid gap-4 rounded-lg bg-sand/50 px-4 py-3 text-sm sm:grid-cols-4">
-      <div><dt className="eyebrow">{t.invested}</dt><dd className="mt-1 text-ink">{h.date} · {h.stage}</dd></div>
-      <div><dt className="eyebrow">{t.cheque}</dt><dd className="mt-1 text-ink">{c.money(h.cheque)}</dd></div>
-      <div><dt className="eyebrow">{t.entry}</dt><dd className="mt-1 text-ink">{c.money(h.entry)}</dd></div>
-      <div><dt className="eyebrow">{t.latest}</dt><dd className="mt-1 text-ink">{c.money(h.current)} <span className="text-accent">({c.locale === "es" ? x.replace(".", ",") : x}x)</span></dd></div>
+      <div><dt className="eyebrow-muted">{t.invested}</dt><dd className="mt-1 text-ink">{h.date} · {h.stage}</dd></div>
+      <div><dt className="eyebrow-muted">{t.cheque}</dt><dd className="mt-1 text-ink">{c.money(h.cheque)}</dd></div>
+      <div><dt className="eyebrow-muted">{t.entry}</dt><dd className="mt-1 text-ink">{c.money(h.entry)}</dd></div>
+      <div><dt className="eyebrow-muted">{t.latest}</dt><dd className="mt-1 text-ink">{c.money(h.current)} <span className="text-accent">({c.locale === "es" ? x.replace(".", ",") : x}x)</span></dd></div>
     </dl>
   );
 }
@@ -53,9 +53,9 @@ export default function LpPortfolio() {
                             <p className="quiet mt-4 rounded-lg bg-wine-900 px-4 py-3 text-sm leading-relaxed text-cream"><span className="eyebrow mr-2 !text-gold">{t.theBridge}</span>{co.possibleBridge}</p>
                           )}
                           <dl className={`mt-5 grid gap-4 border-t border-line pt-5 text-sm ${isTbc(co.coInvestors) ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
-                            <div><dt className="eyebrow">{t.round}</dt><dd className="mt-1.5 text-ink">{co.round}</dd></div>
-                            <div><dt className="eyebrow">{t.role}</dt><dd className="mt-1.5 text-ink">{co.role}</dd></div>
-                            {!isTbc(co.coInvestors) && <div><dt className="eyebrow">{t.alongside}</dt><dd className="mt-1.5 text-ink">{co.coInvestors}</dd></div>}
+                            <div><dt className="eyebrow-muted">{t.round}</dt><dd className="mt-1.5 text-ink">{co.round}</dd></div>
+                            <div><dt className="eyebrow-muted">{t.role}</dt><dd className="mt-1.5 text-ink">{co.role}</dd></div>
+                            {!isTbc(co.coInvestors) && <div><dt className="eyebrow-muted">{t.alongside}</dt><dd className="mt-1.5 text-ink">{co.coInvestors}</dd></div>}
                           </dl>
                           {h && <Figures h={h} c={c} />}
                         </li>
@@ -74,7 +74,7 @@ export default function LpPortfolio() {
                   <li key={n.name} className="bg-paper px-5 py-4">
                     <p className="font-display text-lg text-heading">{n.name}</p>
                     {n.sector && <p className="mt-1 text-sm text-muted">{n.sector} · {n.stage}</p>}
-                    {!isTbc(n.entry) && <p className="mt-2 text-sm"><span className="eyebrow mr-2">{t.entryValuation}</span><span className="text-ink">{n.entry}</span></p>}
+                    {!isTbc(n.entry) && <p className="mt-2 text-sm"><span className="eyebrow-muted mr-2">{t.entryValuation}</span><span className="text-ink">{n.entry}</span></p>}
                   </li>
                 ))}
               </ul>

@@ -66,6 +66,20 @@ export const annexVc = {
       { label: "Returned 10x or more", n: 4 },
     ],
     annotation: "This 4% drives the returns.",
+    curves: {
+      title: "Two curves every venture investor lives with",
+      illustrative: "Illustrative shapes, not Malbec data.",
+      tail: {
+        title: "The long tail",
+        text: "Line up a portfolio's companies from best to worst. The first one or two return more than all the others combined; the rest form a long, flat tail near or below the money invested. This is why a venture fund needs enough companies to catch an outlier, and reserves to back it.",
+        x: "Companies, best to worst", y: "Multiple returned",
+      },
+      j: {
+        title: "The J-curve",
+        text: "A fund's value usually dips in its first years: fees and set-up costs come first, weak companies are written down early, and the winners take years to be repriced. Value then climbs as the best companies raise larger rounds and exit. Patience is part of the return.",
+        x: "Years since first close", y: "Net value to investors", zero: "Money invested",
+      },
+    },
     caption: "Rounded from the two headline findings: almost two thirds of financings lost money; about 4% returned 10x or more. The middle group is the remainder.",
     source: "Correlation Ventures, analysis of 21,640 US venture financings exited 2004 to 2013 (later updates in 2019 and 2023 found the same shape). Horsley Bridge data as published by Andreessen Horowitz, 2015.",
   },
@@ -85,7 +99,8 @@ export const annexVc = {
     closing: "For these reasons venture capital suits only investors who can afford to lose the amount invested and can leave it untouched for many years. It is normally a small part of a diversified portfolio.",
   },
   mitigation: {
-    headline: "Risk cannot be removed. It can be managed.",
+    headline: "Risk cannot be removed.",
+    headlineEm: "It can be managed.",
     intro: "Experienced venture investors do not try to avoid failure. They build a structure in which failures are affordable and winners are owned in size. These are the tools, and how Malbec Ventures applies them.",
     head: ["Tool", "How it works", "At Malbec Ventures"],
     rows: [
@@ -306,7 +321,7 @@ export const annexVision = {
     paragraphs: [
       "Israel once exported oranges. Then it learned to export knowledge, and a country with no natural resources became one of the world's great technology economies. What made the difference was venture capital.",
       "Argentina took a French grape that struggled at home and turned it into a global icon. Malbec is the proof that Argentina can take knowledge from elsewhere and make it world-class.",
-      "We named the firm after that grape. Our work is to carry Israel's venture playbook to Argentina's talent, and to carry the companies they build together to the world.",
+      "We named the firm after that grape. Our work is to carry Israel's venture playbook to Argentina's talent, and through Buenos Aires, our entry point, to all of Latin America; then to carry the companies they build together to the world.",
     ],
     last: "The next Malbec will not grow on vines.",
   },

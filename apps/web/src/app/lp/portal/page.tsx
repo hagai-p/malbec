@@ -44,7 +44,7 @@ export default function Portal() {
                   { label: "TVPI · DPI", value: `${multiple(total.tvpi)} · ${multiple(total.dpi)}` },
                 ].map((f) => (
                   <div key={f.label} className="bg-paper p-6">
-                    <dt className="eyebrow">{f.label}</dt>
+                    <dt className="eyebrow-muted">{f.label}</dt>
                     <dd className="display mt-3 text-2xl text-heading">{f.value}</dd>
                     {f.note && <dd className="mt-1 text-sm text-muted">{f.note}</dd>}
                   </div>

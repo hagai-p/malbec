@@ -11,7 +11,8 @@ export const C = { blue: "var(--color-data-1)", gold: "var(--color-data-2)", sla
 
 /* ------------------------------------------------------------ power law */
 export function DotGrid({ groups, annotation, title }: { groups: readonly { label: string; n: number }[]; annotation: string; title: string }) {
-  const colors = [C.neutral, C.blue, C.gold];
+  // The few winners in Malbec red (Hagai, Dec 2026); the rest neutral and slate.
+  const colors = [C.neutral, C.slate, "var(--color-accent)"];
   const dots = groups.flatMap((g, gi) => Array.from({ length: g.n }, () => gi));
   return (
     <figure className="rounded-xl border border-line bg-paper p-5 sm:p-7">
@@ -19,7 +20,7 @@ export function DotGrid({ groups, annotation, title }: { groups: readonly { labe
       <div className="mt-5 grid gap-8 md:grid-cols-[minmax(0,22rem)_1fr] md:items-center">
         <div role="img" aria-label={groups.map((g) => `${g.n} ${g.label}`).join("; ")} className="grid grid-cols-10 gap-1.5">
           {dots.map((gi, i) => (
-            <span key={i} title={groups[gi].label} className={`aspect-square rounded-full ${gi === 2 ? "ring-2 ring-offset-2 ring-offset-paper" : ""}`} style={{ background: colors[gi], ...(gi === 2 ? { ["--tw-ring-color" as string]: C.gold } : {}) }} />
+            <span key={i} title={groups[gi].label} className={`aspect-square rounded-full ${gi === 2 ? "ring-2 ring-offset-2 ring-offset-paper" : ""}`} style={{ background: colors[gi], ...(gi === 2 ? { ["--tw-ring-color" as string]: "var(--color-accent)" } : {}) }} />
           ))}
         </div>
         <ul className="space-y-4">
@@ -43,7 +44,7 @@ export function GroupedBars({ title, horizons, series, pick, tableLabel, decimal
   pick: readonly number[]; tableLabel: string; decimal?: string;
 }) {
   const shown = series.slice(0, 2);
-  const colors = [C.gold, C.blue];
+  const colors = [C.slate, C.blue];
   const max = Math.max(...shown.flatMap((s) => pick.map((i) => s.values[i])));
   const top = Math.ceil(max / 5) * 5;
   const fmt = (v: number) => `${v.toFixed(1).replace(".", decimal)}%`;
@@ -169,17 +170,22 @@ function arc(a: CityKey, b: CityKey) {
   return { d: `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`, q: `Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`, start: [x1, y1] };
 }
 
-export function RouteMap({ cities, legs, alt, localTime, animate = true }: {
+export function RouteMap({ cities, legs, alt, localTime, animate = true, light = false }: {
   cities: readonly { key: string; name: string; tz: string }[];
   legs: readonly { from: string; to: string; km: string; label: string }[];
-  alt: string; localTime: string; animate?: boolean;
+  alt: string; localTime: string; animate?: boolean; light?: boolean;
 }) {
   const order: [CityKey, CityKey][] = [["tlv", "eze"], ["eze", "mia"], ["mia", "tlv"]];
   const arcs = order.map(([a, b]) => arc(a, b));
   const loop = `M${arcs[0].start[0].toFixed(1)} ${arcs[0].start[1].toFixed(1)} ${arcs.map((a) => a.q).join(" ")}`;
   const label: Record<CityKey, { dx: number; dy: number; anchor: "start" | "end" }> = {
-    tlv: { dx: -8, dy: 52, anchor: "end" }, eze: { dx: 24, dy: 10, anchor: "start" }, mia: { dx: -6, dy: -30, anchor: "start" },
+    // Names sit inside the triangle, where no route passes (the legs bow outward).
+    tlv: { dx: -30, dy: 12, anchor: "end" }, eze: { dx: 22, dy: 52, anchor: "start" }, mia: { dx: 30, dy: 12, anchor: "start" },
   };
+  // Country colours: Israel blue, Argentina gold, United States slate (lighter tints on the navy band).
+  const dot: Record<CityKey, string> = light
+    ? { tlv: "var(--color-data-1)", eze: "var(--color-data-2)", mia: "var(--color-data-3)" }
+    : { tlv: "#9dbbe6", eze: "var(--color-highlight)", mia: "#aab3c2" };
   return (
     <figure className="relative">
       {animate && (
@@ -215,8 +221,8 @@ export function RouteMap({ cities, legs, alt, localTime, animate = true }: {
           const c = cities.find((ci) => ci.key === k);
           return (
             <g key={k}>
-              <circle cx={x} cy={y} r={22} opacity={0.18} style={{ fill: "var(--color-highlight)" }} />
-              <circle cx={x} cy={y} r={9} style={{ fill: "var(--color-highlight)" }} />
+              <circle cx={x} cy={y} r={22} opacity={0.22} style={{ fill: dot[k] }} />
+              <circle cx={x} cy={y} r={9} style={{ fill: dot[k] }} />
               <text x={x + label[k].dx} y={y + label[k].dy} textAnchor={label[k].anchor} className="fill-cream font-sans" style={{ fontSize: 34, letterSpacing: "0.18em", textTransform: "uppercase" }}>{c?.name}</text>
             </g>
           );
@@ -291,7 +297,8 @@ export function Skyline({ city, className = "" }: { city: "tlv" | "eze" | "mia";
 /* ----------------------------------------- founders around one table */
 export function FoundersTable({ seats, links }: { seats: { il: string; ar: string; us: string }; links: readonly string[] }) {
   const region = ["il", "ar", "us", "il", "ar", "il", "us", "ar", "il", "ar"] as const;
-  const col = { il: C.blue, ar: C.gold, us: C.slate };
+  // Israel blue, Argentina gold, United States in Malbec red (Hagai, Dec 2026).
+  const col = { il: C.blue, ar: C.gold, us: "var(--color-accent)" };
   const n = region.length;
   const pos = region.map((r, i) => {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2;
@@ -327,5 +334,64 @@ export function FoundersTable({ seats, links }: { seats: { il: string; ar: strin
         </ul>
       </div>
     </figure>
+  );
+}
+
+/* ------------------------------------------- long tail and J-curve (illustrative) */
+type CurveText = { title: string; text: string; x: string; y: string; zero?: string };
+
+function CurveCard({ t, children, label }: { t: CurveText; children: React.ReactNode; label: string }) {
+  return (
+    <figure className="flex flex-col rounded-xl border border-line bg-paper p-5 sm:p-6">
+      <figcaption className="font-display text-lg text-heading">{t.title}</figcaption>
+      <svg viewBox="0 0 320 200" role="img" aria-label={label} className="mt-4 h-auto w-full">
+        {children}
+        <text x="180" y="196" textAnchor="middle" style={{ fill: "var(--color-muted)", fontSize: 10 }}>{t.x}</text>
+        <text x="10" y="100" textAnchor="middle" transform="rotate(-90 10 100)" style={{ fill: "var(--color-muted)", fontSize: 10 }}>{t.y}</text>
+      </svg>
+      <p className="mt-4 text-sm leading-relaxed text-ink/85">{t.text}</p>
+    </figure>
+  );
+}
+
+/** Returns of a portfolio's companies, best to worst: one or two outliers, then a long flat tail. */
+export function LongTail({ t }: { t: CurveText }) {
+  const values = [22, 8, 3.6, 2.4, 1.8, 1.4, 1.1, 0.9, 0.7, 0.55, 0.4, 0.3, 0.2, 0.12, 0.05, 0, 0, 0, 0, 0];
+  const x0 = 34, x1 = 312, y0 = 172, top = 18, max = 22;
+  const w = (x1 - x0) / values.length;
+  const y = (v: number) => y0 - (v / max) * (y0 - top);
+  return (
+    <CurveCard t={t} label={`${t.title}: ${t.x}; ${t.y}`}>
+      <line x1={x0} x2={x1} y1={y0} y2={y0} style={{ stroke: "var(--color-line)" }} />
+      <line x1={x0} x2={x1} y1={y(1)} y2={y(1)} strokeDasharray="3 3" style={{ stroke: "var(--color-muted)", opacity: 0.6 }} />
+      <text x={x1} y={y(1) - 4} textAnchor="end" style={{ fill: "var(--color-muted)", fontSize: 9 }}>1x</text>
+      {values.map((v, i) => (
+        <rect key={i} x={x0 + i * w + 1.5} y={y(v)} width={w - 3} height={Math.max(y0 - y(v), 1)} rx="1.5"
+          style={{ fill: i < 2 ? "var(--color-accent)" : "var(--color-data-3)", opacity: i < 2 ? 1 : 0.55 }} />
+      ))}
+    </CurveCard>
+  );
+}
+
+/** Net value to investors over a fund's life: below the money invested at first, then rising. */
+export function JCurve({ t }: { t: CurveText }) {
+  const v = [0, -0.15, -0.28, -0.32, -0.25, -0.1, 0.08, 0.35, 0.7, 1.05, 1.4];
+  const x0 = 34, x1 = 312, zero = 112, k = 58;
+  const px = (i: number) => x0 + (i / (v.length - 1)) * (x1 - x0);
+  const py = (n: number) => zero - n * k;
+  const line = v.map((n, i) => `${i ? "L" : "M"}${px(i).toFixed(1)} ${py(n).toFixed(1)}`).join(" ");
+  const cross = 5 + 0.1 / 0.18; // where the line crosses zero, between years 5 and 6
+  const dip = v.slice(0, 6).map((n, i) => `L${px(i).toFixed(1)} ${py(n).toFixed(1)}`).join(" ");
+  return (
+    <CurveCard t={t} label={`${t.title}: ${t.x}; ${t.y}`}>
+      <path d={`M${px(0)} ${zero} ${dip} L${px(cross).toFixed(1)} ${zero} Z`} style={{ fill: "var(--color-data-3)", opacity: 0.18 }} />
+      <line x1={x0} x2={x1} y1={zero} y2={zero} strokeDasharray="3 3" style={{ stroke: "var(--color-muted)", opacity: 0.6 }} />
+      <text x={x0 + 4} y={zero - 5} style={{ fill: "var(--color-muted)", fontSize: 9 }}>{t.zero}</text>
+      <path d={line} fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ stroke: "var(--color-gold-deep)" }} />
+      <circle cx={px(v.length - 1)} cy={py(v[v.length - 1])} r="4" style={{ fill: "var(--color-accent)" }} />
+      {[0, 2, 4, 6, 8, 10].map((i) => (
+        <text key={i} x={px(i)} y="182" textAnchor="middle" style={{ fill: "var(--color-muted)", fontSize: 9 }}>{i}</text>
+      ))}
+    </CurveCard>
   );
 }

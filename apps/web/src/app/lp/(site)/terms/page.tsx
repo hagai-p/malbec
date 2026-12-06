@@ -28,11 +28,11 @@ export default function Terms() {
                 </colgroup>
                 <thead className="block md:table-header-group">
                   <tr className="grid grid-cols-2 border-b border-line bg-tint md:table-row">
-                    <th scope="col" className="sr-only md:not-sr-only md:table-cell md:px-6 md:py-5 md:align-bottom">
-                      <span className="eyebrow">{t.criterion}</span>
+                    <th scope="col" className="sr-only md:not-sr-only md:table-cell md:px-6 md:py-5 md:align-top">
+                      <span className="eyebrow inline-block md:pt-2">{t.criterion}</span>
                     </th>
                     {[poc, m1].map((v) => v && (
-                      <th key={v.key} scope="col" className="px-4 py-4 align-bottom font-normal md:table-cell md:border-l md:border-line md:px-6 md:py-5">
+                      <th key={v.key} scope="col" className="px-4 py-4 align-top font-normal md:table-cell md:border-l md:border-line md:px-6 md:py-5">
                         <span className="block font-display text-xl text-heading md:text-2xl">{v.name}</span>
                         {v.subtitle && <span className="block text-xs text-muted md:text-sm">({v.subtitle})</span>}
                       </th>
@@ -51,7 +51,7 @@ export default function Terms() {
                   ))}
                 </tbody>
               </table>
-              <p className="mt-5 rounded-xl border border-accent/25 bg-paper px-5 py-4 font-display text-lg text-heading">{c.termsNotes.founding}</p>
+              <p className="mt-5 rounded-xl border border-line bg-red-tint px-5 py-4 font-display text-lg text-heading">{c.termsNotes.founding}</p>
               <p className="mt-3 text-xs text-muted">{c.termsNotes.documents}</p>
             </Block>
 

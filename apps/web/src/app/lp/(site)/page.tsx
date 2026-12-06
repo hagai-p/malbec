@@ -15,17 +15,17 @@ export default function LpHome() {
         return (
           <>
             {/* The letter */}
-            <section className="grid overflow-hidden rounded-xl border border-accent/15 bg-tint lg:grid-cols-[1.6fr_1fr]">
+            <section className="grid overflow-hidden rounded-xl border border-line bg-tint lg:grid-cols-[1.6fr_1fr]">
               <div className="space-y-5 p-8 text-lg leading-relaxed sm:p-10">
                 <p className="font-display text-2xl text-heading">{viewer.fullName ? `${viewer.fullName.split(" ")[0]},` : t.hello}</p>
                 <p className="text-ink/85">{t.letter}</p>
                 <p className="text-ink/85">{t.callPrefix} <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} className="whitespace-nowrap text-accent underline">{site.phone}</a>.</p>
                 <p className="font-display text-xl italic text-accent">{t.signature}</p>
               </div>
-              <aside className="flex flex-col justify-between gap-6 border-t border-accent/15 bg-white/70 p-8 sm:p-10 lg:border-l lg:border-t-0">
+              <aside className="flex flex-col justify-between gap-6 border-t border-line bg-white/70 p-8 sm:p-10 lg:border-l lg:border-t-0">
                 <div>
                   <p className="eyebrow">{t.contactLabel}</p>
-                  <div className="mt-3 border-l-2 border-accent pl-4">
+                  <div className="mt-3 border-l-2 border-gold-deep pl-4">
                     <p className="font-display text-2xl text-heading">{t.contactName}</p>
                     <p className="mt-1 text-sm text-muted">{t.contactRole}</p>
                     <p className="mt-3 text-sm"><a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} className="text-ink hover:text-accent">{site.phone}</a></p>
@@ -84,8 +84,8 @@ export default function LpHome() {
                 <span aria-hidden className="absolute left-6 right-6 top-[2.15rem] hidden h-px bg-line lg:block" />
                 {c.vehicles.map((v, i) => (
                   <li key={v.key} className="relative">
-                    <span className={`relative z-10 flex h-9 w-9 items-center justify-center rounded-full font-display text-sm ${v.open ? "bg-wine-800 text-cream" : "border border-line bg-paper text-muted"}`}>{i + 1}</span>
-                    <div className={`mt-4 rounded-xl p-5 ${v.open ? "border border-accent/30 bg-paper" : "border border-dashed border-line"}`}>
+                    <span className={`relative z-10 flex h-9 w-9 items-center justify-center rounded-full font-display text-sm ${v.open ? "bg-wine-900 text-white" : "border border-line bg-paper text-muted"}`}>{i + 1}</span>
+                    <div className={`mt-4 rounded-xl p-5 ${v.open ? "border border-gold-deep/40 bg-paper" : "border border-dashed border-line"}`}>
                       <p className={`eyebrow ${v.open ? "" : "!text-muted"}`}>{v.status}</p>
                       <p className="mt-2 font-display text-xl text-heading">{v.name}</p>
                       <p className="font-display text-3xl text-accent">{v.size}</p>
@@ -100,15 +100,15 @@ export default function LpHome() {
             {/* Our story */}
             <Block title={t.brandsTitle}>
               <TwoBrands brands={c.story.brands} line={c.story.brandsLine} />
-              <div className="mt-6 grid gap-6 quiet rounded-xl bg-wine-950 p-7 text-cream sm:grid-cols-[auto_1fr] sm:items-center sm:gap-10 sm:p-9">
+              <div className="mt-6 grid gap-6 rounded-xl border border-accent/10 bg-red-tint p-7 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-10 sm:p-9">
                 <div className="text-center">
-                  <p className="font-display text-6xl text-gold">{c.story.nameYear}</p>
-                  <p className="mt-1 text-xs text-cream/70">{c.story.nameYearLabel}</p>
+                  <p className="font-display text-6xl text-accent">{c.story.nameYear}</p>
+                  <p className="mt-1 text-xs text-muted">{c.story.nameYearLabel}</p>
                 </div>
                 <div>
-                  <p className="eyebrow !text-gold">{t.whyName}</p>
-                  <p className="mt-3 text-lg leading-relaxed text-cream/90">{c.story.name}</p>
-                  <p className="mt-3 font-display text-xl italic">{c.story.nameLine}</p>
+                  <p className="eyebrow">{t.whyName}</p>
+                  <p className="mt-3 text-lg leading-relaxed text-ink/85">{c.story.name}</p>
+                  <p className="mt-3 font-display text-xl text-accent">{c.story.nameLine}</p>
                 </div>
               </div>
             </Block>

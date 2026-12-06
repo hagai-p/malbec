@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Quote } from "@/components/figures";
+import { Flag } from "@/components/lp/flag";
 import { Block, LpPage, lpMetadata, StatBand } from "@/components/lp/shell";
 
 export const generateMetadata = lpMetadata("for-lps");
@@ -40,7 +41,11 @@ export default function ForLps() {
 
             <Block title={t.already} note={investorBase.intro}>
               <StatBand band items={investorBase.stats} />
-              <p className="mt-5 text-sm uppercase tracking-[0.18em] text-muted">{investorBase.countries.join(" · ")}</p>
+              <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm uppercase tracking-[0.16em] text-muted">
+                {investorBase.countries.map((name, i) => (
+                  <li key={name} className="flex items-center gap-2"><Flag code={investorBase.flags[i]} />{name}</li>
+                ))}
+              </ul>
               <p className="mt-3 text-xs text-muted">{investorBase.note}</p>
               {!quotes.lp.pending && <div className="mt-8"><Quote {...quotes.lp} /></div>}
             </Block>

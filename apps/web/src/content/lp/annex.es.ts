@@ -70,6 +70,20 @@ export const annexVc: typeof annexVcEn = {
       { label: "Devolvieron 10x o más", n: 4 },
     ],
     annotation: "Este 4% explica los retornos.",
+    curves: {
+      title: "Dos curvas con las que vive todo inversor de venture capital",
+      illustrative: "Formas ilustrativas, no datos de Malbec.",
+      tail: {
+        title: "La cola larga",
+        text: "Si se ordenan las compañías de un portafolio de la mejor a la peor, la primera o las dos primeras devuelven más que todas las demás juntas; el resto forma una cola larga y plana, cerca o por debajo de lo invertido. Por eso un fondo de venture capital necesita suficientes compañías para dar con un caso excepcional, y reservas para acompañarlo.",
+        x: "Compañías, de la mejor a la peor", y: "Múltiplo devuelto",
+      },
+      j: {
+        title: "La curva J",
+        text: "El valor de un fondo suele bajar en sus primeros años: primero vienen las comisiones y los costos de armado, las compañías débiles se ajustan temprano y las ganadoras tardan años en revalorizarse. Después el valor sube, a medida que las mejores compañías levantan rondas más grandes y llegan a un exit. La paciencia es parte del retorno.",
+        x: "Años desde el primer cierre", y: "Valor neto para los inversores", zero: "Capital invertido",
+      },
+    },
     caption: "Redondeado a partir de los dos hallazgos principales: casi dos tercios de los financiamientos perdieron dinero; alrededor del 4% devolvió 10x o más. El grupo del medio es el resto.",
     source: "Correlation Ventures, análisis de 21.640 financiamientos de venture capital en Estados Unidos con salida entre 2004 y 2013 (las actualizaciones de 2019 y 2023 encontraron la misma forma). Datos de Horsley Bridge publicados por Andreessen Horowitz, 2015.",
   },
@@ -89,7 +103,8 @@ export const annexVc: typeof annexVcEn = {
     closing: "Por estas razones, el venture capital es adecuado solo para inversores que pueden permitirse perder el monto invertido y dejarlo intacto durante muchos años. Normalmente es una parte pequeña de un portafolio diversificado.",
   },
   mitigation: {
-    headline: "El riesgo no se puede eliminar. Se puede gestionar.",
+    headline: "El riesgo no se puede eliminar.",
+    headlineEm: "Se puede gestionar.",
     intro: "Los inversores de venture capital con experiencia no intentan evitar el fracaso. Arman una estructura en la que los fracasos son tolerables y las ganadoras se tienen en tamaño. Estas son las herramientas, y cómo las aplica Malbec Ventures.",
     head: ["Herramienta", "Cómo funciona", "En Malbec Ventures"],
     rows: [
@@ -310,7 +325,7 @@ export const annexVision: typeof annexVisionEn = {
     paragraphs: [
       "Israel alguna vez exportó naranjas. Después aprendió a exportar conocimiento, y un país sin recursos naturales se convirtió en una de las grandes economías tecnológicas del mundo. Lo que marcó la diferencia fue el venture capital.",
       "Argentina tomó una uva francesa a la que le costaba prosperar en su tierra y la convirtió en un ícono global. El Malbec es la prueba de que Argentina puede tomar conocimiento de otro lugar y llevarlo a nivel mundial.",
-      "Le pusimos a la firma el nombre de esa uva. Nuestro trabajo es llevar el modelo de venture capital de Israel al talento de Argentina, y llevar al mundo las compañías que construyan juntos.",
+      "Le pusimos a la firma el nombre de esa uva. Nuestro trabajo es llevar el modelo de venture capital de Israel al talento de Argentina y, con Buenos Aires como puerta de entrada, a toda América Latina; y después llevar al mundo las compañías que construyan juntos.",
     ],
     last: "El próximo Malbec no va a crecer en una viña.",
   },

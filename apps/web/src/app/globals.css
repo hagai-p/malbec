@@ -39,6 +39,7 @@
   --color-il-tint: #ecf1f8;
   --color-ar-tint: #fbf4dc;
   --color-ar-deep: #84640c;
+  --color-red-tint: #f9f1f3;
 
   --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
   --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
@@ -66,6 +67,7 @@
   --color-il-tint: #ecf1f8;
   --color-ar-tint: #fbf4dc;
   --color-ar-deep: #84640c;
+  --color-red-tint: #f9f1f3;
   --color-wine-950: #16304f;
   --color-wine-900: #1c3a5e;
   --color-wine-800: #7b1e3b;
@@ -131,6 +133,13 @@
 [data-theme="gallery"] [class*="btn-"] {
   border-radius: 4px;
 }
+/* Quiet palette: no pink outlines. Ghost buttons and accent-tinted borders use the neutral line. */
+[data-theme="gallery"] .btn-ghost {
+  border-color: var(--color-line);
+}
+[data-theme="gallery"] .btn-ghost:hover {
+  border-color: var(--color-accent);
+}
 
 html {
   scroll-behavior: smooth;
@@ -155,6 +164,11 @@ body {
 
 @utility eyebrow {
   @apply text-[0.7rem] font-medium uppercase tracking-[0.22em] text-gold-deep;
+}
+
+/* Labels inside cards and tables: the eyebrow's size and spacing, in grey (LP site). */
+@utility eyebrow-muted {
+  @apply text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted;
 }
 
 @utility display {

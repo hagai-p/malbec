@@ -70,7 +70,7 @@ export function PriceBars({ items }: { items: readonly { label: string; text: st
 }
 
 /** A linked chain of steps, one headline number each. */
-export function Chain({ steps }: { steps: readonly { step: string; number: string; text: string }[] }) {
+export function Chain({ steps }: { steps: readonly { step: string; number: string; text: string; punch?: string }[] }) {
   return (
     <ol className="quiet grid gap-px overflow-hidden rounded-xl border border-wine-800 bg-wine-800/60 md:grid-cols-5">
       {steps.map((s, i) => (
@@ -80,6 +80,7 @@ export function Chain({ steps }: { steps: readonly { step: string; number: strin
           </p>
           <p className="mt-3 font-display text-3xl text-cream">{s.number}</p>
           <p className="mt-3 text-sm leading-relaxed text-cream/75">{s.text}</p>
+          {s.punch && <p className="mt-2 font-display text-base leading-snug text-accent">{s.punch}</p>}
           {i < steps.length - 1 && (
             <span aria-hidden className="absolute -right-2 top-1/2 z-10 hidden -translate-y-1/2 font-display text-xl text-gold md:block">→</span>
           )}
@@ -92,12 +93,12 @@ export function Chain({ steps }: { steps: readonly { step: string; number: strin
 export function Bubbles({ items, centre }: { items: readonly string[]; centre: string }) {
   return (
     <div className="rounded-xl border border-line bg-paper p-6 sm:p-8">
-      <p className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-wine-800 text-center font-display text-sm italic leading-tight text-gold">
+      <p className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-wine-900 text-center font-display text-sm leading-tight text-white">
         {centre}
       </p>
       <ul className="mt-6 flex flex-wrap justify-center gap-3">
         {items.map((i) => (
-          <li key={i} className="rounded-full border border-gold-deep/40 bg-sand/60 px-4 py-2.5 text-center text-sm text-heading">{i}</li>
+          <li key={i} className="rounded-full border border-line bg-tint px-4 py-2.5 text-center text-sm text-heading">{i}</li>
         ))}
       </ul>
     </div>
@@ -167,7 +168,7 @@ export function Contrast({ others, we, labels = { others: "Where others see", we
 
 export function CaseCard({ name, tag, story, facts }: { name: string; tag: string; story: string; facts: readonly (readonly [string, string])[] }) {
   return (
-    <article className="flex h-full flex-col rounded-xl border border-accent/25 bg-paper">
+    <article className="flex h-full flex-col rounded-xl border border-line bg-paper">
       <div className="p-6">
         <p className="eyebrow">{tag}</p>
         <h3 className="mt-2 font-display text-2xl text-heading">{name}</h3>
@@ -227,26 +228,28 @@ export function TwoBrands({ brands, line, tone = "light" }: { brands: readonly {
 
 /**
  * Entry vs latest valuation per company, on one shared linear scale from zero (a dumbbell chart).
- * Colours validated with the dataviz palette checks (light surface): entry slate, latest blue (globals.css data-3, data-1); blue and gold are kept for Israel and Argentina.
- * Identity is never colour alone: a legend, and the multiple written at the end of each row.
- * Hover any dot for its value; the investment table beneath is the table view.
+ * Each company wears its country's colour (blue Israel, gold Argentina, as everywhere on the LP site);
+ * entry is a hollow ring and latest a filled dot, so the two never rely on colour alone.
+ * The multiple is written at the end of each row; hover any dot for its value; the table beneath is the table view.
  */
-const DUMBBELL = { entry: "var(--color-data-3)", latest: "var(--color-data-1)" };
+const hueOf = (country: string) => (/^Arg/i.test(country) ? "var(--color-data-2)" : /^Isr/i.test(country) ? "var(--color-data-1)" : "var(--color-data-3)");
 
 export function ValuationDumbbell({
   rows, max, ticks, labels,
 }: {
-  rows: readonly { name: string; entry: number; latest: number; entryText: string; latestText: string; multiple: string }[];
+  rows: readonly { name: string; country: string; entry: number; latest: number; entryText: string; latestText: string; multiple: string }[];
   max: number;
   ticks: readonly { value: number; text: string }[];
-  labels: { entry: string; latest: string; caption: string };
+  labels: { entry: string; latest: string; caption: string; israel: string; argentina: string };
 }) {
   const x = (v: number) => `${(v / max) * 100}%`;
   return (
     <figure className="rounded-xl border border-line bg-paper p-5 sm:p-7">
       <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs uppercase tracking-[0.16em] text-muted">
-        <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: DUMBBELL.entry }} />{labels.entry}</span>
-        <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: DUMBBELL.latest }} />{labels.latest}</span>
+        <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full border-2 border-muted bg-paper" />{labels.entry}</span>
+        <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-muted" />{labels.latest}</span>
+        <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: "var(--color-data-1)" }} />{labels.israel}</span>
+        <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: "var(--color-data-2)" }} />{labels.argentina}</span>
       </div>
       <ul className="mt-6 space-y-1">
         {rows.map((r) => {
@@ -258,8 +261,8 @@ export function ValuationDumbbell({
               <span className="relative h-6" role="img" aria-label={`${r.name}: ${labels.entry} ${r.entryText}, ${labels.latest} ${r.latestText}`}>
                 <span aria-hidden className="absolute inset-y-1/2 h-px w-full bg-line" />
                 <span aria-hidden className="absolute top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-muted/40" style={{ left: x(lo), width: `calc(${x(hi)} - ${x(lo)})` }} />
-                <span title={`${labels.entry}: ${r.entryText}`} className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-paper" style={{ left: x(r.entry), background: DUMBBELL.entry }} />
-                <span title={`${labels.latest}: ${r.latestText}`} className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-paper" style={{ left: x(r.latest), background: DUMBBELL.latest }} />
+                <span title={`${labels.entry}: ${r.entryText}`} className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-paper ring-2 ring-paper" style={{ left: x(r.entry), borderColor: hueOf(r.country) }} />
+                <span title={`${labels.latest}: ${r.latestText}`} className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-paper" style={{ left: x(r.latest), background: hueOf(r.country) }} />
               </span>
               <span className="text-right tabular-nums text-ink">{r.multiple}</span>
             </li>

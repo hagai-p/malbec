@@ -132,13 +132,14 @@ async function Verified({ slug, number, children }: PageProps) {
   );
 }
 
-export function Block({ title, headline, children, note }: { title: string; headline?: string; children: React.ReactNode; note?: string }) {
+/** `headlineEm`: a closing sentence shown in Malbec red after the headline. */
+export function Block({ title, headline, headlineEm, children, note }: { title: string; headline?: string; headlineEm?: string; children: React.ReactNode; note?: string }) {
   return (
     <section>
       {headline ? (
         <>
           <p className="eyebrow">{title}</p>
-          <h2 className="display mt-3 max-w-3xl text-2xl text-heading sm:text-3xl">{headline}</h2>
+          <h2 className="display mt-3 max-w-3xl text-2xl text-heading sm:text-3xl">{headline}{headlineEm && <> <em>{headlineEm}</em></>}</h2>
         </>
       ) : (
         <h2 className="display text-2xl text-heading sm:text-3xl">{title}</h2>
@@ -177,9 +178,11 @@ export const isTbc = (v: string) => v === "To be confirmed" || v === "A confirma
 export function StatBand({ items, cols = 3, band = false }: { items: readonly { value: string; label: string; note?: string }[]; cols?: 2 | 3 | 4; band?: boolean }) {
   const grid = cols === 2 ? "sm:grid-cols-2" : cols === 4 ? "sm:grid-cols-2 xl:grid-cols-4" : "sm:grid-cols-2 lg:grid-cols-3";
   return (
-    <dl className={`${band ? "band" : "quiet border border-wine-800"} grid gap-px overflow-hidden rounded-xl bg-wine-800/60 ${grid}`}>
+    // Dividers are outlines on each tile, and the list itself has the tile colour, so a row that is
+    // not full (7 tiles in 4 columns) ends in plain band colour, never a grey hole.
+    <dl className={`${band ? "band" : "quiet border border-wine-800"} grid overflow-hidden rounded-xl bg-wine-900 ${grid}`}>
       {items.map((s) => (
-        <div key={s.label + s.value} className="bg-wine-900 p-6 text-cream">
+        <div key={s.label + s.value} className="bg-wine-900 p-6 text-cream outline outline-1 outline-wine-800/60">
           <dd className={`font-display ${isTbc(s.value) ? "text-xl italic text-cream/50" : "text-4xl text-gold"}`}>{s.value}</dd>
           <dt className="mt-3 text-sm leading-relaxed text-cream/85">{s.label}</dt>
           {s.note && <dd className="mt-1 text-xs text-cream/55">{s.note}</dd>}

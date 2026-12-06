@@ -1,5 +1,5 @@
 import { Timeline } from "@/components/figures";
-import { DotGrid, GroupedBars } from "@/components/lp/annex/figures";
+import { DotGrid, GroupedBars, JCurve, LongTail } from "@/components/lp/annex/figures";
 import { AnnexEnd, DataTable } from "@/components/lp/annex/parts";
 import { Block, LpPage, lpMetadata, Sources, StatBand } from "@/components/lp/shell";
 
@@ -45,6 +45,12 @@ export default function AnnexVentureCapital() {
               <div className="mt-5 max-w-3xl space-y-4 leading-relaxed text-ink/85">{a.powerLaw.body.map((p) => <p key={p}>{p}</p>)}</div>
               <div className="mt-8"><DotGrid groups={a.powerLaw.groups} annotation={a.powerLaw.annotation} title={a.powerLaw.chartTitle} /></div>
               <p className="mt-3 text-xs text-muted">{a.powerLaw.caption}</p>
+              <h3 className="display mt-12 text-xl text-heading">{a.powerLaw.curves.title}</h3>
+              <div className="mt-5 grid gap-5 lg:grid-cols-2">
+                <LongTail t={a.powerLaw.curves.tail} />
+                <JCurve t={a.powerLaw.curves.j} />
+              </div>
+              <p className="mt-3 text-xs text-muted">{a.powerLaw.curves.illustrative}</p>
               <Sources label={src}>{a.powerLaw.source}</Sources>
             </Block>
 
@@ -61,7 +67,7 @@ export default function AnnexVentureCapital() {
               <p className="mt-6 max-w-3xl leading-relaxed text-ink/85">{a.risks.closing}</p>
             </Block>
 
-            <Block title={a.heads.mitigation} headline={a.mitigation.headline}>
+            <Block title={a.heads.mitigation} headline={a.mitigation.headline} headlineEm={a.mitigation.headlineEm}>
               <p className="mt-4 max-w-3xl leading-relaxed text-ink/85">{a.mitigation.intro}</p>
               <div className="mt-7 overflow-x-auto rounded-xl border border-line bg-paper">
                 <table className="w-full min-w-[44rem] text-left text-sm">

@@ -157,12 +157,13 @@ export const process = [
   "Investment committee decision",
 ];
 
-export const construction = [
-  { label: "Companies per fund", value: "POC 10–15 · Malbec 1 20–25" },
+/** Strategy page. `rows`: one line per vehicle, so the cards line up. */
+export const construction: { label: string; value?: string; note?: string; rows?: (readonly [string, string])[] }[] = [
+  { label: "Companies per fund", rows: [["Malbec POC", "10–15"], ["Malbec 1", "20–25"]] },
   { label: "Geographic split", value: "75% Israel · 25% Latin America", note: "Israel: higher valuations and tax incentives. Latin America: scarce local capital, so our cheque matters more" },
-  { label: "First ticket", value: "POC $50K–$150K · Malbec 1 $100K–$350K" },
-  { label: "Follow-on", value: "Malbec 1: up to $1M per company (max 10% of the fund) · POC: no reserve" },
-  { label: "Reserves", value: "Malbec 1: about 35% of investable capital" },
+  { label: "First ticket", rows: [["Malbec POC", "$50K–$150K"], ["Malbec 1", "$100K–$350K"]] },
+  { label: "Follow-on", rows: [["Malbec POC", "No reserve"], ["Malbec 1", "Up to $1M per company"]], note: "At most 10% of the fund in one company" },
+  { label: "Reserves", rows: [["Malbec POC", "None"], ["Malbec 1", "About 35% of investable capital"]] },
   { label: "Approach", value: "Co-invest with reputable funds; lead when it matters" },
 ];
 
@@ -183,8 +184,8 @@ export const lpPortfolio: {
 export const nextInvestments: { name: string; sector: string; stage: string; entry: string }[] = [
   { name: "Propin", sector: "Geo-tech", stage: "Pre-seed", entry: "$6M" },
   { name: "BiggerPicture.AI", sector: "SaaS", stage: "Seed", entry: "$4M" },
-  { name: "Sigma", sector: "Fintech", stage: "Pre-seed", entry: TBC },
-  { name: "AgriPass", sector: "", stage: "", entry: TBC },
+  { name: "Sigma", sector: "Fintech", stage: "Pre-seed", entry: "$10M" },
+  { name: "AgriPass", sector: "", stage: "", entry: "$18M" },
 ];
 
 export const pipeline = [
@@ -262,6 +263,8 @@ export const investorBase = {
     { value: "~$1.1M", label: "committed, including soft commitments" },
   ],
   countries: ["Israel", "United States", "Argentina", "Panama", "United Kingdom", "Portugal"],
+  /** Flag for each country above, same order (components/lp/flag.tsx). */
+  flags: ["il", "us", "ar", "pa", "gb", "pt"],
   note: "From fund records, 4 December 2026.",
 };
 
@@ -303,7 +306,7 @@ export const welcomeStats = [
   { value: "7", label: "investments, from 250+ startups evaluated" },
   { value: "5 of 7", label: "already marked up since entry" },
   { value: "$2M · $10M", label: "Malbec POC and Malbec 1, open now" },
-  { value: "75 / 25", label: "Israel / Latin America" },
+  { value: "75% / 25%", label: "Israel / Latin America" },
 ];
 
 export const execSummary = [
@@ -328,7 +331,7 @@ export const chain = [
   { step: "The flip", number: "58%", text: "of Israel's exports are high-tech today, $85B a year. Yozma (1993) seeded the venture industry that did it." },
   { step: "The grape", number: "1853", text: "the year Malbec arrived from France. Argentina made it the world's benchmark." },
   { step: "The mirror", number: "60 / 10", text: "Argentina today: 60% agriculture, 10% knowledge. Israel two generations ago." },
-  { step: "The gap", number: ">100×", text: "per-capita difference in venture financing. The missing piece is not talent." },
+  { step: "The gap", number: ">100×", text: "per-capita difference in venture financing.", punch: "The missing piece is capital." },
 ];
 export const chainSource = "Israel Innovation Authority, State of High-Tech 2026; OECD on Yozma; Argencon 2025; Malbec Ventures analysis.";
 

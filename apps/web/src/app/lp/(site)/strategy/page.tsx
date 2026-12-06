@@ -1,5 +1,5 @@
 import { Bubbles, Contrast, Timeline } from "@/components/figures";
-import { Block, Facts, LpPage, lpMetadata } from "@/components/lp/shell";
+import { Block, LpPage, lpMetadata } from "@/components/lp/shell";
 
 export const generateMetadata = lpMetadata("strategy");
 
@@ -105,7 +105,26 @@ export default function Strategy() {
       </Block>
 
       <Block title={t.construction}>
-        <Facts items={construction} cols={3} />
+        <dl className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          {construction.map((f) => (
+            <div key={f.label} className="bg-paper p-6">
+              <dt className="eyebrow">{f.label}</dt>
+              {f.rows ? (
+                <dd className="mt-3 space-y-2">
+                  {f.rows.map(([who, v]) => (
+                    <div key={who} className="grid grid-cols-[6.5rem_1fr] items-baseline gap-3 border-b border-line/70 pb-2 last:border-0 last:pb-0">
+                      <span className="text-xs text-muted">{who}</span>
+                      <span className="font-display text-lg leading-snug text-heading">{v}</span>
+                    </div>
+                  ))}
+                </dd>
+              ) : (
+                <dd className="mt-3 font-display text-xl leading-snug text-heading">{f.value}</dd>
+              )}
+              {f.note && <dd className="mt-2 text-sm text-muted">{f.note}</dd>}
+            </div>
+          ))}
+        </dl>
       </Block>
 
       <Block title={t.cheque}>

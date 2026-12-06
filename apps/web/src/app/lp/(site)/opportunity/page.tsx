@@ -193,6 +193,7 @@ export default function Opportunity() {
             </tbody>
           </table>
         </div>
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink/85">{t.whoBuysNote}</p>
       </Block>
           </>
         );

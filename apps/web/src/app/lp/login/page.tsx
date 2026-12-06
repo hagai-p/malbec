@@ -29,7 +29,7 @@ async function LoginBody({ searchParams }: Props) {
         <div className="py-16">
           <p className="eyebrow !text-gold">{t.eyebrow}</p>
           <h1 className="display mt-5 text-4xl sm:text-5xl">
-            {t.title} <em className="text-gold">{t.em}</em>
+            {t.title} <em className="!text-gold">{t.em}</em>
           </h1>
         </div>
         <p className="text-xs uppercase tracking-[0.22em] text-cream/50">Tel Aviv — Buenos Aires</p>

@@ -101,7 +101,7 @@ export default function AnnexVision() {
             </section>
 
             <section className="quiet -mx-6 bg-wine-950 px-6 py-10 text-center text-cream sm:-mx-12 sm:rounded-xl sm:px-12 lg:mx-0">
-              <RouteMap cities={a.hero.cities} legs={[]} alt={a.hero.mapAlt} localTime={a.hero.localTime} animate={false} />
+              <RouteMap cities={a.hero.cities} legs={[]} alt={a.hero.mapAlt} localTime={a.hero.localTime} animate={false} light />
               <h2 className="display mt-8 text-3xl sm:text-4xl">{a.closing.headline}</h2>
               <p className="mt-3 text-lg text-cream/85">{a.closing.body}</p>
               <a href={`mailto:${site.email}?subject=${encodeURIComponent(a.closing.subject)}`} className="btn-gold mt-6 inline-flex">{a.closing.cta}</a>

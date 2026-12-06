@@ -16,15 +16,15 @@ export default function TrackRecord() {
         return (
           <>
             <Block title={t.scoreboard}>
-              <StatBand band items={c.scoreboard} />
+              <StatBand band cols={4} items={c.scoreboard} />
             </Block>
 
             <Block title={t.chart}>
               <ValuationDumbbell
-                rows={holdings.map((h) => ({ name: h.name, entry: h.entry, latest: h.current, entryText: m(h.entry), latestText: m(h.current), multiple: x(h.current / h.entry) }))}
+                rows={holdings.map((h) => ({ name: h.name, country: c.lpPortfolio.find((p) => p.name === h.name)?.country ?? "", entry: h.entry, latest: h.current, entryText: m(h.entry), latestText: m(h.current), multiple: x(h.current / h.entry) }))}
                 max={20_000_000}
                 ticks={[0, 5, 10, 15, 20].map((v) => ({ value: v * 1e6, text: `${es ? "US$" : "$"}${v}M` }))}
-                labels={{ entry: t.chartEntry, latest: t.chartLatest, caption: t.chartCaption }}
+                labels={{ entry: t.chartEntry, latest: t.chartLatest, caption: t.chartCaption, israel: "Israel", argentina: "Argentina" }}
               />
             </Block>
 

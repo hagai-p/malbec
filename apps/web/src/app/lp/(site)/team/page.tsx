@@ -44,7 +44,7 @@ export default function LpTeam() {
                 <Block key={g.key} title={g.title}>
                   <ul className={`grid gap-5 ${g.people.length % 3 === 0 ? "lg:grid-cols-3" : "sm:grid-cols-2"}`}>
                     {g.people.map((p) => (
-                      <li key={p.name} className="quiet rounded-xl bg-wine-950 p-6 text-cream">
+                      <li key={p.name} className="quiet rounded-xl border border-line bg-paper p-6 text-cream">
                         <div className="flex items-center gap-4">
                           <Avatar person={p} />
                           <div>
