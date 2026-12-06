@@ -44,6 +44,17 @@ Sources for content: "ARG VC Ecosystem as an Export Story" (ASHRA, 18.8.26) and 
 - Portfolio (LP): WATCHIT shown as a "possible bridge" (sells in the EU and US; Malbec helping it into Latin America). Approve the wording; the public site still lists it under "Israeli deep tech, for Latin American customers" (public-site session). AgriPass added to Next investments without sector or stage: add it to Malbec Manager or send the details.
 - For LPs page still says 12+ investors, > $1M committed, and countries incl. Uruguay and Mexico. Malbec Manager shows 23 investors, $541.6K committed ($471.6K paid in, $560K soft), in Israel, US, Argentina, Panama, UK and Portugal. Not changed: confirm which to show.
 
+## LP annexes (6 Dec 2026)
+
+Built from "Malbec Ventures - LP Website Annex Content Pack - DEC 2026" (`content/lp/annex.ts`, Spanish in `annex.es.ts`). Three pages under "Annexes" in the sidebar: VC as an asset class, Israel and Argentina, The vision.
+- Fund figures follow the site's current numbers (250+ reviewed, 7 companies, the proposed construction), not the pack's older "Fund I 30 to 40 companies / 30% reserves".
+- Pack CONFIRM items left out: the second Bezos quote (2015 shareholder letter), the six-bucket power-law chart (the two verified headline figures are shown as a 100-dot grid instead), and the 2021–24 annual funding series.
+- Shown as "to be confirmed" in the Annex 2 scoreboard: Argentine M&A year (99 deals, ~$8B), Argentine unicorns (11–12), Argentine active funds (~30). The site's Opportunity page still says ~20 funds and 12 unicorns: align once confirmed.
+- Before launch: play the DealBook passage once to confirm the Bezos quote punctuation; check the Cambridge Associates, NVCA and Stanford figures as labelled in the pack.
+- Miami is described as "the gateway... our base for investor relations across the Americas" (pack point 9): confirm.
+- Visuals are drawn, not photographs: route map (animated, respects reduced motion), city skylines, illustrated offices (labelled "Illustrative"), founders-around-a-table diagram. Replace with real photography of offices and events when available; the pack's image prompts can brief a photographer or image model.
+- Spanish: review "modelo" for playbook, "añadas" for vintages, and that "presentación de Malbec para la Embajada, con datos de Dealroom" describes the source correctly.
+
 ## LP content revision (6 Dec 2026)
 
 - Path: four stages, POC $2M → Malbec 1 $10M → Malbec 2 $25M → Malbec 3 $50M (Malbec 3 added as "Future"; confirm). POC marked as a trust with IBI Capital as trustee.

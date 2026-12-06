@@ -8,12 +8,14 @@ import { getContent } from "@/content/localized";
 import type { LpLocale } from "@/lib/lp-locale";
 import * as en from "./fund";
 import * as es from "./fund.es";
+import * as annexEn from "./annex";
+import * as annexEs from "./annex.es";
 import { lpUi } from "./ui";
 
-const base = { ...en, mirror, talent, sectors, story };
+const base = { ...en, ...annexEn, mirror, talent, sectors, story };
 
 export function getLp(locale: LpLocale) {
-  const content = (locale === "es" ? { ...base, ...es } : base) as typeof base;
+  const content = (locale === "es" ? { ...base, ...es, ...annexEs } : base) as typeof base;
   const site = getContent(locale);
   return {
     ...content,

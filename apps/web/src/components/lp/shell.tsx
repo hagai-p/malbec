@@ -27,7 +27,7 @@ export function LpFrame({ children }: { children: React.ReactNode }) {
 
 /** Logo, EN / ES, the section names in the chosen language, sign out. Reads the language cookie. */
 async function FrameNav() {
-  const { ui, lpNav, locale } = getLp(await getLpLocale());
+  const { ui, lpNav, annexNav, locale } = getLp(await getLpLocale());
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-6 lg:block">
@@ -35,7 +35,7 @@ async function FrameNav() {
         <div className="lg:mt-5"><LangSwitch current={locale} label={ui.shell.languages} /></div>
         <p className="eyebrow hidden lg:mt-6 lg:block">{ui.shell.siteLabel}</p>
       </div>
-      <LpNavLinks items={lpNav} />
+      <LpNavLinks items={lpNav} annex={annexNav} />
       <form action={signOut} className="hidden px-6 py-6 lg:block">
         <button type="submit" className="text-xs uppercase tracking-[0.2em] text-muted hover:text-accent">
           {ui.shell.signOut}
