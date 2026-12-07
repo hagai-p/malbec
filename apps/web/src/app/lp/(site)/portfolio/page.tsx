@@ -21,7 +21,7 @@ function Figures({ h, c }: { h: Holding; c: Lp }) {
 
 export default function LpPortfolio() {
   return (
-    <LpPage slug="portfolio" number="05">
+    <LpPage slug="portfolio">
       {(_viewer, c) => {
         const t = c.ui.portfolio;
         // Holdings are matched by position: fund.ts and fund.es.ts list the same companies in the same order.

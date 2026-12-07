@@ -54,6 +54,7 @@ export const lpMetadata = (slug: LpSlug) => async (): Promise<Metadata> => ({
 
 type PageProps = {
   slug: LpSlug;
+  /** Only for pages outside the main menu order (the annexes: A1, A2, A3). */
   number?: string;
   children: (viewer: Viewer, c: Lp) => React.ReactNode | Promise<React.ReactNode>;
 };
@@ -68,7 +69,7 @@ export function LpPage(props: PageProps) {
   );
 }
 
-async function Verified({ slug, number, children }: PageProps) {
+async function Verified({ slug, number: fixed, children }: PageProps) {
   const viewer = await requireLp();
   if (viewer.guest) await trackGuest(viewer.email, "page_view", slug);
   else await logActivity(viewer.id, "page_view", slug);
@@ -81,6 +82,8 @@ async function Verified({ slug, number, children }: PageProps) {
   const here = slug === "welcome" ? "/lp" : `/lp/${slug}`;
   const at = order.findIndex((n) => n.href === here);
   const nextPage = !slug.startsWith("annex-") && at >= 0 ? order[at + 1] : undefined;
+  // The page number follows the menu order, so moving a page in `lpNav` renumbers everything.
+  const number = at < 0 ? fixed : at < c.lpNav.length ? String(at + 1).padStart(2, "0") : `A${at - c.lpNav.length + 1}`;
   return (
     <div lang={c.locale}>
       {viewer.guest ? (

@@ -33,7 +33,7 @@ async function UpdateList({ t }: { t: Lp["ui"]["updates"] }) {
 
 export default function Updates() {
   return (
-    <LpPage slug="updates" number="11">
+    <LpPage slug="updates">
       {(_viewer, c) => <UpdateList t={c.ui.updates} />}
     </LpPage>
   );

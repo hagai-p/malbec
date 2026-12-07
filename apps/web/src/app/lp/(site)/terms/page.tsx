@@ -4,7 +4,7 @@ export const generateMetadata = lpMetadata("terms");
 
 export default function Terms() {
   return (
-    <LpPage slug="terms" number="08">
+    <LpPage slug="terms">
       {(_viewer, c) => {
         const t = c.ui.terms;
         const poc = c.vehicles.find((v) => v.key === "poc");

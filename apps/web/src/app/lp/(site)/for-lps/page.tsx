@@ -7,7 +7,7 @@ export const generateMetadata = lpMetadata("for-lps");
 
 export default function ForLps() {
   return (
-    <LpPage slug="for-lps" number="09">
+    <LpPage slug="for-lps">
       {(_viewer, c) => {
         const t = c.ui.forLps;
         const { investorBase, lpValue, quotes } = c;

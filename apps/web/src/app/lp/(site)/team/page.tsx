@@ -27,7 +27,7 @@ function Compact({ people }: { people: Person[] }) {
 
 export default function LpTeam() {
   return (
-    <LpPage slug="team" number="07">
+    <LpPage slug="team">
       {(_viewer, c) => {
         const t = c.ui.team;
         return (

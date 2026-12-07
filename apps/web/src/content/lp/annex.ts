@@ -224,7 +224,7 @@ export const annexEco = {
     closing: "Technology is already Israel's main export. In Argentina it is the third-largest, behind agriculture and energy, and it is growing at more than 10% a year.",
   },
   talent: {
-    headline: "Two different schools. The same calibre of founder.",
+    headline: "Two different schools. Great founders in both.",
     rows: [
       ["Where talent is formed", "Elite military technology units (8200, 81, Talpiot) and research universities: Technion, Hebrew University, Tel Aviv University, Weizmann Institute", "A free public university system with more than two million students. University of Buenos Aires, ITBA, UTN, Córdoba. CONICET research network"],
       ["Known for", "Cybersecurity, AI, semiconductors, defence technology, digital health", "Fintech, e-commerce, software services, biotech, agtech"],

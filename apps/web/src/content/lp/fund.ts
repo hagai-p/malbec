@@ -8,14 +8,16 @@ export const TBC = "To be confirmed";
 
 export const lpNav = [
   { href: "/lp", label: "Welcome" },
+  { href: "/lp/overview", label: "Overview" },
+  { href: "/lp/team", label: "Team & governance" },
   { href: "/lp/opportunity", label: "Opportunity" },
+  { href: "/lp/thesis", label: "Thesis" },
   { href: "/lp/strategy", label: "Strategy" },
-  { href: "/lp/path", label: "The path" },
   { href: "/lp/portfolio", label: "Portfolio & pipeline" },
   { href: "/lp/track-record", label: "Track record" },
-  { href: "/lp/team", label: "Team & governance" },
-  { href: "/lp/terms", label: "Terms" },
   { href: "/lp/for-lps", label: "For LPs" },
+  { href: "/lp/path", label: "The path" },
+  { href: "/lp/terms", label: "Terms" },
   { href: "/lp/data-room", label: "Data room" },
   { href: "/lp/updates", label: "Updates" },
   { href: "/lp/next-steps", label: "FAQ & next steps" },
@@ -310,7 +312,7 @@ export const welcomeStats = [
 ];
 
 export const execSummary = [
-  { lead: "A >100× gap.", text: "Israel invests about $1,540 per person in venture a year. Argentina invests about $10, with talent of the same calibre." },
+  { lead: "A >100× gap.", text: "Israel invests about $1,540 per person in venture a year. Argentina invests about $10, with great talent in both." },
   { lead: "The same trade, one generation later.", text: "Venture capital turned Israel from an orange exporter into an $85B high-tech exporter. Argentina stands where Israel once stood." },
   { lead: "The entry price.", text: "Seed rounds price at about $3M in Argentina against about $8M in Israel, with almost no competing term sheets." },
   { lead: "Institutional capital is already moving.", text: "RIGI, Stargate Argentina, a seven-year high in exits, and Israel's first export-credit line to Argentina in twenty years." },

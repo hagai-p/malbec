@@ -37,7 +37,7 @@ async function DocumentList({ t }: { t: Lp["ui"]["dataRoom"] }) {
 
 export default function DataRoom() {
   return (
-    <LpPage slug="data-room" number="10">
+    <LpPage slug="data-room">
       {(_viewer, c) => <DocumentList t={c.ui.dataRoom} />}
     </LpPage>
   );

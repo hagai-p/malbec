@@ -4,7 +4,7 @@ export const generateMetadata = lpMetadata("path");
 
 export default function Path() {
   return (
-    <LpPage slug="path" number="04">
+    <LpPage slug="path">
       {(_viewer, c) => {
         const t = c.ui.path;
         return (

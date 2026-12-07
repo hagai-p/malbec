@@ -228,7 +228,7 @@ export const annexEco: typeof annexEcoEn = {
     closing: "La tecnología ya es la principal exportación de Israel. En Argentina es la tercera, detrás del agro y la energía, y crece a más del 10% anual.",
   },
   talent: {
-    headline: "Dos escuelas distintas. Fundadores del mismo nivel.",
+    headline: "Dos escuelas distintas. Grandes fundadores en las dos.",
     rows: [
       ["Dónde se forma el talento", "Unidades militares de tecnología de élite (8200, 81, Talpiot) y universidades de investigación: Technion, Universidad Hebrea, Universidad de Tel Aviv, Instituto Weizmann", "Un sistema universitario público y gratuito con más de dos millones de estudiantes. Universidad de Buenos Aires, ITBA, UTN, Córdoba. La red de investigación del CONICET"],
       ["Conocido por", "Ciberseguridad, IA, semiconductores, tecnología de defensa, salud digital", "Fintech, e-commerce, servicios de software, biotecnología, agtech"],

@@ -5,7 +5,7 @@ export const generateMetadata = lpMetadata("track-record");
 
 export default function TrackRecord() {
   return (
-    <LpPage slug="track-record" number="06">
+    <LpPage slug="track-record">
       {(_viewer, c) => {
         const t = c.ui.trackRecord;
         const es = c.locale === "es";

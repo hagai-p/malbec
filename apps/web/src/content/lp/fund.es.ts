@@ -23,14 +23,16 @@ export const TBC = "A confirmar";
 
 export const lpNav = [
   { href: "/lp", label: "Bienvenida" },
+  { href: "/lp/overview", label: "Panorama" },
+  { href: "/lp/team", label: "Equipo y gobierno" },
   { href: "/lp/opportunity", label: "Oportunidad" },
+  { href: "/lp/thesis", label: "Tesis" },
   { href: "/lp/strategy", label: "Estrategia" },
-  { href: "/lp/path", label: "El camino" },
   { href: "/lp/portfolio", label: "Portafolio y pipeline" },
   { href: "/lp/track-record", label: "Track record" },
-  { href: "/lp/team", label: "Equipo y gobierno" },
-  { href: "/lp/terms", label: "Términos" },
   { href: "/lp/for-lps", label: "Para LPs" },
+  { href: "/lp/path", label: "El camino" },
+  { href: "/lp/terms", label: "Términos" },
   { href: "/lp/data-room", label: "Data room" },
   { href: "/lp/updates", label: "Novedades" },
   { href: "/lp/next-steps", label: "Preguntas y próximos pasos" },
@@ -316,7 +318,7 @@ export const welcomeStats: typeof welcomeStatsEn = [
 ];
 
 export const execSummary = [
-  { lead: "Una brecha de más de 100×.", text: "Israel invierte unos US$1.540 por persona por año en venture capital. Argentina invierte unos US$10, con un talento del mismo nivel." },
+  { lead: "Una brecha de más de 100×.", text: "Israel invierte unos US$1.540 por persona por año en venture capital. Argentina invierte unos US$10, con gran talento en los dos países." },
   { lead: "La misma jugada, una generación después.", text: "El venture capital convirtió a Israel de exportador de naranjas en un exportador de alta tecnología por US$85.000 millones. Argentina está hoy donde estuvo Israel." },
   { lead: "El precio de entrada.", text: "Las rondas seed se valúan en unos US$3M en Argentina, contra unos US$8M en Israel, y casi sin term sheets que compitan." },
   { lead: "El capital institucional ya se está moviendo.", text: "RIGI, Stargate Argentina, exits en su máximo en siete años y la primera línea de crédito a la exportación de Israel hacia Argentina en veinte años." },

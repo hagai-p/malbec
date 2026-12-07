@@ -1,3 +1,4 @@
+import { TwoBrands } from "@/components/figures";
 import { FoundersTable, RouteMap, Skyline, StoryIcon } from "@/components/lp/annex/figures";
 import { AnnexEnd } from "@/components/lp/annex/parts";
 import { LpPage, lpMetadata } from "@/components/lp/shell";
@@ -13,6 +14,7 @@ export default function AnnexVision() {
     <LpPage slug="annex-vision" number="A3">
       {(_viewer, c) => {
         const a = c.annexVision;
+        const w = c.ui.welcome;
         return (
           <>
             <section className="band -mx-6 bg-wine-950 px-6 py-10 text-cream sm:-mx-12 sm:rounded-xl sm:px-12 lg:mx-0">
@@ -30,6 +32,23 @@ export default function AnnexVision() {
                 </p>
               ))}
               <p className="display pl-11 text-3xl text-accent sm:text-4xl">{a.manifesto.last}</p>
+            </section>
+
+            {/* Two nations, two crops (moved here from the Welcome page). */}
+            <section>
+              <h2 className="display text-3xl text-heading">{w.brandsTitle}</h2>
+              <div className="mt-7"><TwoBrands brands={c.story.brands} line={c.story.brandsLine} /></div>
+              <div className="mt-6 grid gap-6 rounded-xl border border-accent/10 bg-red-tint p-7 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-10 sm:p-9">
+                <div className="text-center">
+                  <p className="font-display text-6xl text-accent">{c.story.nameYear}</p>
+                  <p className="mt-1 text-xs text-muted">{c.story.nameYearLabel}</p>
+                </div>
+                <div>
+                  <p className="eyebrow">{w.whyName}</p>
+                  <p className="mt-3 text-lg leading-relaxed text-ink/85">{c.story.name}</p>
+                  <p className="mt-3 font-display text-xl text-accent">{c.story.nameLine}</p>
+                </div>
+              </div>
             </section>
 
             <section>

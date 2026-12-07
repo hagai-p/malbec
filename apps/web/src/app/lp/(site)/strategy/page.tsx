@@ -1,13 +1,15 @@
-import { Bubbles, Contrast, Timeline } from "@/components/figures";
+import { Bubbles, Timeline } from "@/components/figures";
 import { Block, LpPage, lpMetadata } from "@/components/lp/shell";
+import { coInvestors } from "@/content/portfolio";
 
 export const generateMetadata = lpMetadata("strategy");
 
 export default function Strategy() {
   return (
-    <LpPage slug="strategy" number="03">
+    <LpPage slug="strategy">
       {(_viewer, c) => {
-        const { afterTheCheque, alphaLevers, communities, construction, contrast, israeliValue, physicalAi, processTimeline, sourcingNetwork, vehiclePillars, whyThroughMalbec, sectors } = c;
+        const { access, afterTheCheque, communities, construction, israeliValue, processTimeline, sourcingNetwork, vehiclePillars, whyThroughMalbec, sectors } = c;
+        const o = c.ui.opportunity;
         const t = c.ui.strategy;
         return (
           <>
@@ -33,45 +35,8 @@ export default function Strategy() {
             </dl>
           </aside>
         </div>
-      </Block>
-
-      <Block title={israeliValue.title} note={israeliValue.note}>
-        <ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {israeliValue.items.map((v) => (
-            <li key={v.title} className="bg-paper p-6 odd:last:sm:col-span-2 lg:odd:last:col-span-1 lg:[&:nth-child(3n+2)]:last:col-span-2">
-              <h3 className="font-display text-lg text-heading">{v.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{v.text}</p>
-            </li>
-          ))}
-        </ul>
-      </Block>
-
-      <Block title={communities.title} note={communities.note}>
-        <ul className="grid gap-4 md:grid-cols-3">
-          {communities.items.map((c) => (
-            <li key={c.title} className="quiet rounded-xl bg-wine-900 p-6 text-cream">
-              <h3 className="font-display text-xl">{c.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-cream/80">{c.text}</p>
-            </li>
-          ))}
-        </ul>
-      </Block>
-
-      <Block title={t.returns} note={t.returnsNote}>
-        <ol className="quiet grid gap-px overflow-hidden rounded-xl border border-wine-800 bg-wine-800/60 sm:grid-cols-2 lg:grid-cols-5">
-          {alphaLevers.map((l) => (
-            <li key={l.n} className="bg-wine-900 p-5 text-cream">
-              <p className="text-xs text-gold">{l.n}</p>
-              <p className="mt-1 font-display text-lg leading-snug">{l.title}</p>
-              <p className="mt-3 font-display text-3xl text-gold">{l.number}</p>
-              <p className="mt-3 text-sm leading-relaxed text-cream/75">{l.text}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-6"><Contrast others={contrast.others} we={contrast.we} labels={{ others: c.ui.figures.othersSee, we: c.ui.figures.weSee }} /></div>
-      </Block>
-
-      <Block title={t.where}>
+        <h3 className="mt-10 font-display text-xl text-heading">{t.where}</h3>
+        <div className="mt-4">
         <ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
           {sectors.core.map((s) => (
             <li key={s.name} className="bg-paper p-6">
@@ -81,27 +46,60 @@ export default function Strategy() {
           ))}
         </ul>
         <p className="mt-4 text-sm text-muted">{t.opportunistic} {sectors.opportunistic.join(` ${t.and} `)}.</p>
-        <section className="quiet mt-8 rounded-xl bg-wine-950 p-7 text-cream sm:p-9">
-          <h3 className="display text-2xl sm:text-3xl">{physicalAi.title}</h3>
-          <p className="mt-4 max-w-3xl leading-relaxed text-cream/85">{physicalAi.text}</p>
-          <ul className="mt-7 grid gap-px overflow-hidden rounded-lg bg-cream/10 sm:grid-cols-2">
-            {physicalAi.companies.map((c) => (
-              <li key={c.name} className="bg-wine-950 p-5">
-                <p className="font-display text-lg text-gold">{c.name}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-cream/75">{c.text}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 text-sm text-cream/70">{physicalAi.pipeline}</p>
-        </section>
+        <p className="mt-2 text-sm font-medium text-ink">{t.physicalLine}</p>
+        </div>
       </Block>
 
-      <Block title={t.sourcing}>
+      <Block title={t.edgeTitle} note={access.line}>
+        <ol className="grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+          {access.advantages.map((a, i) => (
+            <li key={a.title} className="bg-paper p-6 md:last:col-span-2 lg:last:col-span-2">
+              <p className="text-xs font-semibold text-accent">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-1 font-display text-lg text-heading">{a.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{a.text}</p>
+            </li>
+          ))}
+        </ol>
+        <h3 className="mt-8 font-display text-xl text-heading">{o.alongside}</h3>
+        <p className="mt-3 font-display text-lg leading-relaxed text-heading">
+          {coInvestors.map((n, i) => (
+            <span key={n}>{n}{i < coInvestors.length - 1 && <span className="mx-2 text-gold-deep">·</span>}</span>
+          ))}
+        </p>
+      </Block>
+
+      <Block title={t.bring} note={israeliValue.note}>
+        <h3 className="font-display text-xl text-heading">{israeliValue.title}</h3>
+        <div className="mt-4">
+        <ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          {israeliValue.items.map((v) => (
+            <li key={v.title} className="bg-paper p-6 odd:last:sm:col-span-2 lg:odd:last:col-span-1 lg:[&:nth-child(3n+2)]:last:col-span-2">
+              <h3 className="font-display text-lg text-heading">{v.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{v.text}</p>
+            </li>
+          ))}
+        </ul>
+        </div>
+        <h3 className="mt-10 font-display text-xl text-heading">{communities.title}</h3>
+        <p className="mt-2 max-w-2xl text-muted">{communities.note}</p>
+        <div className="mt-4">
+        <ul className="grid gap-4 md:grid-cols-3">
+          {communities.items.map((c) => (
+            <li key={c.title} className="quiet rounded-xl bg-wine-900 p-6 text-cream">
+              <h3 className="font-display text-xl">{c.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-cream/80">{c.text}</p>
+            </li>
+          ))}
+        </ul>
+        </div>
+      </Block>
+
+      <Block title={t.sourcingProcess} note={t.processNote}>
         <Bubbles items={sourcingNetwork} centre="Tel Aviv · Buenos Aires" />
-      </Block>
-
-      <Block title={t.process} note={t.processNote}>
+        <h3 className="mt-10 font-display text-xl text-heading">{t.processSub}</h3>
+        <div className="mt-5">
         <Timeline steps={processTimeline} />
+        </div>
       </Block>
 
       <Block title={t.construction}>

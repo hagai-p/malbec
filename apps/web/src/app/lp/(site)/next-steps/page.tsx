@@ -6,7 +6,7 @@ export const generateMetadata = lpMetadata("next-steps");
 
 export default function NextSteps() {
   return (
-    <LpPage slug="next-steps" number="12">
+    <LpPage slug="next-steps">
       {(viewer, c) => {
         const t = c.ui.nextSteps;
         // Submitted values stay English (checked on the server); the labels follow the language.

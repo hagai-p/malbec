@@ -4,7 +4,7 @@ export const generateMetadata = lpMetadata("important-information");
 
 export default function ImportantInformation() {
   return (
-    <LpPage slug="important-information" number="13">
+    <LpPage slug="important-information">
       {(_viewer, c) => (
         <>
           {c.ui.importantInformation.prevails && (
