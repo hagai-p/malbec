@@ -275,6 +275,18 @@ export const annexEco: typeof annexEcoEn = {
       { label: "Argentina, 2025", agriculture: 60, tech: 10 },
     ],
     arrow: "Una generación, un catalizador",
+    regime: {
+      title: "Argentina con Milei: el nuevo régimen económico",
+      intro: "Desde diciembre de 2023, el gobierno del presidente Javier Milei llevó la economía hacia la estabilidad y la apertura.",
+      points: [
+        { value: "211% → 33%", text: "inflación anual, de diciembre de 2023 a octubre de 2026; inflación mensual de alrededor del 2%" },
+        { value: "Superávit", text: "presupuesto nacional con superávit en 2024, el primero desde 2010" },
+        { value: "Abril de 2025", text: "fin del cepo cambiario para personas, con un nuevo programa con el FMI" },
+        { value: "RIGI", text: "30 años de estabilidad fiscal, aduanera y cambiaria para grandes inversiones en energía, minería, infraestructura y centros de datos" },
+      ],
+      caveat: "No todo está resuelto: la pobreza bajó del 41,7% (segundo semestre de 2023) al 28,2% (segundo semestre de 2025), volvió a subir al 32,3% en el primer semestre de 2026, y los salarios reales todavía se están recuperando.",
+      source: "INDEC (precios al consumidor; pobreza e indigencia); Ministerio de Economía (resultado fiscal 2024); FMI (programa de abril de 2025); Ley 27.742 (RIGI).",
+    },
     source: "Presentaciones de Malbec Ventures (agosto de 2026), con datos de Israel Innovation Authority State of High-Tech 2026, Argencon 2025 y datos históricos de exportaciones.",
   },
   fair: {

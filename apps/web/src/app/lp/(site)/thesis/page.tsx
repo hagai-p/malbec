@@ -12,7 +12,7 @@ export default function Thesis() {
         const t = c.ui.thesis;
         return (
           <>
-            <Chain steps={t.cards} cols={4} />
+            <Chain steps={t.cards} />
             <section className="band grid gap-6 rounded-xl bg-wine-950 p-7 text-white sm:p-9 lg:grid-cols-[1.3fr_1fr] lg:items-center">
               <div>
                 <h2 className="display text-2xl sm:text-3xl">{t.mandateTitle}</h2>

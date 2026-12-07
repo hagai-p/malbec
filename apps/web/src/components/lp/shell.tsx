@@ -178,12 +178,12 @@ export function Country({ name }: { name: string }) {
 export const isTbc = (v: string) => v === "To be confirmed" || v === "A confirmar";
 
 /** Headline numbers: quiet pale tiles by default; `band` makes it the page's one deep-blue band. */
-export function StatBand({ items, cols = 3, band = false }: { items: readonly { value: string; label: string; note?: string }[]; cols?: 2 | 3 | 4; band?: boolean }) {
+export function StatBand({ items, cols = 3, band = false, tone }: { items: readonly { value: string; label: string; note?: string }[]; cols?: 2 | 3 | 4; band?: boolean; tone?: "red" }) {
   const grid = cols === 2 ? "sm:grid-cols-2" : cols === 4 ? "sm:grid-cols-2 xl:grid-cols-4" : "sm:grid-cols-2 lg:grid-cols-3";
   return (
     // Dividers are outlines on each tile, and the list itself has the tile colour, so a row that is
     // not full (7 tiles in 4 columns) ends in plain band colour, never a grey hole.
-    <dl className={`${band ? "band" : "quiet border border-wine-800"} grid overflow-hidden rounded-xl bg-wine-900 ${grid}`}>
+    <dl className={`${band ? (tone === "red" ? "band band-red" : "band") : "quiet border border-wine-800"} grid overflow-hidden rounded-xl bg-wine-900 ${grid}`}>
       {items.map((s) => (
         <div key={s.label + s.value} className="bg-wine-900 p-6 text-cream outline outline-1 outline-wine-800/60">
           <dd className={`font-display ${isTbc(s.value) ? "text-xl italic text-cream/50" : "text-4xl text-gold"}`}>{s.value}</dd>

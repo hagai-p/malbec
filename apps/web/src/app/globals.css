@@ -110,6 +110,12 @@
   --color-wine-900: #16304f;
   --color-wine-800: #6f86a3;
 }
+/* The one Malbec-red band (Track record scoreboard, Hagai's choice): white text, pale pink figures. */
+[data-theme="gallery"] .band-red {
+  --color-wine-900: #7b1e3b;
+  --color-wine-800: #a5546d;
+  --color-gold: #f6dbe3;
+}
 
 /* Gallery is sans-serif: weight and colour carry the emphasis that italics carry in Estate. */
 [data-theme="gallery"] .font-display {

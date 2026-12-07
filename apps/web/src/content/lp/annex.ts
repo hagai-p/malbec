@@ -271,6 +271,18 @@ export const annexEco = {
       { label: "Argentina, 2025", agriculture: 60, tech: 10 },
     ],
     arrow: "One generation, one catalyst",
+    regime: {
+      title: "Argentina under Milei: the new economic regime",
+      intro: "Since December 2023 the government of President Javier Milei has turned the economy towards stability and openness.",
+      points: [
+        { value: "211% → 33%", text: "annual inflation, December 2023 to October 2026; monthly inflation about 2%" },
+        { value: "Surplus", text: "federal budget in surplus in 2024, the first since 2010" },
+        { value: "April 2025", text: "currency controls lifted for individuals, under a new IMF programme" },
+        { value: "RIGI", text: "30 years of tax, customs and currency stability for large investments in energy, mining, infrastructure and data centres" },
+      ],
+      caveat: "Not all of it is done: poverty fell from 41.7% (second half of 2023) to 28.2% (second half of 2025), then rose to 32.3% in the first half of 2026, and real wages are still recovering.",
+      source: "INDEC (consumer prices; poverty and indigence); Ministry of Economy (2024 fiscal result); IMF (April 2025 programme); Law 27,742 (RIGI).",
+    },
     source: "Malbec Ventures presentations (August 2026), citing the Israel Innovation Authority State of High-Tech 2026, Argencon 2025 and historical export data.",
   },
   fair: {

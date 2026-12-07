@@ -23,7 +23,7 @@ export default function TrackRecord() {
                   <span className="text-sm text-muted">{t.deployedNote}</span>
                 </figcaption>
                 <dl className="mt-6 space-y-5">
-                  {([[t.deployedLabel, tot.invested, "var(--color-data-3)"], [t.fairLabel, tot.fairValue, "var(--color-data-1)"]] as const).map(([label, v, color]) => (
+                  {([[t.deployedLabel, tot.invested, "var(--color-data-3)"], [t.fairLabel, tot.fairValue, "#d98ba1"]] as const).map(([label, v, color]) => (
                     <div key={label} className="grid grid-cols-[8.5rem_1fr] items-center gap-4 sm:grid-cols-[10rem_1fr]">
                       <dt className="text-sm text-ink">{label}</dt>
                       <dd className="flex items-center gap-3">
@@ -35,7 +35,7 @@ export default function TrackRecord() {
                 </dl>
                 <p className="mt-5 text-xs leading-relaxed text-muted">{t.fairNote}</p>
               </figure>
-              <div className="mt-4"><StatBand band cols={4} items={c.scoreboard.filter((_, i) => i > 2)} /></div>
+              <div className="mt-4"><StatBand band tone="red" cols={4} items={c.scoreboard.filter((_, i) => i > 2)} /></div>
             </Block>
 
             <Block title={t.chart}>

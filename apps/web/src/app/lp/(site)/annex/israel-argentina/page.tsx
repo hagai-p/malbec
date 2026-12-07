@@ -90,6 +90,21 @@ export default function AnnexEcosystems() {
               <p className="mt-6 text-xs leading-relaxed text-cream/60">{src} {a.mirror.source}</p>
             </section>
 
+            <section className="rounded-xl border-t-2 border-data-2 bg-ar-tint p-7 sm:p-9">
+              <h2 className="display text-2xl text-heading sm:text-3xl">{a.mirror.regime.title}</h2>
+              <p className="mt-3 max-w-3xl leading-relaxed text-ink/85">{a.mirror.regime.intro}</p>
+              <dl className="mt-6 grid gap-px overflow-hidden rounded-lg bg-data-2/25 sm:grid-cols-2">
+                {a.mirror.regime.points.map((p) => (
+                  <div key={p.value} className="bg-ar-tint p-5">
+                    <dt className="font-display text-2xl text-ar-deep">{p.value}</dt>
+                    <dd className="mt-1.5 text-sm leading-relaxed text-ink/85">{p.text}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted">{a.mirror.regime.caveat}</p>
+              <p className="mt-3 text-xs leading-relaxed text-muted">{src} {a.mirror.regime.source}</p>
+            </section>
+
             <Block title={a.heads.fair} headline={a.fair.headline}>
               <div className="mt-6"><DataTable head={a.fair.head} rows={a.fair.rows} minWidth="44rem" /></div>
               <Sources label={src}>{a.fair.source}</Sources>

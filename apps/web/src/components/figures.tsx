@@ -72,17 +72,17 @@ export function PriceBars({ items }: { items: readonly { label: string; text: st
 /** A linked chain of steps, one headline number each. */
 export function Chain({ steps, cols = 5 }: { steps: readonly { step: string; number: string; text: string; punch?: string }[]; cols?: 4 | 5 }) {
   return (
-    <ol className={`quiet grid gap-px overflow-hidden rounded-xl border border-wine-800 bg-wine-800/60 ${cols === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-5"}`}>
+    <ol className={`quiet grid gap-px overflow-hidden rounded-xl border border-wine-800 bg-wine-800/60 ${cols === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"}`}>
       {steps.map((s, i) => (
         <li key={s.step} className="relative bg-wine-900 p-5 text-cream">
           <p className="text-[0.65rem] uppercase tracking-[0.2em] text-gold">
             {String(i + 1).padStart(2, "0")} · {s.step}
           </p>
-          <p className="mt-3 font-display text-3xl text-cream">{s.number}</p>
+          <p className={`mt-3 whitespace-nowrap font-display text-cream ${cols === 5 ? "text-3xl xl:text-2xl" : "text-3xl"}`}>{s.number}</p>
           {s.punch && <p className="mt-2 font-display text-base leading-snug text-accent">{s.punch}</p>}
           <p className="mt-3 text-sm leading-relaxed text-cream/75">{s.text}</p>
           {i < steps.length - 1 && (
-            <span aria-hidden className={`absolute -right-2 top-1/2 z-10 hidden -translate-y-1/2 font-display text-xl text-gold ${cols === 4 ? "lg:block" : "md:block"}`}>→</span>
+            <span aria-hidden className={`absolute -right-2 top-1/2 z-10 hidden -translate-y-1/2 font-display text-xl text-gold ${cols === 4 ? "lg:block" : "xl:block"}`}>→</span>
           )}
         </li>
       ))}

@@ -1,3 +1,4 @@
+import { Flag } from "@/components/lp/flag";
 import { Avatar } from "@/components/avatar";
 import { Block, LpPage, lpMetadata } from "@/components/lp/shell";
 import type { Person } from "@/content/team";
@@ -67,7 +68,15 @@ export default function LpTeam() {
             )}
 
             <Block title={t.adHoc}>
-              <p className="max-w-3xl rounded-xl border border-line bg-tint p-6 leading-relaxed text-ink/85">{t.adHocNote}</p>
+              <div className="max-w-3xl rounded-xl border border-line bg-tint p-6">
+                <p className="leading-relaxed text-ink/85">{t.adHocNote}</p>
+                <p className="mt-4 text-sm text-muted">{t.adHocWhere}</p>
+                <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink">
+                  {c.investorBase.countries.map((name, i) => (
+                    <li key={name} className="flex items-center gap-2"><Flag code={c.investorBase.flags[i]} />{name}</li>
+                  ))}
+                </ul>
+              </div>
             </Block>
           </>
         );
