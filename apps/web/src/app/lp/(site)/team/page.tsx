@@ -66,30 +66,8 @@ export default function LpTeam() {
               ),
             )}
 
-            <Block title={t.partners}>
-              <ul className="divide-y divide-line border-y border-line">
-                {c.partnerRecords.map((p) => (
-                  <li key={p.name} className="grid gap-2 py-5 md:grid-cols-[14rem_1fr]">
-                    <span className="font-display text-lg text-heading">{p.name}</span>
-                    <span className="leading-relaxed text-muted">{p.record}</span>
-                  </li>
-                ))}
-              </ul>
-            </Block>
-
-            <Block title={t.structure} note={t.structureNote}>
-              <ol className="space-y-2">
-                {c.structure.map((s, i) => (
-                  <li key={s.name} className="flex items-center gap-4">
-                    <span className="font-display text-sm italic text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="flex-1 rounded-lg border border-line bg-paper px-5 py-4">
-                      <span className="font-display text-lg text-heading">{s.name}</span>
-                      <span className="ml-3 text-sm text-muted">{s.note}</span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-3 text-xs text-muted">{t.structureFootnote}</p>
+            <Block title={t.adHoc}>
+              <p className="max-w-3xl rounded-xl border border-line bg-tint p-6 leading-relaxed text-ink/85">{t.adHocNote}</p>
             </Block>
           </>
         );

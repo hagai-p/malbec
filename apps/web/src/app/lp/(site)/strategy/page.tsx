@@ -53,7 +53,7 @@ export default function Strategy() {
       <Block title={t.edgeTitle} note={access.line}>
         <ol className="grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
           {access.advantages.map((a, i) => (
-            <li key={a.title} className="bg-paper p-6 md:last:col-span-2 lg:last:col-span-2">
+            <li key={a.title} className={`p-6 ${"highlight" in a && a.highlight ? "bg-red-tint" : "bg-paper"}`}>
               <p className="text-xs font-semibold text-accent">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="mt-1 font-display text-lg text-heading">{a.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{a.text}</p>

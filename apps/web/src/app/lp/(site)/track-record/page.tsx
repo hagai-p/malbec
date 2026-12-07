@@ -16,7 +16,26 @@ export default function TrackRecord() {
         return (
           <>
             <Block title={t.scoreboard}>
-              <StatBand band cols={4} items={c.scoreboard} />
+              {/* Capital deployed and fair value as two bars on one scale; the other figures as tiles. */}
+              <figure className="rounded-xl border border-line bg-paper p-6 sm:p-7">
+                <figcaption className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="font-display text-xl text-heading">{t.deployed}</span>
+                  <span className="text-sm text-muted">{t.deployedNote}</span>
+                </figcaption>
+                <dl className="mt-6 space-y-5">
+                  {([[t.deployedLabel, tot.invested, "var(--color-data-3)"], [t.fairLabel, tot.fairValue, "var(--color-data-1)"]] as const).map(([label, v, color]) => (
+                    <div key={label} className="grid grid-cols-[8.5rem_1fr] items-center gap-4 sm:grid-cols-[10rem_1fr]">
+                      <dt className="text-sm text-ink">{label}</dt>
+                      <dd className="flex items-center gap-3">
+                        <span className="h-7 rounded-r-md" style={{ width: `${(v / tot.fairValue) * 80}%`, background: color }} />
+                        <span className="whitespace-nowrap font-display text-2xl text-heading">{c.money(v)}</span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-5 text-xs leading-relaxed text-muted">{t.fairNote}</p>
+              </figure>
+              <div className="mt-4"><StatBand band cols={4} items={c.scoreboard.filter((_, i) => i > 2)} /></div>
             </Block>
 
             <Block title={t.chart}>

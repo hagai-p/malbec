@@ -24,7 +24,7 @@ export const TBC = "A confirmar";
 export const lpNav = [
   { href: "/lp", label: "Bienvenida" },
   { href: "/lp/overview", label: "Panorama" },
-  { href: "/lp/team", label: "Equipo y gobierno" },
+  { href: "/lp/team", label: "Equipo" },
   { href: "/lp/opportunity", label: "Oportunidad" },
   { href: "/lp/thesis", label: "Tesis" },
   { href: "/lp/strategy", label: "Estrategia" },
@@ -262,6 +262,8 @@ export const lpValue = [
   "Oportunidades de coinversión junto a operadores y ángeles con trayectoria",
   "Gestión activa del portafolio, con apoyo práctico",
   "Reportes transparentes y acceso directo a los socios",
+  "Potencial de retornos altos, al entrar en grandes compañías antes de que suban sus valuaciones",
+  "Impacto: ser parte de la construcción de un puente entre dos ecosistemas",
 ];
 
 export const investorBase = {
@@ -402,6 +404,7 @@ export const access = {
     { title: "Dentro de las redes de fundadores de Israel", text: "Redes de egresados de las FDI (Armada, Fuerza Aérea, 8200, 81, Talpiot), universidades y oficinas de transferencia tecnológica, agencias gubernamentales de innovación y la comunidad de ángeles de Israel." },
     { title: "Lo mejor de América Latina, antes que el resto", text: "ARCAP y fondos locales, los polos de investigación del INTA y el CONICET, embajadas y cámaras. Con unos 30 fondos de venture capital activos en Argentina contra unos 800 en Israel, nadie se disputa todavía a los mejores fundadores." },
     { title: "Los fundadores nos eligen por el otro lado", text: "Las startups israelíes quieren clientes e ingenieros latinoamericanos; las startups latinoamericanas quieren el método y los inversores israelíes. Somos el puente que necesitan, así que vemos la operación temprano y ganamos la asignación." },
+    { title: "Justo antes de que suba la valuación", text: "Invertimos con tracción temprana, justo antes de que se espere un salto en la valuación de una compañía: en general acompañando rondas, y liderando cuando hace falta.", highlight: true },
     { title: "Un lugar en las rondas que importan", text: "Coinvertimos con fondos como Techstars, Gravity Climate, Alaya Capital y Elah Fund, y lideramos cuando marca la diferencia, como en la ronda puente de Dtect Vision." },
   ],
   proof: [

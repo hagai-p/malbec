@@ -79,8 +79,8 @@ export function Chain({ steps, cols = 5 }: { steps: readonly { step: string; num
             {String(i + 1).padStart(2, "0")} · {s.step}
           </p>
           <p className="mt-3 font-display text-3xl text-cream">{s.number}</p>
-          <p className="mt-3 text-sm leading-relaxed text-cream/75">{s.text}</p>
           {s.punch && <p className="mt-2 font-display text-base leading-snug text-accent">{s.punch}</p>}
+          <p className="mt-3 text-sm leading-relaxed text-cream/75">{s.text}</p>
           {i < steps.length - 1 && (
             <span aria-hidden className={`absolute -right-2 top-1/2 z-10 hidden -translate-y-1/2 font-display text-xl text-gold ${cols === 4 ? "lg:block" : "md:block"}`}>→</span>
           )}

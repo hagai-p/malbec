@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CaseCard } from "@/components/figures";
 import { Block, isTbc, LpPage, lpMetadata, Country } from "@/components/lp/shell";
 import type { Lp } from "@/content/lp";
@@ -27,6 +28,7 @@ export default function LpPortfolio() {
         // Holdings are matched by position: fund.ts and fund.es.ts list the same companies in the same order.
         const holdingOf = (name: string) => c.holdings.find((h) => h.name === name);
         const groupOf = (name: string) => c.companies.find((co) => co.name === name)?.group;
+        const logoOf = (name: string) => c.companies.find((co) => co.name === name)?.logo;
         return (
           <>
             <Block title={t.inAction}>
@@ -44,8 +46,15 @@ export default function LpPortfolio() {
                       const h = holdingOf(co.name);
                       return (
                         <li key={co.name} className="rounded-xl border border-line bg-paper p-6 sm:p-7">
-                          <div className="flex flex-wrap items-baseline justify-between gap-3">
-                            <h3 className="font-display text-2xl text-heading">{co.name}</h3>
+                          <div className="flex flex-wrap items-center justify-between gap-3">
+                            <div className="flex items-center gap-4">
+                              {logoOf(co.name) && (
+                                <span className="flex h-12 w-24 shrink-0 items-center justify-center rounded-md border border-line bg-white p-1.5">
+                                  <Image src={logoOf(co.name)!} alt="" width={160} height={64} className="max-h-9 w-auto max-w-full object-contain" />
+                                </span>
+                              )}
+                              <h3 className="font-display text-2xl text-heading">{co.name}</h3>
+                            </div>
                             <span className="inline-flex items-center gap-1.5 rounded-full bg-sand px-3 py-1 text-xs text-muted"><Country name={co.country} /> · {co.sector}</span>
                           </div>
                           <p className="mt-3 leading-relaxed text-ink/85">{co.note}</p>

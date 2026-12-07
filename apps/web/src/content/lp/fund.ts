@@ -9,7 +9,7 @@ export const TBC = "To be confirmed";
 export const lpNav = [
   { href: "/lp", label: "Welcome" },
   { href: "/lp/overview", label: "Overview" },
-  { href: "/lp/team", label: "Team & governance" },
+  { href: "/lp/team", label: "Team" },
   { href: "/lp/opportunity", label: "Opportunity" },
   { href: "/lp/thesis", label: "Thesis" },
   { href: "/lp/strategy", label: "Strategy" },
@@ -255,6 +255,8 @@ export const lpValue = [
   "Co-investment opportunities alongside seasoned operators and angels",
   "Active portfolio management with hands-on support",
   "Transparent reporting and direct access to the partners",
+  "Potential for high returns, from entering great companies before their valuations rise",
+  "Impact: being part of building a bridge between two ecosystems",
 ];
 
 export const investorBase = {
@@ -396,6 +398,7 @@ export const access = {
     { title: "Inside Israel's founder networks", text: "IDF alumni networks (Navy, Air Force, 8200, 81, Talpiot), universities and tech-transfer offices, government innovation agencies and Israel's angel community." },
     { title: "Latin America's best, before the crowd", text: "ARCAP and local funds, INTA and CONICET research hubs, embassies and chambers. With about 30 active venture funds in Argentina against about 800 in Israel, the best founders are not yet fought over." },
     { title: "Founders choose us for the other side", text: "Israeli startups want Latin American customers and engineers; Latin American startups want the Israeli playbook and investors. We are the bridge they need, so we see the deal early and win the allocation." },
+    { title: "In just before the valuation rises", text: "We invest at early traction, just before a company's valuation is expected to step up: usually following on, and leading when necessary.", highlight: true },
     { title: "A seat in the rounds that matter", text: "We co-invest with funds such as Techstars, Gravity Climate, Alaya Capital and Elah Fund, and lead when it makes the difference, as in Dtect Vision's bridge round." },
   ],
   proof: [

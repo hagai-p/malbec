@@ -11,27 +11,24 @@ export default function Overview() {
       {(_viewer, c) => {
         const t = c.ui.overview;
         // Figures come from the confirmed terms table (content/lp/fund.ts), so they cannot drift from Terms.
-        const [size, , , , companies, ticket] = c.termsTable;
-        const count = (s: string) => s.split(" ")[0];
-        const per = (s: string) => s.replace(/ (per company|por compañía)$/, "");
-        const tiles: { label: string; lines: string[]; note: string }[] = [
-          { label: t.size, lines: [size.poc, size.m1], note: t.vehicles },
-          { label: t.stage, lines: [t.stageValue], note: c.termsTable[3].poc },
-          { label: t.companies, lines: [count(companies.poc), count(companies.m1)], note: t.vehicles },
-          { label: t.ticket, lines: [per(ticket.poc), per(ticket.m1)], note: `${t.vehicles}, ${t.ticketNote}` },
-          { label: t.geography, lines: [t.geoValue], note: t.geoNote },
-          { label: t.reserves, lines: [t.reservesValue], note: t.reservesNote },
+        const row = (i: number) => c.termsTable[i];
+        const per = (v: string) => v.replace(/ (per company|por compañía)$/, "");
+        const pick = [0, 1, 3, 4, 5, 7]; // size, structure, stage, portfolio, first ticket, reserves
+        const vehicles = [
+          { name: t.pocName, sub: t.pocSub, rows: pick.map((i) => [row(i).label, per(row(i).poc)] as const) },
+          { name: "Malbec 1", sub: t.m1Sub, rows: pick.map((i) => [row(i).label, per(row(i).m1)] as const) },
         ];
         return (
           <>
             <Block title={t.who}>
               <ul className="grid gap-4 md:grid-cols-3">
                 {t.cards.map((card, i) => (
-                  <li key={card.tag} className={`rounded-xl p-6 ${i === 1 ? "band bg-wine-950 text-white" : "border border-line bg-paper"}`}>
-                    <p className={`eyebrow ${i === 1 ? "!text-gold" : ""}`}>{card.tag}</p>
-                    {"number" in card && card.number && <p className="mt-3 font-display text-6xl leading-none text-gold">{card.number}</p>}
-                    <p className={`mt-3 font-display text-xl leading-snug ${i === 1 ? "" : "text-heading"}`}>{card.title}</p>
-                    <p className={`mt-2 text-sm leading-relaxed ${i === 1 ? "text-white/80" : "text-muted"}`}>{card.text}</p>
+                  <li key={card.tag} className={`rounded-xl border p-6 ${i === 1 ? "border-line bg-tint" : "border-line bg-paper"}`}>
+                    <p className="eyebrow">{card.tag}</p>
+                    {"sub" in card && card.sub && <p className="mt-0.5 text-xs text-muted">{card.sub}</p>}
+                    {"number" in card && card.number && <p className="mt-3 font-display text-6xl leading-none text-accent">{card.number}</p>}
+                    <p className="mt-3 font-display text-xl leading-snug text-heading">{card.title}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{card.text}</p>
                   </li>
                 ))}
               </ul>
@@ -48,17 +45,25 @@ export default function Overview() {
             </Block>
 
             <Block title={t.fund} note={t.fundNote}>
-              <dl className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-                {tiles.map((tile) => (
-                  <div key={tile.label} className="bg-paper p-6">
-                    <dd className="font-display text-3xl leading-tight text-accent">
-                      {tile.lines.map((l) => <span key={l} className="block whitespace-nowrap">{l}</span>)}
-                    </dd>
-                    <dt className="mt-3 font-display text-lg text-heading">{tile.label}</dt>
-                    <dd className="mt-1 text-sm text-muted">{tile.note}</dd>
-                  </div>
+              <div className="grid gap-4 md:grid-cols-2">
+                {vehicles.map((v) => (
+                  <section key={v.name} className="overflow-hidden rounded-xl border border-line bg-paper">
+                    <header className="border-b border-line bg-tint px-6 py-4">
+                      <h3 className="font-display text-2xl text-heading">{v.name}</h3>
+                      <p className="text-sm text-muted">{v.sub}</p>
+                    </header>
+                    <dl>
+                      {v.rows.map(([label, value]) => (
+                        <div key={label} className="grid grid-cols-[8.5rem_1fr] items-baseline gap-4 border-b border-line/70 px-6 py-3 last:border-0">
+                          <dt className="text-sm text-muted">{label}</dt>
+                          <dd className={`font-display leading-snug text-heading ${label === row(0).label ? "text-2xl !text-accent" : "text-lg"}`}>{value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </section>
                 ))}
-              </dl>
+              </div>
+              <p className="mt-4 text-sm text-ink/85">{t.both}</p>
               <p className="mt-4 text-sm"><Link href="/lp/terms" prefetch={false} className="text-accent underline underline-offset-4">{t.more} →</Link></p>
             </Block>
           </>

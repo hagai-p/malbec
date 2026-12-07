@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Chain } from "@/components/figures";
 import { LpPage, lpMetadata, Sources } from "@/components/lp/shell";
 
@@ -22,6 +23,13 @@ export default function Thesis() {
                   <li key={th} className="rounded-md border border-white/25 px-3 py-2 text-sm">{th}</li>
                 ))}
               </ul>
+            </section>
+            <section className="rounded-xl border border-accent/15 bg-red-tint p-7 sm:p-8">
+              <p className="eyebrow">{t.guidelineTitle}</p>
+              <p className="mt-3 max-w-3xl font-display text-xl leading-snug text-heading">{t.guideline}</p>
+              <p className="mt-3 text-sm text-ink/85">
+                {t.guidelineExamples} <Link href="/lp/portfolio" prefetch={false} className="text-accent underline underline-offset-4">{c.lpNav.find((n) => n.href === "/lp/portfolio")?.label} →</Link>
+              </p>
             </section>
             <Sources label={c.ui.shell.sources}>{t.source}</Sources>
           </>

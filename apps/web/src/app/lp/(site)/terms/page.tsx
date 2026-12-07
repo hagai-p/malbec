@@ -65,6 +65,21 @@ export default function Terms() {
                 ))}
               </dl>
             </Block>
+
+            <Block title={c.ui.team.structure} note={c.ui.team.structureNote}>
+              <ol className="space-y-2">
+                {c.structure.map((st, i) => (
+                  <li key={st.name} className="flex items-center gap-4">
+                    <span className="font-display text-sm text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="flex-1 rounded-lg border border-line bg-paper px-5 py-4">
+                      <span className="font-display text-lg text-heading">{st.name}</span>
+                      <span className="ml-3 text-sm text-muted">{st.note}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-3 text-xs text-muted">{c.ui.team.structureFootnote}</p>
+            </Block>
           </>
         );
       }}
