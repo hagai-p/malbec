@@ -44,6 +44,16 @@ export default function Overview() {
               </div>
             </Block>
 
+            {/* The idea in two sentences, from Annex 2. */}
+            <figure className="rounded-xl border-l-2 border-data-1 bg-tint px-6 py-6 sm:px-8">
+              <blockquote className="max-w-3xl font-display text-xl leading-snug text-heading sm:text-2xl">
+                {t.idea} <span className="text-accent">{t.ideaEm}</span>
+              </blockquote>
+              <figcaption className="mt-4 text-sm">
+                <Link href="/lp/annex/israel-argentina" prefetch={false} className="text-accent underline underline-offset-4">{t.ideaLink} →</Link>
+              </figcaption>
+            </figure>
+
             <Block title={t.fund} note={t.fundNote}>
               <div className="grid gap-4 md:grid-cols-2">
                 {vehicles.map((v) => (

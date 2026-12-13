@@ -81,6 +81,7 @@ const en = {
     geography: "Geography", geoValue: "75% · 25%", geoNote: "Israel · Latin America",
     reserves: "Reserves", reservesValue: "~35%", reservesNote: "of investable capital in Malbec 1, to follow the winners",
     more: "Full terms",
+    idea: "Israel once exported oranges. Venture capital turned it into a high-tech exporter: 58% of all its exports today. Argentina today looks like Israel a generation ago.", ideaEm: "The talent is there; the missing piece, venture capital, is what Israel knows how to build.", ideaLink: "Annex 2 · Israel and Argentina",
     pocName: "Malbec Trust · POC", pocSub: "Proof of Concept", m1Sub: "The first institutional fund", both: "Both vehicles: about 75% Israeli companies and 25% Latin American startups.",
   },
   thesis: {
@@ -287,6 +288,7 @@ const es: LpUi = {
     geography: "Geografía", geoValue: "75% · 25%", geoNote: "Israel · América Latina",
     reserves: "Reservas", reservesValue: "~35%", reservesNote: "del capital invertible de Malbec 1, para acompañar a las ganadoras",
     more: "Términos completos",
+    idea: "Israel exportaba naranjas. El venture capital lo convirtió en un exportador de alta tecnología: hoy el 58% de todas sus exportaciones. La Argentina de hoy se parece al Israel de hace una generación.", ideaEm: "El talento está; lo que falta, el venture capital, es lo que Israel sabe construir.", ideaLink: "Anexo 2 · Israel y Argentina",
     pocName: "Malbec Trust · POC", pocSub: "Prueba de concepto", m1Sub: "El primer fondo institucional", both: "Los dos vehículos: alrededor de 75% en compañías israelíes y 25% en startups de América Latina.",
   },
   thesis: {
