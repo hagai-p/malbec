@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { startTransition, useActionState, useRef, useState } from "react";
+import { FileDrop, fileProblem, uploadDirect } from "@/components/lp/file-drop";
 import type { FormState } from "@/lib/actions";
 import { saveHolding, uploadInvestorDocument } from "@/lib/portal-admin-actions";
 
@@ -55,18 +56,43 @@ export function HoldingForm({ userId, vehicle, label, values }: { userId: string
 
 export function InvestorDocForm({ userId, categories, vehicles }: { userId: string; categories: readonly string[]; vehicles: Record<string, string> }) {
   const [state, action, pending] = useActionState(uploadInvestorDocument, initial);
+  const [file, setFile] = useState<File | null>(null);
+  const [progress, setProgress] = useState<number | null>(null);
+  const [local, setLocal] = useState<FormState>(initial);
+  const form = useRef<HTMLFormElement>(null);
+  const busy = pending || progress != null;
+  const shown: FormState = local.status === "error" ? local : state;
+
+  // Submitted from code, so the chosen file is kept when something needs fixing.
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const problem = fileProblem(file);
+    if (!String(fd.get("title") ?? "").trim()) return setLocal({ status: "error", errors: { title: "Give the document a title." } });
+    if (problem) return setLocal({ status: "error", errors: { file: problem } });
+    setLocal(initial);
+    setProgress(0);
+    const up = await uploadDirect("investor-docs", file!, setProgress, userId);
+    setProgress(null);
+    if ("error" in up) return setLocal({ status: "error", message: up.error });
+    fd.set("storage_path", up.path);
+    startTransition(() => action(fd));
+    setFile(null);
+    form.current?.reset();
+  }
+
   return (
-    <form action={action} noValidate className="space-y-5 rounded-xl border border-line bg-paper p-6">
+    <form ref={form} onSubmit={submit} noValidate className="space-y-5 rounded-xl border border-line bg-paper p-6">
       <input type="hidden" name="user_id" value={userId} />
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="doc-title" name="title" label="Title" state={state} placeholder="Q3 2026 capital account statement" />
-        <Field id="doc-date" name="document_date" label="Document date" type="date" state={state} defaultValue={new Date().toISOString().slice(0, 10)} />
+        <Field id="doc-title" name="title" label="Title" state={shown} placeholder="Q3 2026 capital account statement" />
+        <Field id="doc-date" name="document_date" label="Document date" type="date" state={shown} defaultValue={new Date().toISOString().slice(0, 10)} />
         <div>
           <label htmlFor="doc-category" className="label">Type</label>
           <select id="doc-category" name="category" className="field !py-2.5" defaultValue="Statement">
             {categories.map((c) => <option key={c}>{c}</option>)}
           </select>
-          {state.errors?.category && <p className="mt-1.5 text-sm text-danger">{state.errors.category}</p>}
+          {shown.errors?.category && <p className="mt-1.5 text-sm text-danger">{shown.errors.category}</p>}
         </div>
         <div>
           <label htmlFor="doc-vehicle" className="label">Vehicle</label>
@@ -76,16 +102,12 @@ export function InvestorDocForm({ userId, categories, vehicles }: { userId: stri
           </select>
         </div>
       </div>
-      <div>
-        <label htmlFor="doc-file" className="label">File (PDF or image)</label>
-        <input id="doc-file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp" className="block text-sm" />
-        {state.errors?.file && <p className="mt-1.5 text-sm text-danger">{state.errors.file}</p>}
-      </div>
+      <FileDrop file={file} onFile={setFile} error={shown.errors?.file} progress={progress} />
       <label className="flex items-center gap-3 text-sm">
         <input type="checkbox" name="notify" defaultChecked className="accent-accent" /> Email the investor that a new document is waiting (no details in the email)
       </label>
-      <Status state={state} />
-      <button type="submit" disabled={pending} className="btn-wine disabled:opacity-60">{pending ? "Uploading…" : "Add document"}</button>
+      <Status state={shown} />
+      <button type="submit" disabled={busy} className="btn-wine disabled:opacity-60">{progress != null ? `Uploading ${progress}%…` : pending ? "Saving…" : "Add document"}</button>
     </form>
   );
 }

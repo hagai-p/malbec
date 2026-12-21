@@ -5,6 +5,7 @@ import { requireAdmin } from "./auth";
 import { hashToken, newToken } from "./dd";
 import { sendEmail } from "./email";
 import { requestOrigin } from "./origin";
+import { uploadedFile } from "./uploaded";
 import { createAdminClient, supabaseConfigured } from "./supabase/server";
 import { site } from "@/content/site";
 import type { FormState } from "./actions";
@@ -114,19 +115,15 @@ export async function setLpStatus(form: FormData) {
 export async function uploadDocument(_prev: FormState, form: FormData): Promise<FormState> {
   await requireAdmin();
   if (!supabaseConfigured) return notReady;
-  const file = form.get("file");
+  // The file itself was sent straight to storage by the browser (lib/upload-actions.ts).
+  const storage_path = str(form, "storage_path", 200);
   const title = str(form, "title");
-  if (!title) return { status: "error", errors: { title: "Give the document a title." } };
-  if (!(file instanceof File) || !file.size) return { status: "error", errors: { file: "Choose a file." } };
-  const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
-  if (!["pdf", "png", "jpg", "jpeg", "webp"].includes(ext))
-    return { status: "error", errors: { file: "Use a PDF or an image (PNG, JPG, WebP) so it can be shown view-only." } };
-  if (file.size > 40 * 1024 * 1024) return { status: "error", errors: { file: "The file is larger than 40 MB." } };
-
+  if (!(await uploadedFile("dataroom", storage_path))) return { status: "error", errors: { file: "The file did not arrive. Please choose it again." } };
   const admin = createAdminClient();
-  const storage_path = `${crypto.randomUUID()}.${ext}`;
-  const { error: upErr } = await admin.storage.from("dataroom").upload(storage_path, file, { contentType: file.type });
-  if (upErr) return { status: "error", message: `Upload failed: ${upErr.message}` };
+  if (!title) {
+    await admin.storage.from("dataroom").remove([storage_path]);
+    return { status: "error", errors: { title: "Give the document a title." } };
+  }
   const { error } = await admin.from("documents").insert({
     title, storage_path, description: str(form, "description", 500),
     category: str(form, "category") || "General", published: form.get("published") === "on",

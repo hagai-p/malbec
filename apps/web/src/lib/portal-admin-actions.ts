@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "./auth";
 import { sendEmail } from "./email";
 import { requestOrigin } from "./origin";
+import { uploadedFile } from "./uploaded";
 import { docCategories, portalVehicles, vehicleIds, type VehicleId } from "./portal";
 import { createAdminClient, supabaseConfigured } from "./supabase/server";
 import { site } from "@/content/site";
@@ -81,7 +82,8 @@ export async function uploadInvestorDocument(_prev: FormState, form: FormData): 
   const p = await investor(user_id);
   if (!p) return { status: "error", message: "Unknown investor." };
 
-  const file = form.get("file");
+  // The file itself was sent straight to storage by the browser (lib/upload-actions.ts).
+  const storage_path = str(form, "storage_path", 200);
   const title = str(form, "title", 200);
   const category = str(form, "category");
   const vehicle = str(form, "vehicle");
@@ -91,18 +93,13 @@ export async function uploadInvestorDocument(_prev: FormState, form: FormData): 
   if (!(docCategories as readonly string[]).includes(category)) errors.category = "Choose a type.";
   if (vehicle && !vehicleIds.includes(vehicle as VehicleId)) errors.vehicle = "Choose a vehicle.";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(document_date)) errors.document_date = "Choose the document's date.";
-  if (!(file instanceof File) || !file.size) errors.file = "Choose a file.";
-  if (Object.keys(errors).length) return { status: "error", message: "Please check the highlighted fields.", errors };
-
-  const f = file as File;
-  const ext = f.name.split(".").pop()?.toLowerCase() ?? "";
-  if (!["pdf", "png", "jpg", "jpeg", "webp"].includes(ext)) return { status: "error", errors: { file: "Use a PDF or an image (PNG, JPG, WebP)." } };
-  if (f.size > 40 * 1024 * 1024) return { status: "error", errors: { file: "The file is larger than 40 MB." } };
-
+  const arrived = await uploadedFile("investor-docs", storage_path, user_id);
+  if (!arrived) errors.file = "The file did not arrive. Please choose it again.";
   const admin = createAdminClient();
-  const storage_path = `${user_id}/${crypto.randomUUID()}.${ext}`;
-  const { error: upErr } = await admin.storage.from("investor-docs").upload(storage_path, f, { contentType: f.type });
-  if (upErr) return { status: "error", message: `Upload failed: ${upErr.message}` };
+  if (Object.keys(errors).length) {
+    if (arrived) await admin.storage.from("investor-docs").remove([storage_path]);
+    return { status: "error", message: "Please check the highlighted fields.", errors };
+  }
   const { error } = await admin.from("investor_documents").insert({ user_id, title, category, vehicle: vehicle || null, document_date, storage_path });
   if (error) {
     await admin.storage.from("investor-docs").remove([storage_path]);

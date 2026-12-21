@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { startTransition, useActionState, useRef, useState } from "react";
+import { FileDrop, fileProblem, uploadDirect } from "@/components/lp/file-drop";
 import type { FormState } from "@/lib/actions";
 import { createCampaign, inviteLp, postUpdate, uploadDocument } from "@/lib/admin-actions";
 
@@ -15,11 +16,11 @@ function Status({ state }: { state: FormState }) {
   );
 }
 
-function Input({ name, label, state, type = "text", required }: { name: string; label: string; state: FormState; type?: string; required?: boolean }) {
+function Input({ name, label, state, type = "text", required, inputRef }: { name: string; label: string; state: FormState; type?: string; required?: boolean; inputRef?: React.Ref<HTMLInputElement> }) {
   return (
     <div>
       <label htmlFor={name} className="label">{label}</label>
-      <input id={name} name={name} type={type} required={required} className="field !py-2.5" />
+      <input ref={inputRef} id={name} name={name} type={type} required={required} className="field !py-2.5" />
       {state.errors?.[name] && <p className="mt-1.5 text-sm text-danger">{state.errors[name]}</p>}
     </div>
   );
@@ -50,21 +51,44 @@ export function InviteForm() {
 
 export function UploadForm() {
   const [state, action, pending] = useActionState(uploadDocument, initial);
+  const [file, setFile] = useState<File | null>(null);
+  const [progress, setProgress] = useState<number | null>(null);
+  const [local, setLocal] = useState<FormState>(initial);
+  const title = useRef<HTMLInputElement>(null);
+  const form = useRef<HTMLFormElement>(null);
+  const busy = pending || progress != null;
+  const shown: FormState = local.status === "error" ? local : state;
+
+  // Submitted from code, so the chosen file is kept when something needs fixing.
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const problem = fileProblem(file);
+    if (!String(fd.get("title") ?? "").trim()) return setLocal({ status: "error", errors: { title: "Give the document a title." } });
+    if (problem) return setLocal({ status: "error", errors: { file: problem } });
+    setLocal(initial);
+    setProgress(0);
+    const up = await uploadDirect("dataroom", file!, setProgress);
+    setProgress(null);
+    if ("error" in up) return setLocal({ status: "error", message: up.error });
+    fd.set("storage_path", up.path);
+    startTransition(() => action(fd));
+    setFile(null);
+    form.current?.reset();
+  }
+
   return (
-    <form action={action} noValidate className="space-y-5 rounded-xl border border-line bg-paper p-6">
+    <form ref={form} onSubmit={submit} noValidate className="space-y-5 rounded-xl border border-line bg-paper p-6">
       <div className="grid gap-5 sm:grid-cols-2">
-        <Input name="title" label="Title" state={state} required />
-        <Input name="category" label="Category" state={state} />
+        <Input name="title" label="Title" state={shown} required inputRef={title} />
+        <Input name="category" label="Category" state={shown} />
       </div>
-      <Input name="description" label="Short description" state={state} />
-      <div>
-        <label htmlFor="file" className="label">File (PDF or image)</label>
-        <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp" className="block text-sm" />
-        {state.errors?.file && <p className="mt-1.5 text-sm text-danger">{state.errors.file}</p>}
-      </div>
+      <Input name="description" label="Short description" state={shown} />
+      <FileDrop file={file} onFile={setFile} error={shown.errors?.file} progress={progress}
+        titleFrom={(t) => { if (title.current && !title.current.value.trim()) title.current.value = t; }} />
       <label className="flex items-center gap-3 text-sm"><input type="checkbox" name="published" className="accent-accent" /> Visible to LPs straight away</label>
-      <Status state={state} />
-      <button type="submit" disabled={pending} className="btn-wine disabled:opacity-60">{pending ? "Uploading…" : "Add document"}</button>
+      <Status state={shown} />
+      <button type="submit" disabled={busy} className="btn-wine disabled:opacity-60">{progress != null ? `Uploading ${progress}%…` : pending ? "Saving…" : "Add document"}</button>
     </form>
   );
 }
