@@ -20,8 +20,9 @@ export const legal: Record<string, LegalDoc> = {
         heading: "Analytics",
         body: [
           "We measure how this site is used: which pages are visited, how long they are read, which links are clicked, and where visitors come from (for example a link we shared on LinkedIn). We use this only in aggregate, to understand what is useful and improve the site.",
-          "We do not use cookies or similar storage on your device for this, and we do not store your IP address. Each visit is counted with a code derived from your connection that changes every day, so visits cannot be linked from one day to the next or to you. We record only your country and the type of device.",
+          "For this basic measurement we do not use cookies or similar storage on your device, and we do not store your IP address. Each visit is counted with a code derived from your connection that changes every day, so visits cannot be linked from one day to the next or to you. We record only your country and the type of device.",
           "The site is hosted by Vercel, which also provides anonymous visit statistics on our behalf. Usage records are deleted after 13 months.",
+          "Only if you accept on the cookie banner, we also use PostHog (PostHog Inc., with data stored in the European Union) for more detailed analytics: PostHog sets a cookie and uses your browser's local storage to recognise your browser across visits, records the pages you view and the links you click, and may record an anonymised replay of how you use the page, with anything typed into forms hidden. If you decline, PostHog is not loaded and nothing is stored. You can change your choice at any time under Cookie settings at the bottom of each page.",
         ],
       },
       {
@@ -86,8 +87,9 @@ export const legalEs: Record<string, LegalDoc> = {
         heading: "Analítica",
         body: [
           "Medimos cómo se usa este sitio: qué páginas se visitan, cuánto tiempo se leen, en qué enlaces se hace clic y desde dónde llegan los visitantes (por ejemplo, un enlace que compartimos en LinkedIn). Usamos esta información solo de forma agregada, para entender qué resulta útil y mejorar el sitio.",
-          "Para esto no usamos cookies ni almacenamiento similar en tu dispositivo, y no guardamos tu dirección IP. Cada visita se cuenta con un código derivado de tu conexión que cambia todos los días, de modo que las visitas no pueden vincularse de un día a otro ni con vos. Solo registramos tu país y el tipo de dispositivo.",
+          "Para esta medición básica no usamos cookies ni almacenamiento similar en tu dispositivo, y no guardamos tu dirección IP. Cada visita se cuenta con un código derivado de tu conexión que cambia todos los días, de modo que las visitas no pueden vincularse de un día a otro ni con vos. Solo registramos tu país y el tipo de dispositivo.",
           "El sitio está alojado en Vercel, que también nos provee estadísticas anónimas de visitas. Los registros de uso se eliminan a los 13 meses.",
+          "Solo si aceptás en el aviso de cookies, también usamos PostHog (PostHog Inc., con los datos alojados en la Unión Europea) para una analítica más detallada: PostHog guarda una cookie y usa el almacenamiento local de tu navegador para reconocerlo entre visitas, registra las páginas que ves y los enlaces en los que hacés clic, y puede grabar una reproducción anónima de cómo usás la página, ocultando todo lo que escribas en formularios. Si rechazás, PostHog no se carga y no se guarda nada. Podés cambiar tu decisión cuando quieras desde Configuración de cookies, al pie de cada página.",
         ],
       },
       {

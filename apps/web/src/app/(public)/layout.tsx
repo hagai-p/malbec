@@ -1,3 +1,4 @@
+import { PostHogConsent } from "@/components/analytics/posthog";
 import { Tracker } from "@/components/analytics/tracker";
 import { VercelAnalytics } from "@/components/analytics/vercel";
 
@@ -8,6 +9,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       {children}
       <Tracker site="public" />
       <VercelAnalytics />
+      <PostHogConsent />
     </div>
   );
 }

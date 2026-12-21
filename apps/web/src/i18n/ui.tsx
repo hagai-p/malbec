@@ -19,8 +19,16 @@ const en = {
     contact: "Contact",
     privacy: "Privacy",
     terms: "Terms",
+    cookies: "Cookie settings",
     disclaimer:
       "This website is for general information only. Nothing on it is an offer to sell, or a solicitation of an offer to buy, any security or interest in any fund. Any such offer is made only to qualified investors through confidential offering documents.",
+  },
+  consent: {
+    title: "Cookies on this site",
+    body: "With your permission we use PostHog analytics cookies to understand how visitors use the site, such as which pages are read and which links are clicked. Nothing is set unless you accept, and you can change your mind at any time under Cookie settings at the bottom of each page.",
+    more: "Privacy notice",
+    accept: "Accept",
+    decline: "Decline",
   },
   home: {
     heroAlt:
@@ -107,8 +115,16 @@ const es: Ui = {
     contact: "Contacto",
     privacy: "Privacidad",
     terms: "Términos",
+    cookies: "Configuración de cookies",
     disclaimer:
       "Este sitio tiene fines exclusivamente informativos. Nada de lo que aquí se publica constituye una oferta de venta, ni una solicitud de oferta de compra, de valores negociables o participaciones en ningún fondo. Cualquier oferta de ese tipo se realiza únicamente a inversores calificados, mediante documentos de oferta confidenciales.",
+  },
+  consent: {
+    title: "Cookies en este sitio",
+    body: "Con tu permiso usamos cookies de analítica de PostHog para entender cómo se usa el sitio, por ejemplo qué páginas se leen y en qué enlaces se hace clic. No se guarda nada si no aceptás, y podés cambiar tu decisión cuando quieras desde Configuración de cookies, al pie de cada página.",
+    more: "Aviso de privacidad",
+    accept: "Aceptar",
+    decline: "Rechazar",
   },
   home: {
     heroAlt:

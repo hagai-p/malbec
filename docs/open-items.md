@@ -10,6 +10,8 @@
 - Legal wording: privacy, terms, disclaimer, LP confidentiality terms (drafts in `content/legal.ts`).
 - Analytics wording to approve (Dec 2026): the new "Analytics" section of the privacy notice (`content/legal.ts`: cookie-free, no stored IP, daily-rotating visitor code, Vercel as processor, 13-month retention) and the extended LP activity notice in `content/lp/fund.ts` (sections, documents and time spent are recorded). LP terms version bumped to `2026-12-draft`.
 - Spanish site (Dec 2026): review the Argentine Spanish translation, especially the headline ("Los grandes emprendimientos empiezan con una copa de Malbec."), titles (e.g. "Socio Director" for Managing Partner), and the courtesy translation of the legal pages (English prevails). Files: `apps/web/src/i18n/ui.tsx`, `content/es.ts`, the `es` fields in `content/team.ts` and `content/portfolio.ts`, `legalEs` in `content/legal.ts`.
+- PostHog (Dec 2026, public site): send the project API key (starts `phc_`, EU project) so it can be set as `NEXT_PUBLIC_POSTHOG_KEY` in Vercel; until then the banner and PostHog stay off. In PostHog project settings, turn on "Discard client IP data". Sign PostHog's DPA. Approve the new PostHog paragraph in the privacy notice (EN/ES) and the banner text.
+- PostHog data warehouse (Supabase → PostHog), requested 21 Dec 2026: for the LP session. Use a read-only database role limited to the tables needed, and decide which investor fields may leave Supabase.
 - Optional: remove the custom domain malbec.ventures from the old Base44 app.
 - Logo source files (vector). Current mark is extracted from a PNG.
 - Fact corrected from the old site: Technisys was acquired by SoFi (not Visa). Confirm wording on the thesis page.
