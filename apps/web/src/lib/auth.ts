@@ -83,10 +83,29 @@ export async function getViewer(): Promise<Viewer | null> {
   };
 }
 
+/**
+ * True when someone is signed in but their profile's access end date has passed. getViewer() still
+ * returns null for them (no access); this only lets the sign-in page say why.
+ */
+async function accessEnded(): Promise<boolean> {
+  if (localPreview || !supabaseConfigured) return false;
+  const supabase = await createSessionClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return false;
+  const { data: p } = await supabase.from("profiles").select("access_expires_at").eq("id", user.id).maybeSingle();
+  return Boolean(p?.access_expires_at && new Date(p.access_expires_at) < new Date());
+}
+
+/** No viewer: back to sign-in, with a note when the cause is that access has ended. */
+async function toLogin(): Promise<never> {
+  redirect((await accessEnded()) ? "/lp/login?error=expired" : "/lp/login");
+}
+
 /** Gate for LP pages: signed in, not suspended, attested. */
 export async function requireLp(): Promise<Viewer> {
   const viewer = await getViewer();
-  if (!viewer || viewer.status === "suspended") redirect("/lp/login");
+  if (!viewer) return toLogin();
+  if (viewer.status === "suspended") redirect("/lp/login");
   if (viewer.status === "invited") redirect("/lp/welcome");
   return viewer;
 }
@@ -101,14 +120,16 @@ export async function requireInvestor(): Promise<Viewer> {
 /** Gate for the attestation step: signed in and still 'invited'. */
 export async function requireInvited(): Promise<Viewer> {
   const viewer = await getViewer();
-  if (!viewer || viewer.status === "suspended") redirect("/lp/login");
+  if (!viewer) return toLogin();
+  if (viewer.status === "suspended") redirect("/lp/login");
   if (viewer.status === "active") redirect("/lp");
   return viewer;
 }
 
 export async function requireAdmin(): Promise<Viewer> {
   const viewer = await getViewer();
-  if (!viewer || viewer.status !== "active") redirect("/lp/login");
+  if (!viewer) return toLogin();
+  if (viewer.status !== "active") redirect("/lp/login");
   if (viewer.role !== "admin") redirect("/lp");
   return viewer;
 }
