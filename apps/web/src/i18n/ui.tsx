@@ -93,7 +93,7 @@ const en = {
   meta: {
     homeTitle: "Malbec Ventures — Israel–LATAM early-stage venture capital",
     homeDescription:
-      "Malbec Ventures is the first and only Israel–LATAM cross-border VC. We back exceptional early-stage founders in Tel Aviv and Buenos Aires and help them scale globally.",
+      "Malbec Ventures is the leading Israel–Latin America cross-border VC. We back exceptional early-stage founders in Tel Aviv and Buenos Aires and help them scale globally.",
     portfolio: ["Portfolio", "The early-stage companies Malbec Ventures backs across Israel and Argentina."],
     team: ["Team", "The partners and advisors behind Malbec Ventures."],
     contact: ["Contact", "Get in touch with Malbec Ventures in Tel Aviv and Buenos Aires."],
@@ -189,7 +189,7 @@ const es: Ui = {
   meta: {
     homeTitle: "Malbec Ventures — Venture capital early-stage entre Israel y Latinoamérica",
     homeDescription:
-      "Malbec Ventures es el primer y único VC transfronterizo entre Israel y Latinoamérica. Invertimos en fundadores excepcionales en etapa temprana en Tel Aviv y Buenos Aires, y los ayudamos a escalar globalmente.",
+      "Malbec Ventures es el VC transfronterizo líder entre Israel y Latinoamérica. Invertimos en fundadores excepcionales en etapa temprana en Tel Aviv y Buenos Aires, y los ayudamos a escalar globalmente.",
     portfolio: ["Portfolio", "Las compañías early-stage que Malbec Ventures respalda en Israel y Argentina."],
     team: ["Equipo", "Los socios y asesores detrás de Malbec Ventures."],
     contact: ["Contacto", "Contactá a Malbec Ventures en Tel Aviv y Buenos Aires."],

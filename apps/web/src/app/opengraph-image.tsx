@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Malbec Ventures — the first and only Israel–LATAM cross-border VC";
+export const alt = "Malbec Ventures — the leading Israel–Latin America cross-border VC";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -18,7 +18,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 76, lineHeight: 1.1 }}>Great ventures start</div>
           <div style={{ fontSize: 76, lineHeight: 1.1, color: "#d1c09f", fontStyle: "italic" }}>with a glass of Malbec.</div>
         </div>
-        <div style={{ fontSize: 30 }}>malbec ventures · The first and only Israel–LATAM cross-border VC</div>
+        <div style={{ fontSize: 30 }}>malbec ventures · The leading Israel–Latin America cross-border VC</div>
       </div>
     ),
     size,

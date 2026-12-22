@@ -4,7 +4,7 @@ export const site = {
   publicUrl: "https://www.malbec.ventures",
   lpUrl: "https://www.malbec.online",
   headline: ["Great ventures start", "with a glass of Malbec."],
-  positioning: "The first and only Israel–LATAM cross-border VC.",
+  positioning: "The leading Israel–Latin America cross-border VC.",
   intro:
     "We are an early-stage venture fund bridging the innovation ecosystems of Israel and Latin America. We back exceptional founders in Tel Aviv and Buenos Aires and help them scale globally.",
   introSecondary:

@@ -6,7 +6,7 @@
 
 export const siteEs = {
   headline: ["Los grandes emprendimientos", "empiezan con una copa de Malbec."],
-  positioning: "El primer y único VC transfronterizo entre Israel y Latinoamérica.",
+  positioning: "El VC transfronterizo líder entre Israel y Latinoamérica.",
   intro:
     "Somos un fondo de venture capital early-stage que une los ecosistemas de innovación de Israel y América Latina. Invertimos en fundadores excepcionales en Tel Aviv y Buenos Aires y los ayudamos a escalar globalmente.",
   introSecondary:
@@ -67,7 +67,6 @@ export const termsEs: Record<string, string> = {
 export const collaboratorsEs: Record<string, string> = {
   "IDB – Inter-American Development Bank": "BID – Banco Interamericano de Desarrollo",
   "Israel–Latin America Chamber of Commerce": "Cámara de Comercio Israel–América Latina",
-  "ARCAP – Argentine Association of Private Equity, Venture and Seed Capital": "ARCAP – Asociación Argentina de Capital Privado, Emprendedor y Semilla",
   "INTA – National Institute of Agricultural Technology": "INTA – Instituto Nacional de Tecnología Agropecuaria",
   "AMIT – Unit 81 Association": "AMIT – Asociación de la Unidad 81",
   "Dolphin – S7 Submariners Association": "Dolphin – Asociación de Submarinistas S7",

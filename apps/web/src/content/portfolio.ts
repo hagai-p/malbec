@@ -155,7 +155,6 @@ export const collaborators = [
   "Google for Startups",
   "IDB – Inter-American Development Bank",
   "Israel–Latin America Chamber of Commerce",
-  "ARCAP – Argentine Association of Private Equity, Venture and Seed Capital",
   "INTA – National Institute of Agricultural Technology",
   "AMIT – Unit 81 Association",
   "Dolphin – S7 Submariners Association",

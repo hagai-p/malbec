@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.publicUrl),
   title: { default: "Malbec Ventures — Israel–LATAM early-stage venture capital", template: "%s — Malbec Ventures" },
   description:
-    "Malbec Ventures is the first and only Israel–LATAM cross-border VC. We back exceptional early-stage founders in Tel Aviv and Buenos Aires and help them scale globally.",
+    "Malbec Ventures is the leading Israel–Latin America cross-border VC. We back exceptional early-stage founders in Tel Aviv and Buenos Aires and help them scale globally.",
   openGraph: { type: "website", siteName: site.name, locale: "en_US" },
   twitter: { card: "summary_large_image" },
 };
