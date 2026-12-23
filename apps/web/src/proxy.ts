@@ -7,7 +7,7 @@ const LP_HOSTS = new Set(["malbec.online", "www.malbec.online"]);
 const PUBLIC_ORIGIN = "https://www.malbec.ventures";
 
 /** LP paths reachable without a session. */
-const OPEN_LP_PATHS = ["/lp/login", "/lp/auth"];
+const OPEN_LP_PATHS = ["/lp/login", "/lp/auth", "/lp/join"];
 
 export async function proxy(request: NextRequest) {
   const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();

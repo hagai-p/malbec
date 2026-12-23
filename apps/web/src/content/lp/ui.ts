@@ -192,9 +192,22 @@ const en = {
     investors: "Already a Malbec investor? Sign in the same way and you'll go straight to your investor portal.",
     guests: "Partners and advisers on our guest list: enter your email and you'll go straight to the fund materials.",
     linkError: "That link has expired or was already used. Enter your email for a new one.",
-    expiredError: "Your access to the investor site has ended. To continue, please contact Hagai Platin at hagai@malbec.ventures.",
     notInvited: "Not invited yet? Write to", orVisit: ", or visit",
     form: { email: "Email address", continue: "Continue", wait: "One moment…", sent: "If that address has been invited, a sign-in link is on its way. It works once and expires in an hour.", invalid: "Please enter a valid email address." },
+  },
+  join: {
+    meta: "Register", eyebrow: "By invitation", title: "A private room", em: "for potential investors.",
+    heading: "Register", intro: "Tell us who you are. We email you a link to confirm your address, and you can then read the fund materials for 14 days.",
+    first: "First name", last: "Surname", email: "Email address", termsTitle: "Confidentiality terms",
+    accept: "I have read and accept the confidentiality terms.", privacy: "Malbec Ventures records your name, email and the pages you view on this site.",
+    submit: "Email me the link", wait: "One moment…", sent: "Check your inbox. We have sent a link to confirm your email address; open it to enter.",
+    required: "Please fill in this field.", badEmail: "Please enter a valid email address.", mustAccept: "Please accept the terms to continue.",
+    closed: "This link is no longer open. To get access, write to hagai@malbec.ventures.", failed: "Something went wrong and nothing was saved. Please try again, or write to hagai@malbec.ventures.",
+  },
+  expired: {
+    meta: "Access ended", title: "Your access has ended.", ended: "It ended on", text: "If you would like more time with the materials, ask for an extension and we will answer by email.",
+    ask: "Request an extension", waiting: "Your request has been sent. We will email you once it is decided.", declined: "We could not extend your access. To talk about it, write to hagai@malbec.ventures.",
+    signOut: "Sign out", dateLocale: "en-GB",
   },
   dataRoom: { empty: "Fund documents are available on request. Write to us and we will open them for you here.", open: "Open →" },
   updates: {
@@ -400,9 +413,22 @@ const es: LpUi = {
     investors: "¿Ya sos inversor de Malbec? Ingresá de la misma forma y vas directo a tu portal de inversor.",
     guests: "Socios y asesores en nuestra lista de invitados: ingresá tu email y vas directo a los materiales del fondo.",
     linkError: "Ese link venció o ya se usó. Ingresá tu email para recibir uno nuevo.",
-    expiredError: "Tu acceso al sitio para inversores terminó. Para seguir, escribile a Hagai Platin a hagai@malbec.ventures.",
     notInvited: "¿Todavía no te invitaron? Escribí a", orVisit: ", o visitá",
     form: { email: "Email", continue: "Continuar", wait: "Un momento…", sent: "Si esa dirección fue invitada, te estamos enviando un link de acceso. Funciona una sola vez y vence en una hora.", invalid: "Ingresá un email válido." },
+  },
+  join: {
+    meta: "Registro", eyebrow: "Con invitación", title: "Una sala privada", em: "para potenciales inversores.",
+    heading: "Registrate", intro: "Contanos quién sos. Te mandamos un link por email para confirmar tu dirección y después podés leer los materiales del fondo durante 14 días.",
+    first: "Nombre", last: "Apellido", email: "Email", termsTitle: "Términos de confidencialidad",
+    accept: "Leí y acepto los términos de confidencialidad.", privacy: "Malbec Ventures registra tu nombre, tu email y las páginas que mirás en este sitio.",
+    submit: "Mandame el link", wait: "Un momento…", sent: "Revisá tu correo. Te mandamos un link para confirmar tu dirección; abrilo para entrar.",
+    required: "Completá este campo.", badEmail: "Ingresá un email válido.", mustAccept: "Aceptá los términos para continuar.",
+    closed: "Este link ya no está disponible. Para tener acceso, escribile a hagai@malbec.ventures.", failed: "Algo salió mal y no se guardó nada. Probá de nuevo o escribile a hagai@malbec.ventures.",
+  },
+  expired: {
+    meta: "Acceso terminado", title: "Tu acceso terminó.", ended: "Terminó el", text: "Si querés más tiempo con los materiales, pedí una extensión y te respondemos por email.",
+    ask: "Pedir una extensión", waiting: "Tu pedido fue enviado. Te escribimos cuando lo decidamos.", declined: "No pudimos extender tu acceso. Para conversarlo, escribile a hagai@malbec.ventures.",
+    signOut: "Cerrar sesión", dateLocale: "es-AR",
   },
   dataRoom: { empty: "Los documentos del fondo están disponibles a pedido. Escribinos y te los habilitamos acá.", open: "Abrir →" },
   updates: {
@@ -423,3 +449,5 @@ const es: LpUi = {
 };
 
 export const lpUi = { en, es };
+
+export type LpUiJoin = (typeof lpUi)["en"]["join"];

@@ -41,8 +41,8 @@ async function LoginBody({ searchParams }: Props) {
           <p className="mt-3 leading-relaxed text-muted">{t.investors}</p>
           <p className="mt-3 leading-relaxed text-muted">{t.guests}</p>
           <div className="mt-8">
-            {(error === "link" || error === "expired") && (
-              <p role="alert" className="mb-6 rounded-md border border-danger/40 bg-paper px-4 py-3 text-sm text-accent">{error === "expired" ? t.expiredError : t.linkError}</p>
+            {error === "link" && (
+              <p role="alert" className="mb-6 rounded-md border border-danger/40 bg-paper px-4 py-3 text-sm text-accent">{t.linkError}</p>
             )}
             <LoginForm text={t.form} />
           </div>

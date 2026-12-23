@@ -102,14 +102,17 @@ export async function setLpStatus(form: FormData) {
   const status = str(form, "status");
   if (id === me.id || !["active", "suspended"].includes(status)) return;
   const admin = createAdminClient();
-  const { data: p } = await admin.from("profiles").select("status").eq("id", id).maybeSingle();
+  const { data: p } = await admin.from("profiles").select("status,access_link_id,last_seen_at").eq("id", id).maybeSingle();
   if (!p) return;
-  // Restoring someone who never attested returns them to 'invited', not 'active'.
+  // Restoring someone who never attested, or who registered through a link and never confirmed the email,
+  // returns them to 'invited', not 'active' (so the 14-day window starts only when they first enter).
   const { count } = await admin.from("attestations").select("id", { count: "exact", head: true }).eq("user_id", id);
-  const next = status === "active" && !count ? "invited" : status;
+  const unconfirmed = Boolean(p.access_link_id && !p.last_seen_at);
+  const next = status === "active" && (!count || unconfirmed) ? "invited" : status;
   await admin.from("profiles").update({ status: next }).eq("id", id);
   if (next === "suspended") await admin.auth.admin.signOut(id, "global").catch(() => {});
   revalidatePath("/lp/admin");
+  revalidatePath("/lp/admin/links");
 }
 
 export async function uploadDocument(_prev: FormState, form: FormData): Promise<FormState> {

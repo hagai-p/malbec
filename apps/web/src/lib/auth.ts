@@ -85,7 +85,7 @@ export async function getViewer(): Promise<Viewer | null> {
 
 /**
  * True when someone is signed in but their profile's access end date has passed. getViewer() still
- * returns null for them (no access); this only lets the sign-in page say why.
+ * returns null for them (no access); this only sends them to /lp/expired, which says why.
  */
 async function accessEnded(): Promise<boolean> {
   if (localPreview || !supabaseConfigured) return false;
@@ -96,9 +96,9 @@ async function accessEnded(): Promise<boolean> {
   return Boolean(p?.access_expires_at && new Date(p.access_expires_at) < new Date());
 }
 
-/** No viewer: back to sign-in, with a note when the cause is that access has ended. */
+/** No viewer: back to sign-in, or to /lp/expired when the cause is that access has ended. */
 async function toLogin(): Promise<never> {
-  redirect((await accessEnded()) ? "/lp/login?error=expired" : "/lp/login");
+  redirect((await accessEnded()) ? "/lp/expired" : "/lp/login");
 }
 
 /** Gate for LP pages: signed in, not suspended, attested. */

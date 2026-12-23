@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { logActivity } from "@/lib/auth";
+import { notifyAdmin } from "@/lib/email";
 import { isPreviewHost } from "@/lib/preview";
 import { createAdminClient, serviceConfigured, supabaseConfigured } from "@/lib/supabase/server";
 
@@ -50,7 +51,14 @@ export async function POST(request: NextRequest) {
   if (serviceConfigured) {
     const { data: p } = await createAdminClient()
       .from("profiles").update({ last_seen_at: new Date().toISOString() }).eq("id", userId)
-      .select("status,portal_access").maybeSingle();
+      .select("status,portal_access,access_link_id,full_name,email").maybeSingle();
+    // A person who registered through an access link becomes active now that the email is proven; the
+    // database then starts their 14 days (migration 20261222000000_access_links).
+    if (p?.status === "invited" && p.access_link_id) {
+      const { error: aErr } = await createAdminClient().from("profiles").update({ status: "active" }).eq("id", userId).eq("status", "invited");
+      if (aErr) console.error("[verify] could not activate:", aErr.message);
+      else await notifyAdmin("New registration on the LP site", `${p.full_name} (${p.email}) confirmed their email and entered through an access link.`);
+    }
     // Active investors land in their portal; prospects (and anyone still to attest) on the LP site.
     if (p?.status === "active" && p.portal_access) dest = "/lp/portal";
   }

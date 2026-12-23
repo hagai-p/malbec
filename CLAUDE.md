@@ -38,6 +38,7 @@ Work is split into two Claude sessions on this same repo and Vercel project. Sta
 `pnpm dev` · `pnpm build` · `pnpm lint`
 
 ## Access rules (do not weaken)
+- Shareable access links (Hagai, 22 Dec 2026; Admin → Access links, `lib/register-actions.ts`): `/lp/join/<code>` is open without a session and shows no fund material. A registrant gives first name, surname and email and accepts the confidentiality terms; nothing opens until the emailed one-time link is confirmed. They are ordinary `profiles` rows (`access_link_id`), see the LP site like an invitee (data room view-only; never portal or admin) and a database trigger starts their 14 days at first entry. When access ends they land on `/lp/expired` and can request an extension; only an admin grants it (14, 30, 90 days or no expiry). Keep the one-time-link confirmation.
 - Every LP page renders through `LpPage` (`components/lp/shell.tsx`) or calls `requireLp()` / `requireAdmin()` itself. Investor-portal pages (`/lp/portal`) render through `PortalPage` (`components/lp/portal-shell.tsx`), which calls `requireInvestor()` (active LP with `portal_access`, or an admin).
 - Portal reads (`lib/portal.ts`) always filter by the viewer's own id as well as RLS, because admins can read every investor's rows. `getViewer()` reads cookies first so gated pages are never prerendered.
 - `proxy.ts` also requires a session for all `/lp/*` paths except login and link confirmation.
