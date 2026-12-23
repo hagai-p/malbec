@@ -76,15 +76,9 @@ export type InterestText = {
   note: string; optional: string; sending: string; send: string; nonBinding: string;
   vehicles: readonly (readonly [value: string, name: string, size: string])[];
 };
-const interestEn: InterestText = {
-  thanks: "Thank you.", thanksBody: "Hagai has your note and will be in touch personally.", interestedIn: "I'm interested in",
-  amount: "Indicative amount", chooseRange: "Choose a range", note: "Anything you'd like us to know", optional: "optional",
-  sending: "Sending…", send: "Send indication", nonBinding: "Non-binding. It simply starts the conversation.",
-  vehicles: [["poc", "Malbec POC", "$2M"], ["malbec-1", "Malbec 1", "$10M target"]],
-};
-
-/** `ranges`: the submitted value (English, checked on the server) and the label shown. */
-export function InterestForm({ ranges, text = interestEn }: { ranges: readonly { value: string; label: string }[]; text?: InterestText }) {
+/** `ranges`: the submitted value (English, checked on the server) and the label shown.
+ *  `text` comes from the server page: an English default here would ship LP text in public JavaScript. */
+export function InterestForm({ ranges, text }: { ranges: readonly { value: string; label: string }[]; text: InterestText }) {
   const [state, action, pending] = useActionState(submitInterest, initial);
   if (state.status === "ok")
     return (

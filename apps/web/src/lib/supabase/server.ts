@@ -1,6 +1,7 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 
 export const supabaseConfigured = Boolean(
@@ -13,6 +14,9 @@ export const serviceConfigured = supabaseConfigured && Boolean(process.env.SUPAB
 /** Client acting as the signed-in visitor. Row-level security applies. */
 export async function createSessionClient() {
   const store = await cookies();
+  // Creating the client starts loading the session, which reads Date.now(). Having the cookies is not
+  // enough: Next's prefetch render passes have them but still forbid the clock, so wait for the real render.
+  await io();
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
