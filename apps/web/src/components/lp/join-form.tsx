@@ -23,8 +23,9 @@ export function JoinForm({ code, t }: { code: string; t: LpUiJoin }) {
   return (
     <form action={action} noValidate className="space-y-5">
       <input type="hidden" name="code" value={code} />
-      {/* Left empty by people; filled by automated form-fillers. */}
-      <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px]" />
+      {/* Left empty by people; filled by automated form-fillers. Not rendered and vaguely named, so that
+          browser autofill leaves it alone: a name such as "company_website" got real people dropped. */}
+      <input type="text" name="leave_blank" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <div className="grid gap-5 sm:grid-cols-2">
         {field("first_name", t.first, "text", "given-name", t.required)}
         {field("last_name", t.last, "text", "family-name", t.required)}

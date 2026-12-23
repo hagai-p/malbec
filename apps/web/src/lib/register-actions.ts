@@ -29,8 +29,13 @@ export async function registerViaLink(_prev: FormState, form: FormData): Promise
   if (Object.keys(errors).length) return { status: "error", errors };
 
   const ok: FormState = { status: "ok" };
-  // A hidden field only automated form-fillers complete; never send mail from the preview.
-  if (str(form, "company_website") || isPreviewHost(await requestHost())) return ok;
+  // A hidden field only automated form-fillers complete. Logged, so a real person caught by it can be seen.
+  if (str(form, "leave_blank")) {
+    console.warn("[register] ignored a submission: the hidden field was filled");
+    return ok;
+  }
+  // Never send mail from the preview.
+  if (isPreviewHost(await requestHost())) return ok;
   const closed: FormState = { status: "error", message: "closed" };
   if (!serviceConfigured) return closed;
   const link = await openLink(code);
@@ -38,7 +43,7 @@ export async function registerViaLink(_prev: FormState, form: FormData): Promise
 
   const admin = createAdminClient();
   const origin = await requestOrigin();
-  const { data: profile } = await admin.from("profiles").select("id,status,invited_at,full_name").eq("email", email).maybeSingle();
+  const { data: profile } = await admin.from("profiles").select("id,status,invited_at,full_name,access_link_id").eq("email", email).maybeSingle();
 
   if (profile) {
     // Already known: send an ordinary sign-in link (never a second account), at most once every two minutes.
@@ -46,7 +51,9 @@ export async function registerViaLink(_prev: FormState, form: FormData): Promise
     if (profile.status === "suspended" || recent) return ok;
     const { data } = await admin.auth.admin.generateLink({ type: "magiclink", email });
     if (data?.properties?.hashed_token) {
-      await sendLink(email, (profile.full_name || first).split(" ")[0], `${origin}/lp/auth/confirm?token_hash=${data.properties.hashed_token}&type=magiclink`, link.accessDays);
+      // Only a link registrant still waiting to enter gets the number of days; others keep their own terms.
+      const days = profile.status === "invited" && profile.access_link_id ? link.accessDays : null;
+      await sendLink(email, (profile.full_name || first).split(" ")[0], `${origin}/lp/auth/confirm?token_hash=${data.properties.hashed_token}&type=magiclink`, days);
       if (profile.status === "invited") await admin.from("profiles").update({ invited_at: new Date().toISOString() }).eq("id", profile.id);
     }
     return ok;
@@ -91,11 +98,16 @@ export async function registerViaLink(_prev: FormState, form: FormData): Promise
   return ok;
 }
 
-async function sendLink(to: string, first: string, link: string, days: number) {
+/** `days` is null for an address that is already registered: it is a plain sign-in link. */
+async function sendLink(to: string, first: string, link: string, days: number | null) {
+  const intro = days === null
+    ? "This email address is already registered with the Malbec Ventures investor site. Here is your link to sign in:"
+    : "Please confirm your email to open the Malbec Ventures investor site:";
+  const length = days === null ? "" : ` Your access lasts ${days} days from the first time you enter.`;
   const sent = await sendEmail({
     to,
-    subject: "Confirm your email: Malbec Ventures investor site",
-    text: `Hi ${first || "there"},\n\nPlease confirm your email to open the Malbec Ventures investor site:\n\n${link}\n\nThe link works once. Your access lasts ${days} days from the first time you enter. What you find there is confidential, so please keep it to yourself. If you didn't ask for this, you can ignore this email.\n\nHagai`,
+    subject: days === null ? "Your sign-in link: Malbec Ventures investor site" : "Confirm your email: Malbec Ventures investor site",
+    text: `Hi ${first || "there"},\n\n${intro}\n\n${link}\n\nThe link works once.${length} What you find there is confidential, so please keep it to yourself. If you didn't ask for this, you can ignore this email.\n\nHagai`,
   });
   return sent.ok;
 }
