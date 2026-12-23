@@ -104,11 +104,12 @@ export async function setLpStatus(form: FormData) {
   const admin = createAdminClient();
   const { data: p } = await admin.from("profiles").select("status,access_link_id,last_seen_at").eq("id", id).maybeSingle();
   if (!p) return;
-  // Restoring someone who never attested, or who registered through a link and never confirmed the email,
-  // returns them to 'invited', not 'active' (so the 14-day window starts only when they first enter).
+  // Restoring an invitee who never attested, or a link registrant who never confirmed the email, returns
+  // them to 'invited', not 'active' (so the 14-day window starts only when they first enter). Link
+  // registrants do not attest when they register, so only their first entry counts.
   const { count } = await admin.from("attestations").select("id", { count: "exact", head: true }).eq("user_id", id);
-  const unconfirmed = Boolean(p.access_link_id && !p.last_seen_at);
-  const next = status === "active" && (!count || unconfirmed) ? "invited" : status;
+  const notStarted = p.access_link_id ? !p.last_seen_at : !count;
+  const next = status === "active" && notStarted ? "invited" : status;
   await admin.from("profiles").update({ status: next }).eq("id", id);
   if (next === "suspended") await admin.auth.admin.signOut(id, "global").catch(() => {});
   revalidatePath("/lp/admin");

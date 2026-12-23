@@ -39,9 +39,9 @@ export default async function AdminAccessLinks() {
       <section>
         <h1 className="display text-4xl text-heading">Access links</h1>
         <p className="mt-2 max-w-3xl text-muted">
-          Share a link with potential investors. They give their first name, surname and email, accept the
-          confidentiality terms and confirm the email. They then see the LP site, including the view-only data room, for
-          14 days from first entry. Before you share a link widely, have counsel check it against private-offering and
+          Share a link with potential investors. They give their first name, surname and email and confirm the email.
+          They then see the LP site, including the view-only data room, for 14 days from first entry. They accept the
+          confidentiality terms only if they ask for an extension. Before you share a link widely, have counsel check it against private-offering and
           solicitation limits.
         </p>
       </section>

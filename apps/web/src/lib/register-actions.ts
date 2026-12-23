@@ -6,15 +6,15 @@ import { sendEmail } from "./email";
 import { requestOrigin } from "./origin";
 import { isPreviewHost } from "./preview";
 import { createAdminClient, serviceConfigured } from "./supabase/server";
-import { termsVersion } from "@/content/lp/fund";
 import type { FormState } from "./actions";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const str = (form: FormData, key: string, max = 100) => String(form.get(key) ?? "").trim().slice(0, max);
 
 /**
- * Registration through a shareable access link (Hagai, 22 Dec 2026): first name, surname, email and the
- * confidentiality terms. Nothing opens until the person confirms the email with the one-time link we send.
+ * Registration through a shareable access link (Hagai, 22 Dec 2026): first name, surname and email only.
+ * The confidentiality terms are accepted later, when asking for an extension (Hagai, 23 Dec 2026).
+ * Nothing opens until the person confirms the email with the one-time link we send.
  * The answer is the same for new and known addresses, so the form reveals nothing about who is registered.
  */
 export async function registerViaLink(_prev: FormState, form: FormData): Promise<FormState> {
@@ -26,7 +26,6 @@ export async function registerViaLink(_prev: FormState, form: FormData): Promise
   if (!first) errors.first_name = "required";
   if (!last) errors.last_name = "required";
   if (!EMAIL.test(email)) errors.email = "email";
-  if (form.get("accept_terms") !== "on") errors.accept_terms = "terms";
   if (Object.keys(errors).length) return { status: "error", errors };
 
   const ok: FormState = { status: "ok" };
@@ -78,11 +77,8 @@ export async function registerViaLink(_prev: FormState, form: FormData): Promise
     id: userId, email, full_name: `${first} ${last}`, role: "lp", status: "invited",
     access_link_id: link.id, access_days: link.accessDays,
   });
-  const { error: aErr } = pErr ? { error: pErr } : await admin.from("attestations").insert({
-    user_id: userId, investor_status: "Not asked (access link)", jurisdiction: "", terms_version: termsVersion,
-  });
-  if (aErr) {
-    console.error("[register] could not save:", aErr.message);
+  if (pErr) {
+    console.error("[register] could not save:", pErr.message);
     await undo();
     return { status: "error", message: "failed" };
   }

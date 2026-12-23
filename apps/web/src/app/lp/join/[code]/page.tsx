@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { Logo } from "@/components/logo";
 import { JoinForm } from "@/components/lp/join-form";
 import { LangSwitch } from "@/components/lp/lang-switch";
-import { getLp } from "@/content/lp";
 import { lpUi } from "@/content/lp/ui";
 import { openLink } from "@/lib/access-link";
 import { getLpLocale } from "@/lib/lp-locale";
@@ -40,7 +39,7 @@ async function JoinBody({ params }: Props) {
             <>
               <h2 className="display text-3xl text-heading">{t.heading}</h2>
               <p className="mt-3 leading-relaxed text-muted">{t.intro.replace("14", String(link.accessDays))}</p>
-              <div className="mt-8"><JoinForm code={code} t={t} terms={getLp(locale).confidentialityTerms} /></div>
+              <div className="mt-8"><JoinForm code={code} t={t} /></div>
             </>
           ) : (
             <p role="alert" className="rounded-xl border border-line bg-paper p-6 leading-relaxed text-ink">{t.closed}</p>

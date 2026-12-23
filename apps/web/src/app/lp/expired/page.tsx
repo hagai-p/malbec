@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Logo } from "@/components/logo";
 import { LangSwitch } from "@/components/lp/lang-switch";
+import { getLp } from "@/content/lp";
 import { lpUi } from "@/content/lp/ui";
 import { requestExtension } from "@/lib/extension-actions";
 import { signOut } from "@/lib/lp-actions";
@@ -17,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** Local design preview only: a made-up end date. */
 const SAMPLE_END = "2026-12-01T00:00:00Z";
 
-/** For a signed-in LP whose access has ended. Shows no fund material: only the date and the request button. */
+/** For a signed-in LP whose access has ended. Shows no fund material: the date, the terms and the request button. */
 async function ExpiredBody() {
   const locale = await getLpLocale();
   const ui = lpUi[locale];
@@ -52,7 +53,20 @@ async function ExpiredBody() {
       <p className="mt-4 leading-relaxed text-ink/85">{open ? t.waiting : declined ? t.declined : t.text}</p>
       <div className="mt-8 flex flex-col items-center gap-4">
         {!open && !declined && (
-          <form action={requestExtension}><button type="submit" className="btn-wine">{t.ask}</button></form>
+          <form action={requestExtension} className="flex w-full flex-col items-center gap-4">
+            <div className="w-full rounded-xl border border-line bg-paper p-5 text-left">
+              <p className="eyebrow">{t.termsTitle}</p>
+              <ol className="mt-3 max-h-40 list-decimal space-y-2 overflow-y-auto pl-5 text-sm leading-relaxed text-ink/85">
+                {getLp(locale).confidentialityTerms.map((x) => <li key={x}>{x}</li>)}
+              </ol>
+              <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm">
+                <input type="checkbox" name="accept_terms" required className="mt-1 accent-accent" />
+                <span>{t.accept}</span>
+              </label>
+            </div>
+            <button type="submit" className="btn-wine">{t.ask}</button>
+            <p className="text-xs leading-relaxed text-muted">{t.privacy}</p>
+          </form>
         )}
         <form action={signOut}><button type="submit" className="text-sm text-muted underline">{t.signOut}</button></form>
       </div>
