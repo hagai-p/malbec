@@ -1,10 +1,24 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { Avatar } from "@/components/avatar";
 import { getContent } from "@/content/localized";
 import { companyPath, otherLocale, routes, type Locale } from "@/i18n/config";
 import { emph, ui } from "@/i18n/ui";
 import { SiteFrame } from "./frame";
+
+/** The hero picture: the whole panorama on wide screens, a closer crop (grapes, Obelisk, sun, oranges) on phones. */
+function HeroPicture({ alt }: { alt: string }) {
+  const { props: { srcSet: phone } } = getImageProps({ alt, sizes: "100vw", src: "/brand/hero-grove-v4-phone.jpg", width: 1290, height: 1116 });
+  const { props: { srcSet: wide, ...img } } = getImageProps({ alt, sizes: "100vw", src: "/brand/hero-grove-v4.jpg", width: 2880, height: 1620, fetchPriority: "high", loading: "eager" });
+  return (
+    <picture>
+      <source media="(max-width: 639px)" srcSet={phone} sizes="100vw" />
+      <source srcSet={wide} sizes="100vw" />
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
+      <img {...img} className="absolute inset-0 h-full w-full object-cover object-[50%_50%] min-[1800px]:object-[50%_36%]" />
+    </picture>
+  );
+}
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = ui[locale].home;
@@ -14,10 +28,10 @@ export function HomePage({ locale }: { locale: Locale }) {
       <main id="main">
         {/* Hero: the picture is shown whole (it tells the two-brands story), with the headline beneath it */}
         <section className="bg-wine-950 text-cream">
-          <div className="relative aspect-[1344/768] max-h-[64svh] min-h-[14rem] w-full overflow-hidden">
-            <Image src="/brand/hero-orange-grape-v3.jpg" alt={t.heroAlt} fill priority sizes="100vw" className="object-cover object-[50%_78%]" />
+          <div className="relative aspect-[1290/1116] w-full overflow-hidden sm:aspect-video sm:max-h-[72svh] min-[1800px]:max-h-[76svh]">
+            <HeroPicture alt={t.heroAlt} />
             <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-wine-950/75 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t sm:h-16 from-wine-950 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-wine-950 to-transparent sm:h-24" />
             <p className="absolute bottom-5 left-5 hidden text-[0.65rem] uppercase tracking-[0.22em] text-cream/85 sm:left-8 sm:block lg:left-12">{t.grape}</p>
             <p className="absolute bottom-5 right-5 hidden text-[0.65rem] uppercase tracking-[0.22em] text-cream/85 sm:right-8 sm:block lg:right-12">{t.orange}</p>
           </div>
