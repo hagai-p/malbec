@@ -15,7 +15,7 @@ function HeroPicture({ alt }: { alt: string }) {
       <source media="(max-width: 639px)" srcSet={phone} sizes="100vw" />
       <source srcSet={wide} sizes="100vw" />
       {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
-      <img {...img} className="absolute inset-0 h-full w-full object-cover object-[50%_50%] min-[1800px]:object-[50%_36%]" />
+      <img {...img} className="absolute inset-0 h-full w-full object-cover object-[50%_50%] min-[112.5rem]:object-[50%_36%]" />
     </picture>
   );
 }
@@ -28,7 +28,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <main id="main">
         {/* Hero: the picture is shown whole (it tells the two-brands story), with the headline beneath it */}
         <section className="bg-wine-950 text-cream">
-          <div className="relative aspect-[1290/1116] w-full overflow-hidden sm:aspect-video sm:max-h-[72svh] min-[1800px]:max-h-[76svh]">
+          <div className="relative aspect-[1290/1116] w-full overflow-hidden sm:aspect-video sm:max-h-[72svh] min-[112.5rem]:max-h-[76svh]">
             <HeroPicture alt={t.heroAlt} />
             <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-wine-950/75 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-wine-950 to-transparent sm:h-24" />
