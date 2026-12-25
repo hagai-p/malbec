@@ -34,12 +34,14 @@ class N:
         s.t.links.new(s('ShaderNodeMixShader',{0:f,1:sh,2:e}).outputs[0],s.out.inputs[0]); return s.m
 def leafmat(name,a,b,rough,back):
     n=N(name); r=n('ShaderNodeAttribute',attribute_name='tone').outputs['Fac']; v=n('ShaderNodeAttribute',attribute_name='vein').outputs['Fac']
-    c=n.ramp(r,[(0,a),(.7,b),(1,tuple(min(1,x*1.5) for x in b))]); mx=n('ShaderNodeMix',data_type='RGBA'); s=[i for i in mx.inputs if i.enabled]
+    c=n.ramp(r,[(0,a),(.62,b),(.88,tuple(min(1,x*1.5) for x in b)),(1,lin('#a9a02e'))]); mx=n('ShaderNodeMix',data_type='RGBA'); s=[i for i in mx.inputs if i.enabled]
     n.t.links.new(n.math('MULTIPLY',v,.5),s[0]); n.t.links.new(c,s[1]); s[2].default_value=(*[min(1,x*2+.05) for x in b],1); c=[o for o in mx.outputs if o.enabled][0]
-    p=n('ShaderNodeBsdfPrincipled',{'Base Color':c,'Roughness':rough}).outputs[0]
+    co=n('ShaderNodeTexCoord').outputs['Object']; nz=n('ShaderNodeTexNoise',{'Vector':co,'Scale':26.,'Detail':6.,'Roughness':.65}).outputs['Fac']; hs=n('ShaderNodeHueSaturation',{'Color':c,'Hue':.5}); n.t.links.new(n('ShaderNodeMapRange',{'Value':nz,'From Min':.3,'From Max':.7,'To Min':.62,'To Max':1.38}).outputs[0],hs.inputs['Value']); c=hs.outputs[0]
+    bp=n('ShaderNodeBump',{'Height':n.math('ADD',n.math('MULTIPLY',v,.6),n.math('MULTIPLY',nz,.8)),'Strength':.5,'Distance':.006}).outputs[0]
+    p=n('ShaderNodeBsdfPrincipled',{'Base Color':c,'Roughness':rough,'Normal':bp}).outputs[0]
     t=n('ShaderNodeBsdfTranslucent',{'Color':(*back,1)}).outputs[0]
-    return n.done(n('ShaderNodeMixShader',{0:.42,1:p,2:t}).outputs[0])
-VINE=leafmat('vine',lin('#24420f'),lin('#5d8a22'),.5,(.42,.55,.05)); CIT=leafmat('cit',lin('#16300a'),lin('#4c7416'),.42,(.62,.60,.04))
+    return n.done(n('ShaderNodeMixShader',{0:.50,1:p,2:t}).outputs[0])
+VINE=leafmat('vine',lin('#24420f'),lin('#5d8a22'),.5,(.42,.55,.05)); CIT=leafmat('cit',lin('#1b3a0c'),lin('#547d1a'),.40,(.68,.66,.05))
 n=N('grape'); r=n('ShaderNodeAttribute',attribute_name='tone').outputs['Fac']; co=n('ShaderNodeTexCoord').outputs['Object']
 nz=n('ShaderNodeTexNoise',{'Vector':co,'Scale':34.,'Detail':5.}).outputs['Fac']
 mx=n('ShaderNodeMix',data_type='RGBA'); s=[i for i in mx.inputs if i.enabled]; n.t.links.new(n('ShaderNodeMapRange',{'Value':nz,'From Min':.35,'From Max':.65,'To Max':.6}).outputs[0],s[0]); n.t.links.new(n.ramp(r,[(0,lin('#1c0b2c')),(.7,lin('#3a1240')),(1,lin('#64163f'))]),s[1]); s[2].default_value=(*lin('#6a69a0'),1)
@@ -48,7 +50,7 @@ n=N('orange'); co=n('ShaderNodeTexCoord').outputs['Object']; r=n('ShaderNodeAttr
 b=n('ShaderNodeBump',{'Height':n('ShaderNodeTexNoise',{'Vector':co,'Scale':210.,'Detail':3.}).outputs['Fac'],'Strength':.75,'Distance':.004,'Normal':n('ShaderNodeBump',{'Height':n('ShaderNodeTexNoise',{'Vector':co,'Scale':22.}).outputs['Fac'],'Strength':.35,'Distance':.012}).outputs[0]}).outputs[0]
 OR=n.done(n('ShaderNodeBsdfPrincipled',{'Base Color':n.ramp(r,[(0,lin('#ee7600')),(1,lin('#ffa81f'))]),'Roughness':.46,'Normal':b,'Subsurface Weight':.25,'Subsurface Radius':(.03,.012,.003),'Subsurface Scale':.5}).outputs[0])
 def plain(name,c,ro=.85): n=N(name); return n.done(n('ShaderNodeBsdfPrincipled',{'Base Color':(*c,1),'Roughness':ro}).outputs[0])
-BARK=plain('bark',lin('#33190f')); DARK=plain('dark',lin('#0c1c08'))
+BARK=plain('bark',lin('#33190f')); DARK=plain('dark',lin('#1a3310'))
 # ── mesh builders (numpy, joined)
 class M:
     def __init__(s): s.v=[];s.f=[];s.mi=[];s.t=[];s.ve=[];s.n=0
@@ -147,14 +149,14 @@ for px,py,h in ((558,371,10),(569,374,13),(579,375,11)):
     d=70.; put(wood[rng.integers(3)],(px-672)/F*d,d+rng.normal(0,1),CH+(HV-py)/F*d,rng.random()*6.28,h/F*d/2.35)
 # ── evening light: sun low over the water, warm glow around it, soft violet sky behind us
 l=D.lights.new('sun','SUN'); l.energy=float(opt.get('sun',6.0)); l.angle=math.radians(2.5); l.color=(1,.66,.30); s=D.objects.new('sun',l); s.rotation_euler=Vector((.42,-.80,-.36)).to_track_quat('-Z','Y').to_euler(); sc.collection.objects.link(s)
-l=D.lights.new('fill','SUN'); l.energy=1.95; l.angle=math.radians(10); l.color=(1,.74,.40); s=D.objects.new('fill',l); s.rotation_euler=Vector((.80,.62,-.55)).to_track_quat('-Z','Y').to_euler(); sc.collection.objects.link(s)
+l=D.lights.new('fill','SUN'); l.energy=2.35; l.angle=math.radians(10); l.color=(1,.74,.40); s=D.objects.new('fill',l); s.rotation_euler=Vector((.80,.62,-.55)).to_track_quat('-Z','Y').to_euler(); sc.collection.objects.link(s)
 wd=D.worlds.new('w'); sc.world=wd; wd.use_nodes=True; t=wd.node_tree; bg=next(x for x in t.nodes if x.type=='BACKGROUND') if any(x.type=='BACKGROUND' for x in t.nodes) else None
 if not bg: bg=t.nodes.new('ShaderNodeBackground'); ot=t.nodes.new('ShaderNodeOutputWorld'); t.links.new(bg.outputs[0],ot.inputs[0])
 tc=t.nodes.new('ShaderNodeTexCoord'); dt=t.nodes.new('ShaderNodeVectorMath'); dt.operation='DOT_PRODUCT'; dt.inputs[1].default_value=Vector((0,1,.05)).normalized(); t.links.new(tc.outputs['Generated'],dt.inputs[0])
 rp=t.nodes.new('ShaderNodeValToRGB'); e=rp.color_ramp.elements; 
 while len(e)<5: e.new(.5)
 for el,(p,c) in zip(e,((0,(.30,.24,.38)),(.55,(.42,.28,.38)),(.82,(.80,.36,.26)),(.96,(1.,.60,.26)),(1,(1.,.90,.58)))): el.position=p; el.color=(*c,1)
-t.links.new(dt.outputs['Value'],rp.inputs[0]); t.links.new(rp.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=.36
+t.links.new(dt.outputs['Value'],rp.inputs[0]); t.links.new(rp.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=.45
 cam=D.cameras.new('c'); cam.lens=28; cam.clip_end=30000; c=D.objects.new('c',cam); c.location=(0,0,CH); c.rotation_euler=(math.pi/2,0,0); cam.shift_y=(HV-6-378)/1344; sc.collection.objects.link(c); sc.camera=c
 r=sc.render; r.engine='CYCLES'; r.resolution_x=W; r.resolution_y=round(W*9/16); r.film_transparent=True; cy=sc.cycles; cy.samples=SPP; cy.use_denoising=True; cy.max_bounces=7; cy.sample_clamp_indirect=4; cy.adaptive_threshold=.03; cy.caustics_reflective=False; cy.caustics_refractive=False
 
